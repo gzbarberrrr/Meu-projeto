@@ -67,7 +67,8 @@ function renderShop() {
   $('#openDot').classList.toggle('open', !!open);
   $('#openText').textContent = open ? `Aberto agora · até às ${open[1]}` : next ? `Fechado · abre às ${next[0]}` : 'Fechado hoje';
 
-  $('#servicesList').append(...CFG.services.map((sv) => el('article', { class: 'service' },
+  if (document.body.classList.contains('lux') && CFG.services.length === 1) renderFeature(CFG.services[0]);
+  else $('#servicesList').append(...CFG.services.map((sv) => el('article', { class: 'service' },
     el('div', { class: 'top' }, el('h3', {}, sv.name), el('span', { class: 'price' }, eur(sv.price))),
     el('p', {}, sv.description),
     el('span', { class: 'chip' }, `⏱ ${sv.minutes} min`),
@@ -75,10 +76,86 @@ function renderShop() {
   )));
 }
 
+// Single service shown as a feature card with a cursor-following glow
+function renderFeature(sv) {
+  const [whole, cents] = eur(sv.price).replace(/\s?€/, '').split(',');
+  const card = el('article', { class: 'feature-card' },
+    el('span', { class: 'label' }, 'Serviço'),
+    el('h3', { class: 'name' }, sv.name),
+    el('p', { class: 'muted', style: 'margin:0' }, sv.description),
+    el('div', { class: 'big-price', 'aria-label': eur(sv.price) }, el('b', {}, whole + (cents && cents !== '00' ? ',' + cents : '')), el('span', {}, '€')),
+    el('div', { class: 'meta' }, el('span', {}, `${sv.minutes} min`), el('span', {}, 'Pagamento no local')),
+    el('a', { href: '#marcar', class: 'btn btn-primary btn-lg', onclick: () => selectService(sv.id, true) }, 'Marcar o meu corte'));
+  card.addEventListener('pointermove', (e) => {
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`);
+    card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+  $('#servicesList').append(card);
+
+  const sv0 = CFG.services[0];
+  const words = [`${sv0.name} · ${eur(sv0.price)}`, `${sv0.minutes} minutos`, 'Marcação online', 'Lembrete no dia anterior', 'Since 2024', CFG.shop.name];
+  const set = () => words.map((w) => el('span', {}, w));
+  if ($('#marqueeTrack')) $('#marqueeTrack').append(...set(), ...set(), ...set(), ...set());
+}
+
+// First free slot in the next two weeks, shown in the hero
+async function loadNextSlot() {
+  const box = $('#nextSlot');
+  if (!box || !state.service) return;
+  const start = CFG.booking.startDate && CFG.booking.startDate > CFG.today ? CFG.booking.startDate : CFG.today;
+  for (let i = 0; i < 14; i++) {
+    const d = addDays(start, i);
+    if (!(CFG.hours[wd(d)] || []).length || CFG.closedDates.includes(d)) continue;
+    try {
+      const { slots } = await api(`/api/availability?service=${state.service.id}&barber=${state.barber}&date=${d}`);
+      if (slots.length) {
+        const x = new Date(d + 'T12:00:00Z');
+        $('#nextSlotText').textContent = `${d === CFG.today ? 'Hoje' : DAYS_SHORT[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MONTHS[x.getUTCMonth()]} · ${slots[0].time}`;
+        box.hidden = false;
+        box.onclick = () => { pickDate(d).then(() => { const t = $(`#times .time[data-time="${slots[0].time}"]`); if (t) t.click(); }); };
+        return;
+      }
+    } catch { return; }
+  }
+}
+
+// Floating golden dust in the hero (paused off-screen and with reduced motion)
+function startDust() {
+  const c = $('#dust');
+  if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = c.getContext('2d');
+  let w, h, parts = [], visible = true;
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = c.clientWidth; h = c.clientHeight;
+    c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, (w * h) / 16000));
+    parts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 + .3, vy: -(Math.random() * .25 + .05), vx: (Math.random() - .5) * .12, a: Math.random() * .6 + .15, t: Math.random() * 6.28 }));
+  };
+  resize(); addEventListener('resize', resize);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(c);
+  const tick = () => {
+    if (visible && !document.hidden) {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy; p.t += .02;
+        if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
+        ctx.globalAlpha = p.a * (.6 + .4 * Math.sin(p.t));
+        ctx.fillStyle = '#e8d8b2';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+
 // ---------- Wizard ----------
 function selectService(id, jump) {
+  const prev = state.service;
   state.service = CFG.services.find((s) => s.id === id);
-  state.time = null;
+  if (prev !== state.service) state.time = null;
   $$('#serviceOptions .option').forEach((o) => { const on = o.dataset.id === id; o.classList.toggle('selected', on); o.setAttribute('aria-checked', on); });
   if (jump) goTo(nextStep(0));
   update();
@@ -137,7 +214,7 @@ async function loadTimes() {
     const { slots } = await api(`/api/availability?service=${state.service.id}&barber=${state.barber}&date=${state.date}`);
     if (!slots.length) { box.replaceChildren(el('p', { class: 'empty' }, 'Sem horários livres neste dia. Experimente outro.')); return; }
     box.replaceChildren(...slots.map((s) => el('button', {
-      type: 'button', class: 'time', role: 'radio', 'aria-checked': 'false', 'data-time': s.time,
+      type: 'button', class: 'time' + (s.time === state.time ? ' selected' : ''), role: 'radio', 'aria-checked': String(s.time === state.time), 'data-time': s.time,
       onclick: () => {
         state.time = s.time;
         $$('#times .time').forEach((t) => { const on = t.dataset.time === s.time; t.classList.toggle('selected', on); t.setAttribute('aria-checked', on); });
@@ -243,7 +320,12 @@ function initUi() {
   $('#newBooking').addEventListener('click', () => { Object.assign(state, { time: null }); goTo(firstStep()); });
   $('#lookupForm').addEventListener('submit', lookup);
   const io = new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && (x.target.classList.add('in'), io.unobserve(x.target))), { threshold: .12 });
-  $$('.reveal').forEach((n) => io.observe(n));
+  $$('.reveal').forEach((n) => { if (n.getBoundingClientRect().top < innerHeight) n.classList.add('in'); io.observe(n); });
+  document.body.classList.add('js-reveal');
+  const header = $('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  startDust();
 }
 
 (async () => {
@@ -253,6 +335,7 @@ function initUi() {
     renderOptions();
     initUi();
     goTo(firstStep());
+    loadNextSlot();
   } catch (e) {
     document.body.prepend(el('div', { class: 'alert error show', style: 'margin:16px' }, 'Não foi possível carregar o site. Tente recarregar a página.'));
   }
