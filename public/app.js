@@ -113,7 +113,9 @@ async function loadNextSlot() {
         const x = new Date(d + 'T12:00:00Z');
         $('#nextSlotText').textContent = `${d === CFG.today ? 'Hoje' : DAYS_SHORT[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MONTHS[x.getUTCMonth()]} · ${slots[0].time}`;
         box.hidden = false;
-        box.onclick = () => { pickDate(d).then(() => { const t = $(`#times .time[data-time="${slots[0].time}"]`); if (t) t.click(); }); };
+        // Open the booking on the first day that still has free times, unless the visitor already chose a day
+        if (!state.userPicked && !state.time && state.date !== d) pickDate(d);
+        box.onclick = () => { state.userPicked = true; pickDate(d).then(() => { const t = $(`#times .time[data-time="${slots[0].time}"]`); if (t) t.click(); }); };
         return;
       }
     } catch { return; }
@@ -192,7 +194,7 @@ function renderOptions() {
     const d = addDays(start, i);
     const closed = !(CFG.hours[wd(d)] || []).length || CFG.closedDates.includes(d);
     const x = new Date(d + 'T12:00:00Z');
-    const btn = el('button', { type: 'button', class: 'day', role: 'radio', 'data-date': d, 'aria-label': fmtDate(d) + (closed ? ' (fechado)' : ''), onclick: () => pickDate(d) },
+    const btn = el('button', { type: 'button', class: 'day', role: 'radio', 'data-date': d, 'aria-label': fmtDate(d) + (closed ? ' (fechado)' : ''), onclick: () => { state.userPicked = true; pickDate(d); } },
       el('small', {}, d === CFG.today ? 'Hoje' : DAYS_SHORT[x.getUTCDay()]), el('b', {}, String(x.getUTCDate())), el('small', {}, MONTHS[x.getUTCMonth()]));
     if (closed) btn.disabled = true;
     days.push(btn);
