@@ -97,7 +97,7 @@
       },
       {
         "q": "Tenho de instalar alguma coisa da loja de aplicações?",
-        "a": "Não. A NutriPhase abre no browser e podes pô-la no ecrã inicial do telemóvel, como uma app."
+        "a": "Não. A NutriPhase abre no navegador de internet e podes pô-la no ecrã inicial do telemóvel, como uma app."
       }
     ],
     "finalTitle": "Começa pelo teu plano",
@@ -181,7 +181,43 @@
   "Today": {
     "greeting": "Olá, {name}",
     "greetingNoName": "Olá",
-    "placeholder": "A tua página de hoje está a ser preparada. Em breve vais ver aqui o teu registo diário, as refeições e o treino do dia."
+    "greetingPart": {
+      "morning": "Bom dia, {name}",
+      "afternoon": "Boa tarde, {name}",
+      "evening": "Boa noite, {name}"
+    },
+    "firstDay": "Primeiro dia concluído",
+    "card": {
+      "morningTitle": "Como dormiste?",
+      "morningText": "Faz o teu registo de hoje. Leva menos de 30 segundos.",
+      "morningCta": "Fazer o registo",
+      "tipTitle": "A dica de hoje",
+      "tipFor": "Para {symptom}",
+      "eveningTitle": "Prepara a tua noite",
+      "eveningText": "Um jantar leve, menos ecrãs e o quarto fresco ajudam a adormecer.",
+      "eveningRoutine": [
+        "Janta 2 a 3 horas antes de deitar.",
+        "Evita álcool e cafeína ao fim do dia.",
+        "Deixa o quarto fresco e escuro.",
+        "Experimenta 5 minutos de respiração lenta."
+      ],
+      "noCheckinLater": "Ainda não fizeste o registo de hoje.",
+      "editCheckin": "Corrigir o registo de hoje"
+    },
+    "planTitle": "O teu dia",
+    "planEmpty": "O teu plano de refeições e treinos fica pronto em breve. Assim que estiver, aparece aqui e no separador Comer.",
+    "progressTitle": "O teu progresso de hoje",
+    "protein": "Proteína",
+    "water": "Água",
+    "movement": "Movimento",
+    "calories": "Calorias",
+    "ofTarget": "{value} de {target}",
+    "addWater": "Mais um copo de água (250 ml)",
+    "removeWater": "Menos um copo de água",
+    "noTargets": "As tuas metas aparecem aqui quando o perfil estiver completo.",
+    "completeProfile": "Completar o perfil",
+    "newContent": "{days, plural, one {Conteúdo novo amanhã, segunda-feira} other {Conteúdo novo daqui a # dias, na segunda-feira}}",
+    "newContentToday": "Hoje há conteúdo novo"
   },
   "Install": {
     "title": "Instalar a NutriPhase no telemóvel",
@@ -576,5 +612,405 @@
     "accept": "Aceitar",
     "decline": "Recusar",
     "more": "Saber mais"
+  },
+  "Nav": {
+    "label": "Navegação principal",
+    "today": "Hoje",
+    "eat": "Comer",
+    "move": "Mexer",
+    "feel": "Sentir",
+    "me": "Eu"
+  },
+  "Phase": {
+    "perimenopause": "Perimenopausa",
+    "menopause": "Menopausa",
+    "postmenopause": "Pós-menopausa",
+    "surgical_or_treatment": "Menopausa cirúrgica ou por tratamento",
+    "unknown": "Fase por confirmar"
+  },
+  "Checkin": {
+    "title": "Como te sentes hoje?",
+    "titleOther": "Registo de {date}",
+    "sleep": "Como dormiste?",
+    "energy": "Como está a tua energia?",
+    "scale": {
+      "1": "Muito mal",
+      "2": "Mal",
+      "3": "Mais ou menos",
+      "4": "Bem",
+      "5": "Muito bem"
+    },
+    "energyScale": {
+      "1": "Muito baixa",
+      "2": "Baixa",
+      "3": "Média",
+      "4": "Boa",
+      "5": "Muito boa"
+    },
+    "mood": "E o humor?",
+    "moods": {
+      "very_low": "Em baixo",
+      "low": "Pouco animada",
+      "okay": "Assim-assim",
+      "good": "Bem",
+      "great": "Ótima"
+    },
+    "symptoms": "Sintomas de hoje",
+    "symptomsHint": "Escolhe os que sentiste. Podes não escolher nenhum.",
+    "symptom": {
+      "hot_flashes": "Afrontamentos",
+      "night_sweats": "Suores noturnos",
+      "brain_fog": "Névoa mental",
+      "anxiety": "Ansiedade",
+      "irritability": "Irritabilidade",
+      "aches": "Dores",
+      "bloating": "Inchaço",
+      "headache": "Dor de cabeça"
+    },
+    "hotFlashesCount": "Quantos afrontamentos?",
+    "less": "Menos",
+    "more": "Mais",
+    "optional": "Mais detalhes (opcional)",
+    "periodToday": "Tiveste menstruação hoje?",
+    "hrtTaken": "Tomaste a terapêutica hormonal?",
+    "supplementsTaken": "Tomaste suplementos?",
+    "alcohol": "Bebeste álcool?",
+    "caffeine": "Tomaste cafeína depois do almoço?",
+    "yes": "Sim",
+    "no": "Não",
+    "note": "Nota",
+    "notePlaceholder": "Alguma coisa que queiras lembrar sobre hoje",
+    "save": "Guardar registo",
+    "saving": "A guardar…",
+    "saved": "Registo guardado. Obrigada!",
+    "queued": "Estás sem ligação. O registo ficou guardado neste telemóvel e é enviado quando voltares a ter internet.",
+    "synced": "{count, plural, one {# registo enviado} other {# registos enviados}} depois de voltares a ter ligação.",
+    "errors": {
+      "invalid": "Falta responder ao sono, à energia ou ao humor.",
+      "future": "Ainda não podes registar esse dia.",
+      "auth": "A tua sessão terminou. Entra outra vez.",
+      "server": "Não foi possível guardar. Tenta outra vez."
+    },
+    "bleedingToday": "Tiveste algum sangramento vaginal hoje?"
+  },
+  "RedFlags": {
+    "title": "Queremos que estejas bem",
+    "self_harm": "O que escreveste preocupa-nos. Não tens de passar por isto sozinha. Fala hoje com alguém da tua confiança ou com um profissional de saúde.",
+    "chest_pain": "Dor ou aperto no peito deve ser sempre avaliado por um médico. Se a dor for forte, súbita ou vier com falta de ar, liga já para o 112.",
+    "postmenopausal_bleeding": "Um sangramento depois de 12 meses sem menstruação deve ser visto pelo teu médico. Na maior parte das vezes não é grave, mas é importante confirmar.",
+    "persistent_low_mood": "Tens registado vários dias em baixo. Falar com o teu médico pode ajudar: o humor também faz parte da tua saúde.",
+    "unexplained_weight_loss": "O teu peso desceu bastante sem que estivesses a tentar. Vale a pena falar com o teu médico sobre isto.",
+    "linesTitle": "Linhas de apoio",
+    "linePT": "SNS 24 (Portugal): 808 24 24 24",
+    "lineBR": "CVV (Brasil): 188",
+    "emergency": "Em perigo imediato, liga 112 (Portugal) ou 192 (Brasil)."
+  },
+  "Onboarding": {
+    "step": "Passo {current} de {total}",
+    "hello": "Olá, {name}. Como te sentes hoje?",
+    "helloNoName": "Olá. Como te sentes hoje?",
+    "thanks": "Obrigada. Com base nisso, aqui está o teu dia.",
+    "dayTipTitle": "Para hoje",
+    "dayTipDefault": "Começa o dia com proteína ao pequeno-almoço e faz uma caminhada de 10 minutos depois do almoço.",
+    "dayPlanSoon": "As tuas refeições e o treino da semana ficam prontos em breve. Vais vê-los no ecrã Hoje.",
+    "targetsTitle": "As tuas metas diárias",
+    "targetsLine": "{kcal} kcal e {protein} g de proteína",
+    "reminderTitle": "Queres que te lembre do registo todas as manhãs?",
+    "reminderText": "Uma notificação por dia, à hora que escolheres. Podes desligar quando quiseres no separador Eu.",
+    "reminderTime": "Hora do lembrete",
+    "reminderYes": "Sim, lembra-me",
+    "reminderNo": "Agora não",
+    "reminderDenied": "O telemóvel não deu autorização para notificações. Podes mudar isso mais tarde nas definições do telemóvel.",
+    "reminderUnsupported": "Este navegador não suporta notificações. Se puseres a NutriPhase no ecrã inicial, já vais poder recebê-las.",
+    "doneTitle": "Primeiro dia concluído!",
+    "doneText": "A partir de agora, o ecrã Hoje mostra o teu dia: o registo, as refeições, o treino e o teu progresso.",
+    "start": "Ir para o meu dia"
+  },
+  "Feel": {
+    "title": "Sentir",
+    "checkinCta": "Fazer o registo de hoje",
+    "checkinEdit": "Corrigir o registo de hoje",
+    "checkinDone": "Registo de hoje feito",
+    "empty": "Ainda não há registos. Faz o teu primeiro registo: leva 30 segundos.",
+    "calendarTitle": "Calendário",
+    "filter": "Mostrar",
+    "filterWellbeing": "Bem-estar geral",
+    "prevMonth": "Mês anterior",
+    "nextMonth": "Mês seguinte",
+    "weekdays": [
+      "S",
+      "T",
+      "Q",
+      "Q",
+      "S",
+      "S",
+      "D"
+    ],
+    "weekdaysLong": [
+      "segunda",
+      "terça",
+      "quarta",
+      "quinta",
+      "sexta",
+      "sábado",
+      "domingo"
+    ],
+    "legend": {
+      "none": "Sem registo",
+      "low": "Dia difícil",
+      "mid": "Dia médio",
+      "high": "Dia bom",
+      "symptomYes": "Com {symptom}",
+      "symptomNo": "Sem {symptom}"
+    },
+    "dayLabel": "{date}: {state}",
+    "trendsTitle": "Tendências",
+    "range": {
+      "7": "7 dias",
+      "30": "30 dias",
+      "90": "90 dias"
+    },
+    "sleep": "Sono",
+    "energy": "Energia",
+    "hotFlashes": "Afrontamentos por dia",
+    "average": "Média: {value}",
+    "noData": "Ainda não há registos suficientes neste período.",
+    "symptomDays": "Dias com cada sintoma",
+    "symptomDaysValue": "{count, plural, one {# dia} other {# dias}}",
+    "chartSummary": "{label}: média de {avg} em {days, plural, one {# dia} other {# dias}} com registo.",
+    "discoveriesSoon": "Depois de 14 dias de registos, mostramos aqui padrões que encontrarmos nos teus dados."
+  },
+  "Eat": {
+    "title": "Comer",
+    "empty": "O teu plano de refeições e a lista de compras ficam prontos em breve. Assim que estiverem, aparecem aqui."
+  },
+  "Move": {
+    "title": "Mexer",
+    "empty": "Os teus treinos curtos, com vídeos e temporizador, ficam prontos em breve. Assim que estiverem, aparecem aqui."
+  },
+  "Me": {
+    "title": "Eu",
+    "sections": {
+      "profile": "Os meus dados",
+      "targets": "As minhas metas",
+      "body": "Peso e cintura",
+      "reminders": "Lembretes",
+      "subscription": "Subscrição",
+      "preferences": "Preferências",
+      "privacy": "Privacidade e dados"
+    },
+    "name": "Nome",
+    "birthDate": "Data de nascimento",
+    "country": "País",
+    "countries": {
+      "PT": "Portugal",
+      "BR": "Brasil"
+    },
+    "phase": "Fase",
+    "hrt": "Terapêutica hormonal",
+    "hrtOptions": {
+      "yes": "Sim",
+      "no": "Não",
+      "considering": "Estou a pensar nisso",
+      "prefer_not_to_say": "Prefiro não dizer"
+    },
+    "goal": "Objetivo principal",
+    "goals": {
+      "lose_weight": "Perder peso",
+      "more_energy": "Ter mais energia",
+      "sleep_better": "Dormir melhor",
+      "strength_and_bones": "Força e ossos",
+      "manage_symptoms": "Aliviar os sintomas"
+    },
+    "goalBlocked": "Com o teu peso atual, não recomendamos perder peso. Escolhe outro objetivo.",
+    "height": "Altura (cm)",
+    "activity": "Atividade no dia a dia",
+    "activityOptions": {
+      "sedentary": "Quase sempre sentada",
+      "light": "Ligeira",
+      "moderate": "Moderada",
+      "active": "Ativa",
+      "very_active": "Muito ativa"
+    },
+    "strength": "Treino de força",
+    "strengthOptions": {
+      "never": "Nunca fiz",
+      "sometimes": "Às vezes",
+      "regularly": "Com regularidade"
+    },
+    "limitations": "Limitações físicas",
+    "limitationOptions": {
+      "knees": "Joelhos",
+      "back": "Costas",
+      "shoulders": "Ombros",
+      "pelvic_floor": "Pavimento pélvico"
+    },
+    "restrictions": "Restrições alimentares",
+    "restrictionOptions": {
+      "vegetarian": "Vegetariana",
+      "lactose_free": "Sem lactose",
+      "gluten_free": "Sem glúten",
+      "fish_free": "Sem peixe"
+    },
+    "foodsToAvoid": "Alimentos que preferes evitar",
+    "foodsToAvoidHint": "Separados por vírgulas. Ex.: coentros, cogumelos",
+    "cooking": "Tempo para cozinhar",
+    "cookingOptions": {
+      "min_15": "Até 15 minutos",
+      "min_30": "Até 30 minutos",
+      "enjoys_cooking": "Gosto de cozinhar"
+    },
+    "save": "Guardar alterações",
+    "saved": "Alterações guardadas.",
+    "savedTargets": "Alterações guardadas. As tuas metas foram atualizadas.",
+    "errors": {
+      "invalid": "Verifica os campos assinalados.",
+      "underAge": "A NutriPhase é só para maiores de 18 anos.",
+      "server": "Não foi possível guardar. Tenta outra vez.",
+      "goalBlocked": "Com o teu peso atual, não recomendamos perder peso. Escolhe outro objetivo."
+    },
+    "targetsIntro": "Calculadas a partir da tua idade, altura, peso, atividade e objetivo, com regras revistas por profissionais.",
+    "targets": {
+      "kcal": "Energia",
+      "protein": "Proteína",
+      "carbs": "Hidratos de carbono",
+      "fat": "Gordura",
+      "fiber": "Fibra",
+      "calcium": "Cálcio",
+      "water": "Água",
+      "steps": "Passos"
+    },
+    "targetsHow": "Como foram calculadas",
+    "explain": {
+      "bmr": "Gasto em repouso (fórmula de Mifflin-St Jeor): {value} kcal.",
+      "tdee": "Com a tua atividade (fator {factor}): {value} kcal.",
+      "deficit": "Para perderes peso devagar, retirámos {pct}%.",
+      "minimum": "Nunca descemos abaixo de 1.300 kcal por dia.",
+      "protein": "Proteína: {perKg} g por kg de peso, para proteger os músculos e os ossos.",
+      "blocked": "Com o teu peso atual, o plano não inclui perder peso."
+    },
+    "targetsMissing": "Para calcular as tuas metas, falta-nos a altura, o peso, a atividade ou o objetivo.",
+    "hideCalories": "Esconder as calorias no ecrã Hoje",
+    "hideWeight": "Esconder o peso e a cintura",
+    "weight": "Peso (kg)",
+    "waist": "Cintura (cm, opcional)",
+    "weightDate": "Data",
+    "addWeight": "Registar",
+    "weightSaved": "Registo guardado.",
+    "weightEmpty": "Ainda não há registos de peso. Registar é opcional.",
+    "weightChart": "Evolução do peso",
+    "weightLast": "Último registo: {value} kg em {date}",
+    "weightErrors": {
+      "invalid": "Indica um peso entre 30 e 300 kg ou uma cintura entre 40 e 200 cm.",
+      "server": "Não foi possível guardar. Tenta outra vez."
+    },
+    "reminderNames": {
+      "checkin": "Registo diário",
+      "water": "Água",
+      "workout": "Treino",
+      "bedtime": "Hora de deitar"
+    },
+    "reminderAt": "Hora",
+    "remindersNote": "No máximo 2 notificações por dia. Os lembretes chegam como notificações quando a NutriPhase está no ecrã inicial do telemóvel.",
+    "subscriptionStatus": {
+      "trialing": "Período experimental até {date}",
+      "active": "Ativa, renova a {date}",
+      "canceling": "Cancelada: tens acesso até {date}",
+      "past_due": "Há um problema com o pagamento",
+      "none": "Sem subscrição ativa"
+    },
+    "plan": {
+      "annual": "Plano anual",
+      "monthly": "Plano mensal"
+    },
+    "manageSubscription": "Gerir subscrição e faturas",
+    "language": "Idioma",
+    "theme": "Aparência",
+    "aiFeatures": "Usar as funcionalidades com inteligência artificial",
+    "aiFeaturesHint": "Fotografias das refeições, assistente e relatório semanal. Os teus dados vão sem nome, email ou data de nascimento.",
+    "consentsTitle": "Os meus consentimentos",
+    "consent": {
+      "marketing": "Receber emails com dicas e novidades",
+      "analytics": "Estatísticas anónimas de utilização",
+      "health_data": "Tratamento dos meus dados de saúde"
+    },
+    "consentHealthNote": "Sem este consentimento não conseguimos criar o teu plano. Para o retirares, apaga a conta.",
+    "consentSince": "Desde {date}",
+    "export": "Descarregar os meus dados",
+    "exportHint": "Um ficheiro com tudo o que guardámos sobre ti.",
+    "delete": "Apagar a conta e todos os dados",
+    "deleteHint": "Apagamos o teu perfil, registos, fotografias e conversas, e cancelamos a subscrição. Não é possível desfazer.",
+    "deleteConfirmTitle": "Tens a certeza?",
+    "deleteConfirmText": "Para confirmar, escreve APAGAR.",
+    "deleteConfirmWord": "APAGAR",
+    "deleteConfirm": "Apagar definitivamente",
+    "deleteCancel": "Manter a conta",
+    "deleteError": "Não foi possível apagar a conta. Tenta outra vez ou responde a um dos nossos emails.",
+    "signOut": "Sair"
+  },
+  "Deleted": {
+    "title": "A tua conta foi apagada",
+    "text": "Apagámos os teus dados e cancelámos a subscrição. Obrigada por teres experimentado a NutriPhase.",
+    "home": "Voltar ao início"
+  },
+  "Tips": {
+    "general": [
+      "Inclui uma fonte de proteína em todas as refeições: ovos, iogurte, leguminosas, peixe ou carne.",
+      "Uma caminhada de 10 minutos depois das refeições ajuda a estabilizar o açúcar no sangue.",
+      "Bebe um copo de água ao acordar e outro antes de cada refeição."
+    ],
+    "hot_flashes": [
+      "Veste-te por camadas e tem um leque ou uma garrafa de água fria por perto.",
+      "Repara se o picante, o álcool ou bebidas quentes desencadeiam afrontamentos e anota-o no registo.",
+      "Quando sentires o calor a chegar, experimenta respirar devagar: 6 respirações por minuto durante 5 minutos."
+    ],
+    "night_sweats": [
+      "Mantém o quarto fresco, entre 16 e 19 °C, e usa lençóis de algodão.",
+      "Evita álcool e jantares pesados nas horas antes de deitar.",
+      "Deixa um copo de água e uma muda de roupa ao lado da cama."
+    ],
+    "brain_fog": [
+      "Faz uma lista curta das 3 coisas importantes de hoje.",
+      "Uma caminhada ao ar livre ajuda a clarear as ideias.",
+      "Dormir bem e beber água suficiente fazem diferença na concentração."
+    ],
+    "anxiety": [
+      "Experimenta 5 minutos de respiração lenta: inspira em 4 tempos e expira em 6.",
+      "Reduz a cafeína, sobretudo depois do almoço.",
+      "Movimento suave, como uma caminhada, ajuda a acalmar o corpo."
+    ],
+    "irritability": [
+      "Uma pausa de 5 minutos sozinha pode mudar o resto do dia.",
+      "Fome e cansaço aumentam a irritação: não saltes refeições.",
+      "Diz às pessoas próximas como te sentes. Não tens de explicar tudo."
+    ],
+    "aches": [
+      "Exercícios de mobilidade suaves de manhã ajudam a soltar as articulações.",
+      "O treino de força adaptado protege as articulações a longo prazo.",
+      "Inclui peixe gordo, nozes ou sementes de linhaça na semana."
+    ],
+    "bloating": [
+      "Come devagar e mastiga bem.",
+      "Aumenta a fibra aos poucos e bebe água ao longo do dia.",
+      "Uma caminhada leve depois da refeição ajuda a digestão."
+    ],
+    "headache": [
+      "Bebe água: a desidratação é uma causa comum de dor de cabeça.",
+      "Faz pausas do ecrã a cada hora.",
+      "Se as dores de cabeça forem novas, fortes ou frequentes, fala com o teu médico."
+    ]
+  },
+  "DayPlan": {
+    "meal": {
+      "breakfast": "Pequeno-almoço",
+      "morning_snack": "Lanche da manhã",
+      "lunch": "Almoço",
+      "afternoon_snack": "Lanche da tarde",
+      "dinner": "Jantar"
+    },
+    "workout": "Treino",
+    "minutes": "{minutes} min",
+    "markDone": "Marcar como feito: {title}",
+    "markUndone": "Desmarcar: {title}"
   }
 }

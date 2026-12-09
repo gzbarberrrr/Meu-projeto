@@ -11,3 +11,22 @@ export function formatNumber(value: number, locale: string) {
 export function formatDate(date: Date, locale: string) {
   return new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric" }).format(date);
 }
+
+/** Dia (AAAA-MM-DD) por extenso curto: "9 de dezembro". Sem conversões de fuso. */
+export function formatIsoDay(isoDate: string, locale: string) {
+  return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${isoDate}T12:00:00Z`));
+}
+
+/** Dia numérico: "09/12/2026". */
+export function formatIsoDate(isoDate: string, locale: string) {
+  return new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(`${isoDate}T12:00:00Z`));
+}
+
+/** Mês por extenso: "dezembro de 2026". */
+export function formatMonth(month: string, locale: string) {
+  return new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${month}-15T12:00:00Z`));
+}
+
+export function formatDecimal(value: number, locale: string, digits = 1) {
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: 0 }).format(value);
+}

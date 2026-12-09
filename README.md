@@ -8,6 +8,10 @@ PWA em Next.js (App Router) + TypeScript + Tailwind CSS + Supabase.
 **Fase 1 — Fundação** (concluída): tema visual, pt-PT/pt-BR, esquema Supabase com RLS, autenticação, PWA instalável.
 **Fase 2 — Funil e pagamentos** (concluída): landing page, questionário de 16 passos, resultado com o plano,
 página de planos, Stripe (checkout, webhooks, portal), emails transacionais e de recuperação, analítica com consentimento.
+**Fase 3 — Núcleo da app** (concluída): navegação com 5 separadores, onboarding guiado, Hoje, registo diário
+(com fila offline e bandeiras vermelhas), Sentir (calendário e tendências de 7/30/90 dias), Eu (perfil, metas
+explicadas, peso, lembretes, subscrição, consentimentos, exportar e apagar a conta). Comer e Mexer mostram um
+estado vazio até à fase 4.
 As fases seguintes estão descritas na especificação do produto (secção 16).
 
 ## Arrancar
@@ -30,6 +34,7 @@ Sem as variáveis do Supabase a app arranca na mesma; os formulários de conta m
    npx supabase db push
    psql "$DATABASE_URL" -f supabase/seed.sql
    ```
+   Em local: `npx supabase start` (usa `supabase/config.jsonc`, com Docker).
 3. Em *Authentication → URL Configuration*: `Site URL` = `NEXT_PUBLIC_SITE_URL` e adicionar
    `<site>/auth/callback` às *Redirect URLs*.
 4. Ativar os fornecedores Google e Apple em *Authentication → Providers*.
@@ -104,4 +109,7 @@ tests/unit/               testes
 - Questionário: passos condicionais, menores de 18 param, pré-visualização só com conteúdo publicado.
 - Emails: todos os modelos completos nas duas línguas, com o nome escapado; ligações assinadas que expiram.
 - Analítica: nunca envia email, nome ou peso.
+- Só `server/app/targets.ts` escreve metas e só `server/app/profile.ts` as lê para os ecrãs (números iguais em todo o lado).
+- Registo diário: escalas validadas, bandeiras vermelhas (sangramento pós-menopausa, dor no peito, autoagressão,
+  tristeza persistente, perda de peso não procurada), datas no fuso da utilizadora.
 - Contraste WCAG AA de todas as combinações de cores da paleta, em modo claro e escuro.

@@ -66,6 +66,11 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
+/* Ao sair da conta: apagar as páginas guardadas (têm dados pessoais). */
+self.addEventListener("message", (event) => {
+  if (event.data === "clear-pages") event.waitUntil(caches.delete(PAGES_CACHE));
+});
+
 /* Notificações (fase 6). */
 self.addEventListener("push", (event) => {
   if (!event.data) return;

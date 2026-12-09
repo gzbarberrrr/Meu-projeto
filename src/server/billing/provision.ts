@@ -1,4 +1,5 @@
 import "server-only";
+import { saveTargets } from "@/server/app/targets";
 import type Stripe from "stripe";
 import { createServiceClient } from "@/lib/supabase/server";
 import { calculateTargets } from "@/lib/nutrition/targets";
@@ -147,22 +148,5 @@ export async function applyQuizToAccount(userId: string, quiz: QuizSession) {
   if (a.weightKg) {
     await db.from("weight_logs").upsert({ user_id: userId, date: today, weight_kg: a.weightKg }, { onConflict: "user_id,date" });
   }
-  if (targets) {
-    await db.from("daily_targets").upsert(
-      {
-        user_id: userId,
-        start_date: today,
-        kcal: targets.kcal,
-        protein_g: targets.proteinG,
-        carbs_g: targets.carbsG,
-        fat_g: targets.fatG,
-        fiber_g: targets.fiberG,
-        calcium_mg: targets.calciumMg,
-        water_ml: targets.waterMl,
-        steps: targets.steps,
-        rules_version: targets.rulesVersion,
-      },
-      { onConflict: "user_id,start_date" },
-    );
-  }
+  if (targets) await saveTargets(db, userId, targets, today);
 }

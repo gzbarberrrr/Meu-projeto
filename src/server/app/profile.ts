@@ -1,0 +1,81 @@
+import "server-only";
+import { cache } from "react";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/session";
+import { todayIn } from "@/lib/dates";
+import type { ActivityLevel, Goal } from "@/config/nutrition-rules";
+
+export interface Reminder {
+  on: boolean;
+  time: string;
+}
+export type ReminderKey = "checkin" | "water" | "workout" | "bedtime";
+export type Reminders = Partial<Record<ReminderKey, Reminder>>;
+
+export interface AppProfile {
+  id: string;
+  name: string | null;
+  birth_date: string | null;
+  country: "PT" | "BR" | null;
+  locale: "pt-PT" | "pt-BR";
+  timezone: string;
+  phase: string | null;
+  hrt: string | null;
+  goal: Goal | null;
+  height_cm: number | null;
+  limitations: string[];
+  restrictions: string[];
+  foods_to_avoid: string[];
+  cooking_time: string | null;
+  activity_level: ActivityLevel | null;
+  strength_experience: string | null;
+  hide_calories: boolean;
+  hide_weight: boolean;
+  ai_enabled: boolean;
+  reminders: Reminders;
+  onboarding_completed_at: string | null;
+  created_at: string;
+}
+
+const COLUMNS =
+  "id, name, birth_date, country, locale, timezone, phase, hrt, goal, height_cm, limitations, restrictions, foods_to_avoid, cooking_time, activity_level, strength_experience, hide_calories, hide_weight, ai_enabled, reminders, onboarding_completed_at, created_at";
+
+/** Perfil completo da utilizadora com sessão (uma consulta por pedido). */
+export const getAppProfile = cache(async (): Promise<AppProfile | null> => {
+  const { user } = await getCurrentUser();
+  if (!user) return null;
+  const supabase = await createClient();
+  const { data } = await supabase.from("profiles").select(COLUMNS).eq("id", user.id).maybeSingle<AppProfile>();
+  return data;
+});
+
+export function profileToday(profile: Pick<AppProfile, "timezone"> | null) {
+  return todayIn(profile?.timezone || "Europe/Lisbon");
+}
+
+export interface DailyTargetsRow {
+  start_date: string;
+  kcal: number;
+  protein_g: number;
+  carbs_g: number;
+  fat_g: number;
+  fiber_g: number;
+  calcium_mg: number;
+  water_ml: number;
+  steps: number;
+  rules_version: string;
+}
+
+/** Metas em vigor nesta data (a mais recente que já começou). Fonte única para todos os ecrãs. */
+export const getTargetsFor = cache(async (userId: string, date: string): Promise<DailyTargetsRow | null> => {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("daily_targets")
+    .select("start_date, kcal, protein_g, carbs_g, fat_g, fiber_g, calcium_mg, water_ml, steps, rules_version")
+    .eq("user_id", userId)
+    .lte("start_date", date)
+    .order("start_date", { ascending: false })
+    .limit(1)
+    .maybeSingle<DailyTargetsRow>();
+  return data;
+});

@@ -51,6 +51,7 @@ export const ENGLISH_WORDS = [
   "back",
   "skip",
   "home",
+  "browser",
 ];
 
 function normalize(text: string) {

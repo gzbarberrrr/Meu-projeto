@@ -289,6 +289,37 @@ describe("RLS: cada utilizadora só vê os seus dados", () => {
     }
   });
 
+  it("água e notificações: cada uma só vê e escreve as suas", async () => {
+    await as(ANA, async (tx) => {
+      await tx.query("insert into public.water_logs (user_id, date, ml) values ($1, current_date, 500)", [ANA]);
+      await tx.query("insert into public.push_subscriptions (user_id, endpoint, p256dh, auth) values ($1, 'https://push.exemplo/ana', 'chave-publica-ana', 'segredo-ana')", [ANA]);
+    });
+    await as(BIA, async (tx) => {
+      expect((await tx.query("select * from public.water_logs")).rows).toHaveLength(0);
+      expect((await tx.query("select * from public.push_subscriptions")).rows).toHaveLength(0);
+      await expectDenied(tx, "insert into public.water_logs (user_id, date, ml) values ($1, current_date, 250)", [ANA], /row-level security/);
+    });
+  });
+
+  it("onboarding: só termina pela função, uma vez; lembretes e preferências são editáveis", async () => {
+    await as(ANA, async (tx) => {
+      await expectDenied(tx, "update public.profiles set onboarding_completed_at = now() where id = $1", [ANA], /permission denied/);
+      const first = (await tx.query<{ complete_onboarding: string }>("select public.complete_onboarding()")).rows[0].complete_onboarding;
+      expect(first).toBeTruthy();
+      const second = (await tx.query<{ complete_onboarding: string }>("select public.complete_onboarding()")).rows[0].complete_onboarding;
+      expect(String(second)).toBe(String(first));
+      await tx.query(`update public.profiles set reminders = '{"checkin": {"on": true, "time": "08:30"}}', hide_weight = true where id = $1`, [ANA]);
+      const me = (await tx.query<{ hide_weight: boolean; onboarding_completed_at: string | null }>("select hide_weight, onboarding_completed_at from public.profiles where id = $1", [ANA])).rows[0];
+      expect(me.hide_weight).toBe(true);
+      expect(me.onboarding_completed_at).toBeTruthy();
+      // A função só mexe no perfil de quem a chama.
+      expect((await tx.query("select 1 from public.profiles where id = $1", [BIA])).rows).toHaveLength(0);
+    });
+    await as("anon", async (tx) => {
+      await expectDenied(tx, "select public.complete_onboarding()", [], /permission denied/);
+    });
+  });
+
   it("conteúdos: o público só vê o que está publicado; a administração vê os rascunhos", async () => {
     expect(await as("anon", async (tx) => (await tx.query("select * from public.recipes")).rows.length)).toBe(0);
     expect(await as(ANA, async (tx) => (await tx.query("select * from public.recipes")).rows.length, "admin")).toBe(6);
