@@ -1,0 +1,146 @@
+{
+  "Metadata": {
+    "title": "NutriPhase · Alimentação, treino e sono para a tua fase da menopausa",
+    "description": "Um plano de alimentação, treino e sono feito para a perimenopausa, a menopausa e a pós-menopausa.",
+    "appName": "NutriPhase"
+  },
+  "Common": {
+    "appName": "NutriPhase",
+    "loading": "A carregar…",
+    "back": "Voltar",
+    "continue": "Continuar",
+    "save": "Guardar",
+    "or": "ou",
+    "skipToContent": "Saltar para o conteúdo"
+  },
+  "Home": {
+    "title": "Voltar a sentir-te tu.",
+    "promise": "Um plano de alimentação, treino e sono feito para a tua fase da menopausa, e não para uma rapariga de 25 anos.",
+    "cta": "Descobrir o meu plano",
+    "haveAccount": "Já tens conta?",
+    "signIn": "Entrar",
+    "comingSoon": "O questionário está quase pronto. Entretanto, podes criar a tua conta."
+  },
+  "Footer": {
+    "disclaimer": "A NutriPhase dá informação geral de bem-estar e não substitui aconselhamento médico.",
+    "language": "Idioma",
+    "install": "Instalar a app"
+  },
+  "Locale": {
+    "label": "Idioma",
+    "pt-PT": "Português (Portugal)",
+    "pt-BR": "Português (Brasil)"
+  },
+  "Theme": {
+    "toDark": "Mudar para modo escuro",
+    "toLight": "Mudar para modo claro",
+    "dark": "Modo escuro",
+    "light": "Modo claro"
+  },
+  "Auth": {
+    "signInTitle": "Bem-vinda de volta",
+    "signInSubtitle": "Entra para veres o teu plano de hoje.",
+    "signUpTitle": "Criar a tua conta",
+    "signUpSubtitle": "Demora um minuto. Os teus dados ficam guardados na União Europeia.",
+    "name": "Como te chamas?",
+    "namePlaceholder": "O teu primeiro nome",
+    "birthDate": "Data de nascimento",
+    "birthDateHint": "Usamos a data só para calcular as tuas metas. Nunca a partilhamos.",
+    "email": "Email",
+    "emailPlaceholder": "nome@exemplo.pt",
+    "password": "Palavra-passe",
+    "passwordHint": "Pelo menos 8 caracteres.",
+    "showPassword": "Mostrar palavra-passe",
+    "hidePassword": "Esconder palavra-passe",
+    "signIn": "Entrar",
+    "signUp": "Criar conta",
+    "signOut": "Sair",
+    "magicLink": "Enviar-me uma ligação para entrar",
+    "magicLinkHint": "Sem palavra-passe: recebes um email com uma ligação que te deixa entrar.",
+    "withGoogle": "Continuar com o Google",
+    "withApple": "Continuar com a Apple",
+    "forgotPassword": "Esqueceste-te da palavra-passe?",
+    "noAccount": "Ainda não tens conta?",
+    "createAccount": "Criar conta",
+    "haveAccount": "Já tens conta?",
+    "acceptTerms": "Li e aceito os Termos e a Política de Privacidade.",
+    "terms": "Termos",
+    "privacy": "Política de Privacidade",
+    "disclaimer": "A NutriPhase dá informação geral de bem-estar e não substitui aconselhamento médico.",
+    "checkEmailTitle": "Vê o teu email",
+    "checkEmailText": "Enviámos-te uma mensagem para {email}. Abre a ligação nesse email para continuares. Se não a encontrares, espreita a pasta de lixo.",
+    "resetTitle": "Recuperar a palavra-passe",
+    "resetSubtitle": "Diz-nos o teu email e enviamos-te uma ligação para escolheres uma nova.",
+    "resetSend": "Enviar ligação",
+    "newPasswordTitle": "Escolhe uma nova palavra-passe",
+    "newPasswordSave": "Guardar palavra-passe",
+    "passwordUpdated": "Palavra-passe atualizada. Já podes continuar.",
+    "completeTitle": "Só mais um passo",
+    "completeSubtitle": "Para preparar o teu plano, precisamos do teu nome e da tua data de nascimento.",
+    "underAgeTitle": "A NutriPhase é para mulheres adultas",
+    "underAgeText": "Esta app foi pensada para mulheres a partir dos 18 anos, por isso não podemos criar a tua conta. Se tiveres dúvidas sobre o teu corpo, fala com um adulto de confiança ou com o teu médico de família.",
+    "errors": {
+      "generic": "Algo não correu bem do nosso lado. Tenta outra vez daqui a pouco.",
+      "notConfigured": "O serviço de contas ainda não está ligado. Tenta outra vez mais tarde.",
+      "invalidCredentials": "O email ou a palavra-passe não estão certos. Confirma e tenta outra vez.",
+      "emailInvalid": "Este email não parece completo. Confirma se tem um @ e um domínio.",
+      "passwordShort": "A palavra-passe precisa de ter pelo menos 8 caracteres.",
+      "nameRequired": "Diz-nos o teu nome, para te podermos tratar por ele.",
+      "birthDateInvalid": "Indica a data de nascimento completa.",
+      "underAge": "A NutriPhase é só para maiores de 18 anos.",
+      "termsRequired": "Para criar a conta, precisas de aceitar os Termos e a Política de Privacidade.",
+      "emailTaken": "Já existe uma conta com este email. Experimenta entrar.",
+      "rateLimited": "Foram muitas tentativas seguidas. Espera um minuto e tenta outra vez.",
+      "linkExpired": "Esta ligação já expirou. Pede uma nova e usa-a nos próximos minutos."
+    },
+    "useMagicLink": "Prefiro receber uma ligação por email",
+    "usePassword": "Entrar com palavra-passe"
+  },
+  "Today": {
+    "greeting": "Olá, {name}",
+    "greetingNoName": "Olá",
+    "placeholder": "A tua página de hoje está a ser preparada. Em breve vais ver aqui o teu registo diário, as refeições e o treino do dia."
+  },
+  "Install": {
+    "title": "Instalar a NutriPhase no telemóvel",
+    "intro": "Assim abres a NutriPhase como qualquer outra app, com um toque no ecrã inicial.",
+    "installButton": "Instalar agora",
+    "installed": "A NutriPhase já está instalada neste aparelho.",
+    "iosTitle": "No iPhone (Safari)",
+    "iosStep1": "Abre esta página no Safari.",
+    "iosStep2": "Toca no botão Partilhar (o quadrado com uma seta para cima), na barra de baixo.",
+    "iosStep3": "Desce e escolhe \"Adicionar ao ecrã principal\".",
+    "iosStep4": "Toca em \"Adicionar\". O ícone da NutriPhase aparece no ecrã inicial.",
+    "androidTitle": "No Android (Chrome)",
+    "androidStep1": "Abre esta página no Chrome.",
+    "androidStep2": "Toca no menu (os três pontos no canto de cima).",
+    "androidStep3": "Escolhe \"Instalar app\" ou \"Adicionar ao ecrã principal\".",
+    "androidStep4": "Confirma. O ícone da NutriPhase aparece no ecrã inicial."
+  },
+  "Offline": {
+    "title": "Estás sem ligação à internet",
+    "text": "Não faz mal. Quando a ligação voltar, a NutriPhase continua de onde ficaste.",
+    "retry": "Tentar outra vez"
+  },
+  "NotFound": {
+    "title": "Esta página não existe",
+    "text": "Pode ter mudado de sítio. Volta ao início e seguimos daí.",
+    "home": "Voltar ao início"
+  },
+  "Legal": {
+    "termsTitle": "Termos de utilização",
+    "privacyTitle": "Política de privacidade",
+    "draftNotice": "Versão provisória. O texto final está a ser revisto por um jurista e fica disponível antes do lançamento.",
+    "privacyPoints": [
+      "Os teus dados ficam guardados em servidores na União Europeia.",
+      "Os dados de saúde (sintomas, sono, peso) só são tratados com o teu consentimento explícito, que podes retirar a qualquer momento.",
+      "Algumas funcionalidades usam um fornecedor de inteligência artificial (Anthropic). Nunca lhe enviamos o teu nome, email ou data de nascimento.",
+      "Podes exportar ou apagar todos os teus dados a partir do teu perfil."
+    ],
+    "termsPoints": [
+      "A NutriPhase é para maiores de 18 anos.",
+      "A NutriPhase dá informação geral de bem-estar e não substitui aconselhamento médico.",
+      "Podes cancelar a subscrição quando quiseres."
+    ]
+  }
+}

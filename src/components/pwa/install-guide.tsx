@@ -1,0 +1,106 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Download, Share, MoreVertical, CheckCircle2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+type Platform = "ios" | "android" | "other";
+
+function detectPlatform(): Platform {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/i.test(ua) || (ua.includes("Mac") && navigator.maxTouchPoints > 1)) return "ios";
+  if (/Android/i.test(ua)) return "android";
+  return "other";
+}
+
+function isStandalone() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
+}
+
+export function InstallGuide() {
+  const t = useTranslations("Install");
+  const [platform, setPlatform] = useState<Platform>("other");
+  const [installed, setInstalled] = useState(false);
+  const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
+
+  useEffect(() => {
+    // Só no browser: a deteção depende do aparelho.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPlatform(detectPlatform());
+    setInstalled(isStandalone());
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      setDeferred(e as BeforeInstallPromptEvent);
+    };
+    const onInstalled = () => setInstalled(true);
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  if (installed) {
+    return (
+      <Card className="flex items-center gap-3">
+        <CheckCircle2 className="size-6 text-success-ink" aria-hidden />
+        <p>{t("installed")}</p>
+      </Card>
+    );
+  }
+
+  const ios = (
+    <Card key="ios">
+      <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold">
+        <Share className="size-6" aria-hidden /> {t("iosTitle")}
+      </h2>
+      <ol className="list-decimal space-y-3 pl-6">
+        <li>{t("iosStep1")}</li>
+        <li>{t("iosStep2")}</li>
+        <li>{t("iosStep3")}</li>
+        <li>{t("iosStep4")}</li>
+      </ol>
+    </Card>
+  );
+
+  const android = (
+    <Card key="android">
+      <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold">
+        <MoreVertical className="size-6" aria-hidden /> {t("androidTitle")}
+      </h2>
+      {deferred ? (
+        <Button
+          size="full"
+          className="mb-4"
+          onClick={async () => {
+            await deferred.prompt();
+            await deferred.userChoice;
+            setDeferred(null);
+          }}
+        >
+          <Download aria-hidden /> {t("installButton")}
+        </Button>
+      ) : null}
+      <ol className="list-decimal space-y-3 pl-6">
+        <li>{t("androidStep1")}</li>
+        <li>{t("androidStep2")}</li>
+        <li>{t("androidStep3")}</li>
+        <li>{t("androidStep4")}</li>
+      </ol>
+    </Card>
+  );
+
+  // Mostra primeiro as instruções do aparelho dela.
+  return <div className="flex flex-col gap-6">{platform === "android" ? [android, ios] : [ios, android]}</div>;
+}

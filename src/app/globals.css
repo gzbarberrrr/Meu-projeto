@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+
+/* Modo escuro por classe (.dark no <html>), escolhido pela utilizadora. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Valores iguais a src/lib/palette.ts (verificados em tests/unit/contrast.test.ts). */
+:root {
+  --np-primary: #6b3e5e;
+  --np-primary-foreground: #ffffff;
+  --np-secondary: #c9785d;
+  --np-secondary-ink: #9a4f36;
+  --np-background: #fbf7f2;
+  --np-surface: #ffffff;
+  --np-border: #ede4da;
+  --np-text: #2b2227;
+  --np-text-muted: #6e6168;
+  --np-success: #6f9a7a;
+  --np-success-ink: #3f6b4b;
+  --np-warning: #d9a441;
+  --np-warning-ink: #7a5512;
+  --np-error: #b5483f;
+  color-scheme: light;
+}
+
+.dark {
+  --np-primary: #d9a9c9;
+  --np-primary-foreground: #2b1626;
+  --np-secondary: #c9785d;
+  --np-secondary-ink: #e9a48c;
+  --np-background: #1c1619;
+  --np-surface: #271f23;
+  --np-border: #3d3238;
+  --np-text: #f5eee8;
+  --np-text-muted: #c9bbc2;
+  --np-success: #6f9a7a;
+  --np-success-ink: #a6ccb0;
+  --np-warning: #d9a441;
+  --np-warning-ink: #ebc77e;
+  --np-error: #f0948b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-primary: var(--np-primary);
+  --color-primary-foreground: var(--np-primary-foreground);
+  --color-secondary: var(--np-secondary);
+  --color-secondary-ink: var(--np-secondary-ink);
+  --color-background: var(--np-background);
+  --color-surface: var(--np-surface);
+  --color-border: var(--np-border);
+  --color-foreground: var(--np-text);
+  --color-muted: var(--np-text-muted);
+  --color-success: var(--np-success);
+  --color-success-ink: var(--np-success-ink);
+  --color-warning: var(--np-warning);
+  --color-warning-ink: var(--np-warning-ink);
+  --color-error: var(--np-error);
+  --color-ring: var(--np-primary);
+
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /*
+   * Escala de texto em rem (acompanha o tamanho de letra do sistema).
+   * Nada abaixo de 16px; o corpo do texto é 17px; títulos de ecrã 28px+.
+   */
+  --text-xs: 1rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 1.2;
+  --text-4xl: 2.625rem;
+  --text-4xl--line-height: 1.12;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* Alvo de toque mínimo (48px). */
+  --spacing-touch: 3rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-base antialiased;
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-balance;
+    font-optical-sizing: auto;
+  }
+  :focus-visible {
+    outline: 3px solid var(--np-primary);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
