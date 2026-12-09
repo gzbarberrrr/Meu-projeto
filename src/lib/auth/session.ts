@@ -23,3 +23,15 @@ export const getCurrentUser = cache(async () => {
     .maybeSingle<ProfileSummary>();
   return { user: data.user, profile };
 });
+
+/** Subscrição ativa ou em período experimental (a mesma regra da base de dados). */
+export const hasActiveSubscription = cache(async () => {
+  if (!isSupabaseConfigured()) return false;
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("has_active_subscription");
+  return data === true;
+});
+
+export function isAdminUser(user: { app_metadata?: Record<string, unknown> } | null) {
+  return user?.app_metadata?.role === "admin";
+}

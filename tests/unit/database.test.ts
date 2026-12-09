@@ -277,6 +277,18 @@ describe("RLS: cada utilizadora só vê os seus dados", () => {
     expect(admin).toBe(1);
   });
 
+  it("funil: eventos do Stripe, registo de emails e procura por email são só do servidor", async () => {
+    await db.query("insert into public.stripe_events (id, type) values ('evt_1', 'checkout.session.completed')");
+    for (const who of ["anon", ANA] as const) {
+      await as(who, async (tx) => {
+        expect((await tx.query("select * from public.stripe_events")).rows).toHaveLength(0);
+        expect((await tx.query("select * from public.email_log")).rows).toHaveLength(0);
+        await expectDenied(tx, "insert into public.email_log (user_id, template, status) values ($1, 'welcome', 'sent')", [ANA], /row-level security|permission denied/);
+        await expectDenied(tx, "select public.user_id_by_email('ana@exemplo.pt')", [], /permission denied/);
+      });
+    }
+  });
+
   it("conteúdos: o público só vê o que está publicado; a administração vê os rascunhos", async () => {
     expect(await as("anon", async (tx) => (await tx.query("select * from public.recipes")).rows.length)).toBe(0);
     expect(await as(ANA, async (tx) => (await tx.query("select * from public.recipes")).rows.length, "admin")).toBe(6);

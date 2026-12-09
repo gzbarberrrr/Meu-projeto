@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { track } from "@/lib/analytics/client";
 import { Download, Share, MoreVertical, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -37,12 +38,32 @@ export function InstallGuide() {
     // Só no browser: a deteção depende do aparelho.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPlatform(detectPlatform());
-    setInstalled(isStandalone());
+    const standalone = isStandalone();
+    setInstalled(standalone);
+    // No iPhone não há evento de instalação: conta a primeira abertura a partir do ecrã inicial.
+    if (standalone) {
+      try {
+        if (!localStorage.getItem("np-install-tracked")) {
+          localStorage.setItem("np-install-tracked", "1");
+          track("app_install", { platform: detectPlatform() });
+        }
+      } catch {
+        // sem armazenamento
+      }
+    }
     const onPrompt = (e: Event) => {
       e.preventDefault();
       setDeferred(e as BeforeInstallPromptEvent);
     };
-    const onInstalled = () => setInstalled(true);
+    const onInstalled = () => {
+      setInstalled(true);
+      try {
+        localStorage.setItem("np-install-tracked", "1");
+      } catch {
+        // sem armazenamento
+      }
+      track("app_install", { platform: detectPlatform() });
+    };
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
     return () => {

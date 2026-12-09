@@ -19,7 +19,89 @@
     "cta": "Descobrir o meu plano",
     "haveAccount": "Já tem conta?",
     "signIn": "Entrar",
-    "comingSoon": "O questionário está quase pronto. Enquanto isso, você pode criar a sua conta."
+    "eyebrow": "Para mulheres na peri e pós-menopausa",
+    "quizNote": "Questionário de 2 minutos. Você não precisa de cartão para fazer.",
+    "validatedBy": "Plano revisado por {name}, {credential}",
+    "familiarTitle": "Isso parece familiar?",
+    "familiar": {
+      "belly": {
+        "title": "A barriga mudou",
+        "text": "Você come como sempre, mas o peso foi para a barriga e não sai."
+      },
+      "sleep": {
+        "title": "Noites interrompidas",
+        "text": "Você acorda às 3 da manhã e não consegue mais dormir."
+      },
+      "energy": {
+        "title": "Sem energia",
+        "text": "No meio da tarde você precisa de açúcar ou café para aguentar."
+      },
+      "hot": {
+        "title": "Fogachos",
+        "text": "O calor aparece do nada, de dia ou de noite."
+      },
+      "mood": {
+        "title": "Humor em montanha-russa",
+        "text": "Irritação, ansiedade ou névoa mental que antes não existiam."
+      },
+      "joints": {
+        "title": "Articulações e músculos",
+        "text": "Dores nos joelhos e nas costas, e menos força do que antes."
+      }
+    },
+    "whyTitle": "Por que as dietas comuns deixaram de funcionar",
+    "why": [
+      "Com a queda do estrogênio, o corpo passa a perder massa muscular mais rápido e a guardar gordura de outro jeito, principalmente na barriga.",
+      "Cortar muitas calorias piora isso: você perde músculo, fica com fome e cansada, e o peso volta. Não é falta de força de vontade.",
+      "O que ajuda é outra coisa: proteína suficiente em todas as refeições, treino de força adaptado, sono bom e comida de verdade, sem cortes radicais."
+    ],
+    "howTitle": "Como funciona",
+    "how": [
+      {
+        "title": "Você responde ao questionário",
+        "text": "Fase da menopausa, sintomas, rotina e preferências. Leva cerca de 2 minutos."
+      },
+      {
+        "title": "Você recebe o seu plano",
+        "text": "Calorias, proteína e refeições calculadas para você, com receitas simples do dia a dia."
+      },
+      {
+        "title": "Você acompanha pelo celular",
+        "text": "Registro diário em segundos, treinos curtos em casa e ajustes conforme você se sente."
+      }
+    ],
+    "nutritionistTitle": "Quem está por trás do plano",
+    "testimonialsTitle": "O que dizem as nossas usuárias",
+    "testimonialAge": "{age} anos",
+    "faqTitle": "Perguntas frequentes",
+    "faq": [
+      {
+        "q": "Ainda menstruo. Isso é para mim?",
+        "a": "Sim. A perimenopausa costuma começar depois dos 40, ainda com menstruação. O plano se adapta à fase em que você está."
+      },
+      {
+        "q": "Vou ter que passar fome?",
+        "a": "Não. O plano nunca fica abaixo de 1300 kcal por dia e prioriza proteína e fibras, para você se sentir saciada."
+      },
+      {
+        "q": "Substitui o meu médico?",
+        "a": "Não. A NutriPhase ajuda com alimentação, treino e hábitos, mas não faz diagnósticos nem receita medicamentos. Converse sempre com o seu médico sobre os seus sintomas."
+      },
+      {
+        "q": "Funciona se eu fizer reposição hormonal?",
+        "a": "Sim. Perguntamos isso no questionário e o plano leva isso em conta. A reposição hormonal é uma decisão sua com o seu médico."
+      },
+      {
+        "q": "Quanto custa e posso cancelar?",
+        "a": "Você tem {trialDays} dias para experimentar. Depois, {annual} por ano ou {monthly} por mês. Você cancela quando quiser, em dois cliques, sem telefonemas."
+      },
+      {
+        "q": "Preciso instalar algo da loja de aplicativos?",
+        "a": "Não. A NutriPhase abre no navegador e você pode colocá-la na tela inicial do celular, como um aplicativo."
+      }
+    ],
+    "finalTitle": "Comece pelo seu plano",
+    "finalText": "Responda a algumas perguntas e veja o que você pode mudar já nesta semana."
   },
   "Footer": {
     "disclaimer": "A NutriPhase oferece informação geral de bem-estar e não substitui orientação médica.",
@@ -142,5 +224,357 @@
       "A NutriPhase oferece informação geral de bem-estar e não substitui orientação médica.",
       "Você pode cancelar a assinatura quando quiser."
     ]
+  },
+  "Quiz": {
+    "metaTitle": "Descubra o seu plano",
+    "progress": "Pergunta {current} de {total}",
+    "back": "Voltar",
+    "continue": "Continuar",
+    "privacyNote": "As suas respostas ficam guardadas de forma anônima até você nos informar o seu e-mail.",
+    "chooseMany": "Você pode escolher várias.",
+    "age": {
+      "title": "Quantos anos você tem?",
+      "label": "A sua idade",
+      "placeholder": "Escolha a sua idade",
+      "under18": "Menos de 18 anos",
+      "years": "{age} anos"
+    },
+    "under18": {
+      "title": "Este app é para mulheres adultas",
+      "text": "A NutriPhase foi pensada para mulheres a partir dos 18 anos, por isso o questionário termina aqui. Se tiver dúvidas sobre o seu corpo, converse com um adulto de confiança ou com o seu médico.",
+      "home": "Voltar ao início"
+    },
+    "phase": {
+      "title": "Como você descreve a sua fase?",
+      "perimenopause": "Ainda menstruo, mas de forma irregular",
+      "menopause": "Sem menstruar há menos de 12 meses",
+      "postmenopause": "Sem menstruar há mais de 12 meses",
+      "surgical_or_treatment": "Menopausa cirúrgica ou por tratamento",
+      "unknown": "Não sei"
+    },
+    "symptoms": {
+      "title": "Quais sintomas você sente?",
+      "none": "Nenhum destes"
+    },
+    "symptom": {
+      "hot_flashes": "Ondas de calor",
+      "night_sweats": "Suores noturnos",
+      "insomnia": "Insônia",
+      "brain_fog": "Névoa mental",
+      "anxiety": "Ansiedade",
+      "irritability": "Irritabilidade",
+      "fatigue": "Cansaço",
+      "joint_pain": "Dores nas articulações",
+      "belly_weight": "Aumento de peso na barriga",
+      "bloating": "Inchaço",
+      "low_libido": "Libido baixa",
+      "dryness": "Secura"
+    },
+    "mainSymptom": {
+      "title": "Qual incomoda mais?",
+      "hint": "Vamos começar por ele."
+    },
+    "validation": {
+      "title": "Você não está sozinha.",
+      "text": "Estes sintomas são muito comuns nesta fase, e a alimentação, o movimento e o sono podem ajudar. Não é falta de força de vontade: o seu corpo está mudando, e isso é normal."
+    },
+    "hrt": {
+      "title": "Você faz terapia hormonal?",
+      "yes": "Sim",
+      "no": "Não",
+      "considering": "Estou pensando nisso",
+      "prefer_not_to_say": "Prefiro não dizer",
+      "hint": "O plano funciona com e sem terapia hormonal."
+    },
+    "body": {
+      "title": "Qual é a sua altura e o seu peso atual?",
+      "height": "Altura (cm)",
+      "weight": "Peso (kg)",
+      "hint": "Usamos estes números só para calcular as suas metas.",
+      "invalidHeight": "Informe uma altura entre 120 e 220 cm.",
+      "invalidWeight": "Informe um peso entre 30 e 300 kg."
+    },
+    "goal": {
+      "title": "Qual é o seu objetivo principal?",
+      "lose_weight": "Perder peso",
+      "more_energy": "Ter mais energia",
+      "sleep_better": "Dormir melhor",
+      "strength_and_bones": "Ganhar força e cuidar dos ossos",
+      "manage_symptoms": "Controlar os sintomas",
+      "loseWeightBlocked": "Pelo seu peso e altura, perder peso não é o melhor caminho agora. Sugerimos ganhar força e energia: é isso que protege os seus músculos e os seus ossos."
+    },
+    "sleep": {
+      "title": "Como está o seu sono?",
+      "1": "Muito ruim",
+      "2": "Ruim",
+      "3": "Mais ou menos",
+      "4": "Bom",
+      "5": "Muito bom"
+    },
+    "activity": {
+      "title": "Quanto você se movimenta por semana?",
+      "sedentary": "Pouco: passo o dia sentada",
+      "light": "Um pouco: caminho de vez em quando",
+      "moderate": "Moderado: me movimento 2 a 3 vezes por semana",
+      "active": "Ativa: 4 a 5 vezes por semana",
+      "very_active": "Muito ativa: quase todos os dias"
+    },
+    "strength": {
+      "title": "Você já faz treino de força?",
+      "never": "Nunca",
+      "sometimes": "Às vezes",
+      "regularly": "Regularmente"
+    },
+    "limitations": {
+      "title": "Você tem alguma limitação física?",
+      "knees": "Joelhos",
+      "back": "Costas",
+      "shoulders": "Ombros",
+      "pelvic_floor": "Assoalho pélvico",
+      "none": "Nenhuma"
+    },
+    "food": {
+      "title": "Você tem alguma restrição alimentar?",
+      "vegetarian": "Vegetariana",
+      "lactose_free": "Sem lactose",
+      "gluten_free": "Sem glúten",
+      "fish_free": "Sem peixe",
+      "none": "Nenhuma",
+      "dislikesLabel": "Alimentos de que você não gosta (opcional)",
+      "dislikesPlaceholder": "Ex.: coentro, berinjela",
+      "dislikesHint": "Separe com vírgulas."
+    },
+    "cooking": {
+      "title": "Quanto tempo você tem para cozinhar?",
+      "min_15": "15 minutos",
+      "min_30": "30 minutos",
+      "enjoys_cooking": "Gosto de cozinhar"
+    },
+    "preparing": {
+      "title": "Preparando o seu plano…",
+      "sleepDinner": "Ajustando o jantar para você dormir melhor…",
+      "hotFlashes": "Tirando a pimenta das refeições da noite…",
+      "knees": "Escolhendo treinos sem impacto nos joelhos…",
+      "pelvicFloor": "Escolhendo treinos sem saltos, pensando no assoalho pélvico…",
+      "vegetarian": "Escolhendo receitas vegetarianas…",
+      "protein": "Calculando a proteína para proteger os seus músculos…",
+      "strength": "Montando treinos de força sob medida…",
+      "firstDay": "Juntando tudo no seu primeiro dia…"
+    },
+    "email": {
+      "title": "O seu plano está quase pronto",
+      "subtitle": "Informe o seu nome e o seu e-mail para mostrarmos o plano e salvá-lo.",
+      "name": "Como você se chama?",
+      "namePlaceholder": "Seu primeiro nome",
+      "email": "E-mail",
+      "emailPlaceholder": "nome@exemplo.com.br",
+      "terms": "Li e aceito os Termos e a Política de Privacidade.",
+      "health": "Aceito que a NutriPhase trate os meus dados de saúde (sintomas, peso, sono) para criar e acompanhar o meu plano. Posso retirar este consentimento a qualquer momento.",
+      "ai": "Quero usar as funcionalidades com inteligência artificial. Para isso, alguns dados (sem o meu nome nem o meu e-mail) são processados pela Anthropic, um fornecedor de IA. Opcional.",
+      "marketing": "Quero receber dicas, receitas e novidades por e-mail. Opcional.",
+      "required": "obrigatório",
+      "submit": "Ver o meu plano",
+      "errors": {
+        "name": "Diga o seu nome, para podermos chamar você por ele.",
+        "email": "Este e-mail não parece completo. Confira se tem um @ e um domínio.",
+        "terms": "Para continuar, você precisa aceitar os Termos e a Política de Privacidade.",
+        "health": "Sem este consentimento não conseguimos criar o seu plano, porque ele usa os seus sintomas.",
+        "incomplete": "Faltam algumas respostas. Volte e complete-as.",
+        "generic": "Algo deu errado do nosso lado. Tente de novo daqui a pouco."
+      }
+    }
+  },
+  "Result": {
+    "metaTitle": "O seu plano",
+    "title": "{name}, o seu plano para {phase} está pronto.",
+    "phase": {
+      "perimenopause": "a perimenopausa",
+      "menopause": "a menopausa",
+      "postmenopause": "a pós-menopausa",
+      "surgical_or_treatment": "a menopausa cirúrgica ou por tratamento",
+      "unknown": "esta fase"
+    },
+    "symptomsTitle": "O que o seu plano faz por você",
+    "symptomPlan": {
+      "hot_flashes": "Jantares mais leves e sem pimenta, menos álcool e cafeína à noite, e 5 minutos de respiração para os momentos de calor.",
+      "night_sweats": "Jantar mais cedo e mais leve, e uma rotina para a hora de dormir que ajuda a noite a correr melhor.",
+      "insomnia": "Jantares que ajudam a dormir, cafeína só de manhã e uma rotina de sono simples.",
+      "brain_fog": "Refeições regulares com proteína e gorduras boas, e movimento diário para a energia e a concentração.",
+      "anxiety": "Sessões curtas de respiração e relaxamento, e refeições em horários certos para evitar quedas de energia.",
+      "irritability": "Refeições regulares, caminhadas e pausas para respirar ao longo do dia.",
+      "fatigue": "Proteína em todas as refeições, água ao longo do dia e treinos curtos que dão energia em vez de tirar.",
+      "joint_pain": "Treinos de mobilidade e de força sem impacto, e receitas com ômega-3.",
+      "belly_weight": "Proteína suficiente e treino de força para preservar os músculos, com um déficit moderado e sem dietas extremas.",
+      "bloating": "Fibra introduzida aos poucos, água suficiente e refeições sem pressa.",
+      "low_libido": "Mais energia e um sono melhor, que muitas vezes ajudam. E perguntas para você levar à sua médica.",
+      "dryness": "Água suficiente, gorduras boas e perguntas para você levar à sua médica."
+    },
+    "noSymptoms": "Um plano para você manter a energia, a força e os ossos fortes nesta fase.",
+    "targetTitle": "A sua meta diária",
+    "target": "{kcal} kcal e {protein} g de proteína por dia, para {purpose}.",
+    "purpose": {
+      "lose_weight": "você perder peso sem perder músculo",
+      "strength_and_bones": "você ganhar força e cuidar dos ossos",
+      "more_energy": "você ter mais energia ao longo do dia",
+      "sleep_better": "você dormir melhor e acordar com mais energia",
+      "manage_symptoms": "dar ao seu corpo o que ele precisa nesta fase"
+    },
+    "weightLossBlocked": "Pelo seu peso e altura, o plano foca em ganhar força e energia em vez de perder peso.",
+    "howCalculated": "Calculado a partir da sua idade, altura, peso e atividade. Você pode ver os detalhes no seu perfil.",
+    "dayTitle": "Um dia do seu plano",
+    "meal": {
+      "breakfast": "Café da manhã",
+      "morning_snack": "Lanche da manhã",
+      "lunch": "Almoço",
+      "afternoon_snack": "Lanche da tarde",
+      "dinner": "Jantar"
+    },
+    "minutes": "{minutes} min",
+    "kcal": "{kcal} kcal",
+    "workoutLabel": "Treino do dia",
+    "dayEmpty": "As receitas e o treino do seu primeiro dia ficam prontos quando você entrar no app.",
+    "expectationTitle": "O que você pode esperar",
+    "expectation": "Muitas mulheres sentem mais energia nas primeiras 2 a 3 semanas. Cada corpo tem o seu ritmo, e o plano se ajusta com você.",
+    "cta": "Começar o meu plano",
+    "notFound": "Não encontramos este plano. Faça o questionário de novo, leva 3 minutos.",
+    "restart": "Fazer o questionário"
+  },
+  "Plans": {
+    "metaTitle": "Escolher o plano",
+    "title": "Escolha o seu plano",
+    "subtitle": "Tudo o que você precisa para se sentir bem nesta fase, em um só lugar.",
+    "annual": "Anual",
+    "monthly": "Mensal",
+    "bestValue": "Melhor escolha",
+    "perYear": "{price}/ano",
+    "perMonth": "{price}/mês",
+    "annualEquivalent": "Equivale a {price} por mês",
+    "trial": {
+      "free_7_days": "7 dias grátis",
+      "first_week_1eur": "Primeira semana por {price}"
+    },
+    "trialThen": {
+      "free_7_days": "Depois, {price}. Cancele quando quiser.",
+      "first_week_1eur": "Depois, {price}. Cancele quando quiser."
+    },
+    "benefitsTitle": "O que você ganha",
+    "benefits": [
+      "Saber o que comer em cada dia, com receitas simples e ingredientes do supermercado.",
+      "Treinos de força curtos e seguros, que cuidam dos seus músculos e dos seus ossos.",
+      "Entender o que piora e o que melhora os seus sintomas, com um registro de 30 segundos por dia.",
+      "Noites mais tranquilas, com jantares e rotinas pensados para dormir melhor.",
+      "Levar os seus dados à consulta, em um documento simples para mostrar ao seu médico.",
+      "Respostas às suas dúvidas a qualquer hora, sem julgamentos."
+    ],
+    "guarantee": "Garantia de {days} dias: se não for para você, devolvemos o dinheiro.",
+    "reminder": "Avisamos você por e-mail 2 dias antes de acabar o período grátis.",
+    "reminderPaidWeek": "Avisamos você por e-mail 2 dias antes de começar a mensalidade.",
+    "offer": "A sua oferta está aplicada. Válida até {date}.",
+    "cta": "Continuar para o pagamento",
+    "secure": "Pagamento seguro com cartão, Apple Pay ou Google Pay.",
+    "planLabel": "Escolher o plano",
+    "errors": {
+      "notConfigured": "O pagamento ainda não está conectado. Tente de novo mais tarde.",
+      "generic": "Não conseguimos abrir o pagamento. Tente de novo daqui a pouco."
+    }
+  },
+  "Welcome": {
+    "metaTitle": "Boas-vindas",
+    "title": "Boas-vindas à NutriPhase!",
+    "ok": "O seu plano já está esperando por você. Começamos com um registro rápido de como você se sente hoje.",
+    "login": "O pagamento está confirmado. Para entrar, use o seu e-mail: enviamos um link para você entrar sem senha.",
+    "pending": "Estamos confirmando o seu pagamento. Pode levar um minuto. Se não entrar em seguida, use o seu e-mail para entrar.",
+    "start": "Começar agora",
+    "signIn": "Entrar com o meu e-mail",
+    "installTitle": "Coloque a NutriPhase na tela do celular"
+  },
+  "Emails": {
+    "footer": "A NutriPhase oferece informação geral de bem-estar e não substitui orientação médica.",
+    "unsubscribe": "Não quero receber mais estes e-mails",
+    "greeting": "Olá, {name}.",
+    "greetingNoName": "Olá.",
+    "plan_ready": {
+      "subject": "{name}, o seu plano está pronto",
+      "preview": "Guardamos o seu plano para você voltar a ele.",
+      "body": [
+        "Obrigada por nos contar como você se sente. Guardamos o seu plano para você voltar a ele quando quiser.",
+        "Lá você encontra o que o plano faz por cada um dos seus sintomas, a sua meta diária e um dia de exemplo."
+      ],
+      "cta": "Ver o meu plano"
+    },
+    "recovery_recipe": {
+      "subject": "Um jantar leve para noites com menos calor",
+      "preview": "Uma receita da NutriPhase, pronta em {minutes} minutos.",
+      "body": [
+        "Noites com ondas de calor são mesmo cansativas. Um jantar mais leve, sem pimenta e sem álcool, é uma das coisas simples que muitas mulheres dizem ajudar.",
+        "Esta é uma das receitas do plano: {recipe}. Fica pronta em {minutes} minutos."
+      ],
+      "cta": "Ver o meu plano"
+    },
+    "recovery_myth": {
+      "subject": "Mito: na menopausa, engordar é inevitável",
+      "preview": "Não é falta de força de vontade.",
+      "body": [
+        "Muitas mulheres ouvem que \"é da idade\" e que não há nada a fazer. Não é bem assim.",
+        "Nesta fase, a queda do estrogênio muda o lugar onde o corpo guarda gordura, e a perda de músculo faz o corpo gastar menos energia. Por isso as dietas de sempre deixam de funcionar como antes.",
+        "O que costuma ajudar: proteína suficiente em todas as refeições, treino de força 2 a 3 vezes por semana e dormir melhor. Sem dietas extremas e sem culpa."
+      ],
+      "cta": "Ver o meu plano"
+    },
+    "recovery_nutritionist": {
+      "subject": "Quem está por trás do seu plano",
+      "preview": "A história de {nutritionist}.",
+      "intro": "O seu plano foi pensado por {nutritionist}, {credential}.",
+      "cta": "Ver o meu plano"
+    },
+    "recovery_testimonial": {
+      "subject": "\"Voltei a me sentir eu mesma\"",
+      "preview": "A experiência de {author}.",
+      "intro": "{author}, {age} anos, compartilhou com a gente a experiência dela:",
+      "cta": "Ver o meu plano"
+    },
+    "recovery_offer": {
+      "subject": "{name}, guardamos uma oferta para você (48 horas)",
+      "preview": "Válida até {date}.",
+      "body": [
+        "O seu plano continua esperando por você. Se quiser começar, guardamos um desconto para você.",
+        "A oferta é válida até {date}."
+      ],
+      "cta": "Usar a minha oferta"
+    },
+    "welcome": {
+      "subject": "Boas-vindas à NutriPhase",
+      "preview": "O seu plano já está esperando por você.",
+      "body": [
+        "O seu plano já está pronto. Todas as manhãs, um registro de 30 segundos ajuda a ajustar o dia ao que você está sentindo.",
+        "Para abrir a NutriPhase como um app, adicione-a à tela inicial do celular: no iPhone, no Safari, toque em Compartilhar e depois em \"Adicionar à Tela de Início\"; no Android, no Chrome, abra o menu e escolha \"Instalar app\".",
+        "Para entrar, use este e-mail. Você não precisa de senha: é só pedir um link e entrar."
+      ],
+      "cta": "Abrir a NutriPhase"
+    },
+    "trial_ending": {
+      "subject": "O seu período grátis termina em {date}",
+      "preview": "Como prometido, avisamos com 2 dias de antecedência.",
+      "body": [
+        "Como prometido, estamos avisando com antecedência: o seu período grátis termina em {date}.",
+        "Se quiser continuar, não precisa fazer nada: a assinatura começa nesse dia ({price}).",
+        "Se preferir cancelar, você pode fazer isso em dois toques antes dessa data, sem perguntas."
+      ],
+      "cta": "Gerenciar a minha assinatura"
+    }
+  },
+  "Unsubscribed": {
+    "title": "Você não vai mais receber estes e-mails",
+    "text": "Tiramos o seu e-mail da lista. Se mudar de ideia, você pode reativar nas configurações do app.",
+    "home": "Voltar ao início",
+    "invalid": "Este link não é válido.",
+    "invalidText": "Se continuar recebendo e-mails que não quer, responda a um deles e resolvemos."
+  },
+  "Consent": {
+    "title": "Podemos medir o uso do site?",
+    "text": "Usamos estatísticas anônimas para entender o que funciona e melhorar a NutriPhase. Não usamos o seu nome nem o seu e-mail. Só ativamos se você aceitar.",
+    "accept": "Aceitar",
+    "decline": "Recusar",
+    "more": "Saiba mais"
   }
 }

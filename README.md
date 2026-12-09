@@ -6,6 +6,8 @@ PWA em Next.js (App Router) + TypeScript + Tailwind CSS + Supabase.
 ## Estado
 
 **Fase 1 — Fundação** (concluída): tema visual, pt-PT/pt-BR, esquema Supabase com RLS, autenticação, PWA instalável.
+**Fase 2 — Funil e pagamentos** (concluída): landing page, questionário de 16 passos, resultado com o plano,
+página de planos, Stripe (checkout, webhooks, portal), emails transacionais e de recuperação, analítica com consentimento.
 As fases seguintes estão descritas na especificação do produto (secção 16).
 
 ## Arrancar
@@ -33,6 +35,33 @@ Sem as variáveis do Supabase a app arranca na mesma; os formulários de conta m
 4. Ativar os fornecedores Google e Apple em *Authentication → Providers*.
 5. Conta de administração: definir `app_metadata.role = "admin"` nessa utilizadora (só pelo servidor/painel).
 
+### Stripe
+
+1. Criar dois preços recorrentes (anual e mensal) e pôr os IDs em `STRIPE_PRICE_ANNUAL` / `STRIPE_PRICE_MONTHLY`.
+   Os valores mostrados vêm de `PRICE_*_CENTS`: têm de coincidir com os do Stripe.
+2. Webhook para `<site>/api/stripe/webhook` com os eventos `checkout.session.completed` e
+   `customer.subscription.created|updated|deleted`; o segredo vai para `STRIPE_WEBHOOK_SECRET`.
+3. Ativar o *Customer Portal* (cancelar, mudar de plano, faturas).
+4. Testar em local: `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
+
+Fluxo: questionário → `/resultado` → `/planos` → Stripe Checkout → `/api/checkout/concluido`.
+A conta é criada depois do pagamento com o email do questionário. Se a conta foi criada por este
+pagamento, a pessoa entra logo (uma única vez, até 1 hora depois); se já existia, recebe o pedido para entrar.
+
+### Emails e tarefas agendadas
+
+- Resend (`RESEND_API_KEY`, `EMAIL_FROM` num domínio verificado). Sem chave, os emails vão para o registo do servidor.
+- `vercel.json` chama `/api/cron/emails` de hora a hora (com `CRON_SECRET`): sequência de recuperação
+  (dias 1, 3, 5, 7 e 9, só com consentimento de marketing) e aviso ~2 dias antes do fim do período grátis.
+- Um email cujo conteúdo real ainda não existe (sem receita publicada, sem nutricionista, sem testemunho,
+  sem cupão) **não é enviado**: nada é inventado.
+
+### Analítica
+
+PostHog na região UE, só depois de "Aceitar" no aviso de consentimento. Sem captura automática, sem IP,
+sem nome nem email: o identificador é o da sessão anónima do questionário. As UTM da primeira visita
+ficam no cookie `np_utm` (90 dias) e acompanham os eventos até ao pagamento.
+
 ## Comandos
 
 | Comando | O que faz |
@@ -48,10 +77,14 @@ Sem as variáveis do Supabase a app arranca na mesma; os formulários de conta m
 ```
 messages/                 textos da interface (pt-PT.json, pt-BR.json) — nenhum texto nos componentes
 src/app/[locale]/         páginas (pt-PT sem prefixo: /entrar; pt-BR com prefixo: /pt-BR/entrar)
-  (public)/               início, instalar, termos, privacidade
+  (public)/               landing page, instalar, termos, privacidade, emails-cancelados
+  (funil)/                quiz, resultado, planos, bem-vinda
   (auth)/                 entrar, registar, recuperar, nova-palavra-passe, menor + ações do servidor
   (app)/                  área com sessão (exige nome e data de nascimento ≥ 18 anos)
 src/app/auth/callback     regresso dos emails e do login social
+src/app/api/              checkout/concluido, stripe/webhook, stripe/portal, email/cancelar, cron/emails
+src/config/               preços, regras de nutrição (calculateTargets), consentimentos, nutricionista/testemunhos
+src/server/               código só do servidor: faturação, emails, quiz, ligações assinadas
 src/proxy.ts              idioma + renovação da sessão + proteção das rotas
 src/lib/                  utilitários (idade, paleta/contraste, regras de linguagem, Supabase)
 supabase/migrations/      esquema, RLS e armazenamento
@@ -67,4 +100,8 @@ tests/unit/               testes
 - Nenhuma meta diária abaixo de 1.300 kcal (restrição na base de dados).
 - Receitas e treinos só podem ser publicados com imagem própria e revisão.
 - pt-PT e pt-BR com as mesmas chaves; sem palavras em inglês nem expressões proibidas (secção 3).
+- `calculateTargets`: nunca abaixo de 1.300 kcal, proteína entre 1,2 e 1,6 g/kg, "perder peso" bloqueado com IMC < 20.
+- Questionário: passos condicionais, menores de 18 param, pré-visualização só com conteúdo publicado.
+- Emails: todos os modelos completos nas duas línguas, com o nome escapado; ligações assinadas que expiram.
+- Analítica: nunca envia email, nome ou peso.
 - Contraste WCAG AA de todas as combinações de cores da paleta, em modo claro e escuro.

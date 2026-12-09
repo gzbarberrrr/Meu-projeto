@@ -4,7 +4,13 @@ import path from "node:path";
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
+  resolve: {
+    alias: {
+      "@": path.resolve(import.meta.dirname, "src"),
+      // "server-only" recusa ser importado fora do servidor do Next; nos testes é um módulo vazio.
+      "server-only": path.resolve(import.meta.dirname, "tests/stubs/empty.ts"),
+    },
+  },
   test: {
     include: ["tests/unit/**/*.test.ts", "tests/unit/**/*.test.tsx"],
     environment: "node",

@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { publicEnv } from "@/lib/env";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
+import { ConsentBanner } from "@/components/analytics/consent-banner";
 import { THEME_SCRIPT } from "@/components/layout/theme-script";
 import "../globals.css";
 
@@ -67,6 +68,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           {children}
           <ServiceWorkerRegister />
+          <ConsentBanner />
         </NextIntlClientProvider>
       </body>
     </html>

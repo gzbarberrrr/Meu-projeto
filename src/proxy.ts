@@ -2,6 +2,7 @@ import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "@/i18n/routing";
 import { updateSession } from "@/lib/supabase/proxy";
+import { UTM_COOKIE, UTM_KEYS } from "@/lib/analytics/events";
 
 const intl = createIntlMiddleware(routing);
 
@@ -52,7 +53,24 @@ export default async function proxy(request: NextRequest) {
     return redirectWithCookies(url, response);
   }
 
+  rememberUtm(request, response);
   return response;
+}
+
+/** Guarda os UTM da primeira visita (primeiro contacto) até ao pagamento. */
+function rememberUtm(request: NextRequest, response: NextResponse) {
+  if (request.cookies.has(UTM_COOKIE)) return;
+  const utm: Record<string, string> = {};
+  for (const key of UTM_KEYS) {
+    const value = request.nextUrl.searchParams.get(key);
+    if (value) utm[key] = value.slice(0, 100);
+  }
+  if (Object.keys(utm).length === 0) return;
+  response.cookies.set(UTM_COOKIE, JSON.stringify(utm), {
+    maxAge: 60 * 60 * 24 * 90,
+    sameSite: "lax",
+    path: "/",
+  });
 }
 
 export const config = {

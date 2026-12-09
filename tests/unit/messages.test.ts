@@ -3,21 +3,16 @@ import ptPT from "../../messages/pt-PT.json";
 import ptBR from "../../messages/pt-BR.json";
 import { findEnglishWords, findForbiddenPhrases } from "@/lib/content/language-rules";
 
-type Tree = { [k: string]: string | string[] | Tree };
+type Node = string | Node[] | { [k: string]: Node };
 
-function flatten(tree: Tree, prefix = ""): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const [k, v] of Object.entries(tree)) {
-    const key = prefix ? `${prefix}.${k}` : k;
-    if (typeof v === "string") out[key] = v;
-    else if (Array.isArray(v)) v.forEach((item, i) => (out[`${key}.${i}`] = item));
-    else Object.assign(out, flatten(v, key));
-  }
+function flatten(node: Node, prefix = "", out: Record<string, string> = {}): Record<string, string> {
+  if (typeof node === "string") out[prefix] = node;
+  else for (const [k, v] of Object.entries(node)) flatten(v, prefix ? `${prefix}.${k}` : k, out);
   return out;
 }
 
-const PT = flatten(ptPT as Tree);
-const BR = flatten(ptBR as Tree);
+const PT = flatten(ptPT as unknown as Node);
+const BR = flatten(ptBR as unknown as Node);
 const ALLOWED_ENGLISH_KEYS = new Set<string>([]); // ex.: nomes de marcas, se algum dia for preciso
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)/g)].map((m) => m[1]).sort();

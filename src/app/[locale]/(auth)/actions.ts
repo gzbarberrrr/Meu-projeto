@@ -27,6 +27,7 @@ export interface AuthFormState {
 
 async function localePath(path: string) {
   const locale = await getLocale();
+  if (path.startsWith("/api/")) return path;
   return locale === routing.defaultLocale ? path : `/${locale}${path}`;
 }
 
