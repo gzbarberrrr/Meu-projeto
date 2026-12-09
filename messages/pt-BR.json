@@ -782,11 +782,64 @@
   },
   "Eat": {
     "title": "Comer",
-    "empty": "O seu plano de refeições e a lista de compras ficam prontos em breve. Assim que estiverem, aparecem aqui."
+    "empty": "Nossa nutricionista ainda está revisando as receitas. Assim que forem publicadas, seu plano de refeições e a lista de compras aparecem aqui.",
+    "weekNav": "Dias da semana",
+    "today": "Hoje",
+    "dayTotal": "Neste dia: {kcal} kcal e {protein} g de proteína",
+    "dayTotalNoKcal": "Neste dia: {protein} g de proteína",
+    "target": "sua meta: {kcal} kcal e {protein} g",
+    "targetNoKcal": "sua meta: {protein} g",
+    "noMealsDay": "Não há refeições planejadas para este dia.",
+    "macros": "{kcal} kcal · proteína {protein} g · carboidratos {carbs} g · gordura {fat} g",
+    "macrosNoKcal": "Proteína {protein} g · carboidratos {carbs} g · gordura {fat} g",
+    "benefitsLabel": "Benefícios",
+    "benefit": {
+      "high_protein": "Rica em proteína",
+      "bone_health": "Boa para os ossos",
+      "light_dinner_for_sleep": "Jantar leve para dormir melhor",
+      "phytoestrogens": "Fitoestrógenos",
+      "fiber": "Fibra",
+      "no_spicy": "Sem pimenta"
+    },
+    "swap": "Trocar",
+    "swapTitle": "Alternativas equivalentes",
+    "swapLoading": "Procurando alternativas…",
+    "swapNone": "Agora não há uma alternativa equivalente para esta refeição.",
+    "swapMeta": "{kcal} kcal · {protein} g de proteína · {minutes} min",
+    "swapMetaNoKcal": "{protein} g de proteína · {minutes} min",
+    "swapError": "Não foi possível trocar. Tente de novo.",
+    "keep": "Manter",
+    "done": "Feito",
+    "shoppingTitle": "Lista de compras",
+    "shoppingText": "Tudo o que você precisa para as refeições desta semana, organizado por seção do supermercado.",
+    "shoppingCta": "Ver a lista de compras"
   },
   "Move": {
     "title": "Mexer",
-    "empty": "Os seus treinos curtos, com vídeos e cronômetro, ficam prontos em breve. Assim que estiverem, aparecem aqui."
+    "empty": "Nossa equipe ainda está revisando os treinos e os vídeos. Assim que forem publicados, seus treinos aparecem aqui.",
+    "today": "Hoje",
+    "todayEmpty": "Hoje não há treino marcado. Uma caminhada tranquila já conta.",
+    "week": "Sua semana",
+    "rest": "Descanso",
+    "lowEnergy": "Dia sem energia",
+    "lowEnergyHelp": "Troque o treino de força de hoje por um treino suave de 10 minutos.",
+    "lowEnergyDone": "Pronto: hoje você tem um treino suave de 10 minutos.",
+    "lowEnergyNone": "Ainda não há um treino suave disponível. Uma caminhada tranquila também conta.",
+    "start": "Começar",
+    "done": "Feito",
+    "doneLabel": "feito",
+    "category": {
+      "strength": "Força",
+      "walking_low_impact": "Caminhada e baixo impacto",
+      "mobility": "Mobilidade",
+      "pelvic_floor": "Assoalho pélvico",
+      "breathing": "Respiração e relaxamento"
+    },
+    "level": {
+      "absolute_beginner": "Para começar do zero",
+      "beginner": "Iniciante",
+      "intermediate": "Intermediário"
+    }
   },
   "Me": {
     "title": "Eu",
@@ -1012,5 +1065,85 @@
     "minutes": "{minutes} min",
     "markDone": "Marcar como feito: {title}",
     "markUndone": "Desmarcar: {title}"
+  },
+  "Recipe": {
+    "back": "Voltar ao plano",
+    "prep": "{minutes} min de preparo",
+    "servings": "{count, plural, one {# porção} other {# porções}}",
+    "portions": "No prato",
+    "ingredients": "Ingredientes",
+    "steps": "Modo de preparo",
+    "noSteps": "O modo de preparo desta receita ainda não está disponível.",
+    "nutrition": "Por porção",
+    "kcal": "Energia",
+    "protein": "Proteína",
+    "carbs": "Carboidratos",
+    "fat": "Gordura",
+    "fiber": "Fibra"
+  },
+  "Shopping": {
+    "back": "Voltar ao plano",
+    "title": "Lista de compras",
+    "intro": "Para {count, plural, one {a # refeição} other {as # refeições}} que você ainda vai fazer de {from} a {to}.",
+    "empty": "Você não tem refeições pendentes nesta semana, por isso a lista está vazia.",
+    "offline": "Depois de abrir a lista uma vez, ela funciona mesmo sem internet.",
+    "progress": "{done} de {total} no carrinho",
+    "toTaste": "a gosto",
+    "unit": {
+      "un": "un.",
+      "tbsp": "colher de sopa",
+      "tsp": "colher de chá"
+    },
+    "section": {
+      "produce": "Hortifrúti",
+      "meat_fish": "Açougue e peixaria",
+      "dairy": "Laticínios e ovos",
+      "bakery": "Padaria",
+      "pantry": "Mercearia",
+      "frozen": "Congelados",
+      "other": "Outros"
+    },
+    "shareTitle": "Lista de compras ({from} a {to})",
+    "shareWhatsapp": "Enviar pelo WhatsApp",
+    "share": "Compartilhar",
+    "clear": "Desmarcar tudo"
+  },
+  "Workout": {
+    "back": "Voltar aos treinos",
+    "exercises": "Exercícios",
+    "setsReps": "{sets, plural, one {# série} other {# séries}} de {reps} repetições",
+    "setsSeconds": "{sets, plural, one {# série} other {# séries}} de {seconds} segundos",
+    "rest": "Descanso de {seconds} s",
+    "easier": "Mais fácil",
+    "harder": "Mais difícil",
+    "start": "Começar o treino",
+    "screenOn": "Durante o treino, a tela fica ligada."
+  },
+  "Player": {
+    "exerciseOf": "Exercício {n} de {total}",
+    "setOf": "Série {set} de {sets}",
+    "rest": "Descanso",
+    "nextUp": "A seguir: {name}",
+    "secondsLeft": "Faltam {seconds} segundos",
+    "repsDone": "{done} de {total} repetições",
+    "addRep": "Mais uma",
+    "howTo": "Como fazer",
+    "easier": "Mais fácil",
+    "harder": "Mais difícil",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "skipRest": "Pular",
+    "pause": "Pausa",
+    "resume": "Continuar",
+    "finish": "Terminar",
+    "exit": "Sair do treino",
+    "exitShort": "Sair",
+    "progress": "Progresso do treino",
+    "noExercises": "Este treino ainda não tem exercícios.",
+    "finishedTitle": "Muito bem!",
+    "finishedText": "Você fez {minutes} min de movimento. Seu corpo agradece.",
+    "saveError": "Não foi possível salvar. Tente de novo quando tiver internet.",
+    "retry": "Tentar de novo",
+    "backToday": "Voltar ao Hoje"
   }
 }

@@ -4,14 +4,26 @@ export interface PlannedMeal {
   id: number;
   mealType: string;
   done: boolean;
-  recipe: { id: string; slug: string; title: string; kcal: number; proteinG: number; imageUrl: string | null; prepMinutes: number };
+  recipe: {
+    id: string;
+    slug: string;
+    title: string;
+    kcal: number;
+    proteinG: number;
+    imageUrl: string | null;
+    prepMinutes: number;
+    carbsG?: number;
+    fatG?: number;
+    benefits?: string[];
+    portions?: string;
+  };
 }
 
 export interface PlannedWorkout {
   id: number;
   done: boolean;
   actualMinutes: number | null;
-  workout: { id: string; slug: string; title: string; durationMinutes: number; imageUrl: string | null };
+  workout: { id: string; slug: string; title: string; durationMinutes: number; imageUrl: string | null; category?: string };
 }
 
 export interface LoggedMeal {

@@ -782,11 +782,64 @@
   },
   "Eat": {
     "title": "Comer",
-    "empty": "O teu plano de refeições e a lista de compras ficam prontos em breve. Assim que estiverem, aparecem aqui."
+    "empty": "A nossa nutricionista ainda está a rever as receitas. Assim que estiverem publicadas, o teu plano de refeições e a lista de compras aparecem aqui.",
+    "weekNav": "Dias da semana",
+    "today": "Hoje",
+    "dayTotal": "Neste dia: {kcal} kcal e {protein} g de proteína",
+    "dayTotalNoKcal": "Neste dia: {protein} g de proteína",
+    "target": "a tua meta: {kcal} kcal e {protein} g",
+    "targetNoKcal": "a tua meta: {protein} g",
+    "noMealsDay": "Não há refeições planeadas para este dia.",
+    "macros": "{kcal} kcal · proteína {protein} g · hidratos {carbs} g · gordura {fat} g",
+    "macrosNoKcal": "Proteína {protein} g · hidratos {carbs} g · gordura {fat} g",
+    "benefitsLabel": "Benefícios",
+    "benefit": {
+      "high_protein": "Rica em proteína",
+      "bone_health": "Boa para os ossos",
+      "light_dinner_for_sleep": "Jantar leve para dormir melhor",
+      "phytoestrogens": "Fitoestrogénios",
+      "fiber": "Fibra",
+      "no_spicy": "Sem picante"
+    },
+    "swap": "Trocar",
+    "swapTitle": "Alternativas equivalentes",
+    "swapLoading": "A procurar alternativas…",
+    "swapNone": "Agora não há uma alternativa equivalente para esta refeição.",
+    "swapMeta": "{kcal} kcal · {protein} g de proteína · {minutes} min",
+    "swapMetaNoKcal": "{protein} g de proteína · {minutes} min",
+    "swapError": "Não foi possível trocar. Tenta de novo.",
+    "keep": "Manter",
+    "done": "Feito",
+    "shoppingTitle": "Lista de compras",
+    "shoppingText": "Tudo o que precisas para as refeições desta semana, arrumado por secção do supermercado.",
+    "shoppingCta": "Ver a lista de compras"
   },
   "Move": {
     "title": "Mexer",
-    "empty": "Os teus treinos curtos, com vídeos e temporizador, ficam prontos em breve. Assim que estiverem, aparecem aqui."
+    "empty": "A nossa equipa ainda está a rever os treinos e os vídeos. Assim que estiverem publicados, os teus treinos aparecem aqui.",
+    "today": "Hoje",
+    "todayEmpty": "Hoje não há treino marcado. Uma caminhada calma já conta.",
+    "week": "A tua semana",
+    "rest": "Descanso",
+    "lowEnergy": "Dia sem energia",
+    "lowEnergyHelp": "Troca o treino de força de hoje por um treino suave de 10 minutos.",
+    "lowEnergyDone": "Pronto: hoje tens um treino suave de 10 minutos.",
+    "lowEnergyNone": "Ainda não há um treino suave disponível. Uma caminhada calma também conta.",
+    "start": "Começar",
+    "done": "Feito",
+    "doneLabel": "feito",
+    "category": {
+      "strength": "Força",
+      "walking_low_impact": "Caminhada e baixo impacto",
+      "mobility": "Mobilidade",
+      "pelvic_floor": "Pavimento pélvico",
+      "breathing": "Respiração e relaxamento"
+    },
+    "level": {
+      "absolute_beginner": "Para começar do zero",
+      "beginner": "Iniciante",
+      "intermediate": "Intermédio"
+    }
   },
   "Me": {
     "title": "Eu",
@@ -1012,5 +1065,85 @@
     "minutes": "{minutes} min",
     "markDone": "Marcar como feito: {title}",
     "markUndone": "Desmarcar: {title}"
+  },
+  "Recipe": {
+    "back": "Voltar ao plano",
+    "prep": "{minutes} min de preparação",
+    "servings": "{count, plural, one {# dose} other {# doses}}",
+    "portions": "No prato",
+    "ingredients": "Ingredientes",
+    "steps": "Preparação",
+    "noSteps": "Os passos desta receita ainda não estão disponíveis.",
+    "nutrition": "Por dose",
+    "kcal": "Energia",
+    "protein": "Proteína",
+    "carbs": "Hidratos",
+    "fat": "Gordura",
+    "fiber": "Fibra"
+  },
+  "Shopping": {
+    "back": "Voltar ao plano",
+    "title": "Lista de compras",
+    "intro": "Para {count, plural, one {a # refeição} other {as # refeições}} que tens por fazer de {from} a {to}.",
+    "empty": "Não tens refeições por fazer esta semana, por isso a lista está vazia.",
+    "offline": "Depois de abrires a lista uma vez, ela funciona mesmo sem internet.",
+    "progress": "{done} de {total} no cesto",
+    "toTaste": "q.b.",
+    "unit": {
+      "un": "un.",
+      "tbsp": "c. sopa",
+      "tsp": "c. chá"
+    },
+    "section": {
+      "produce": "Frutas e legumes",
+      "meat_fish": "Talho e peixaria",
+      "dairy": "Laticínios e ovos",
+      "bakery": "Padaria",
+      "pantry": "Mercearia",
+      "frozen": "Congelados",
+      "other": "Outros"
+    },
+    "shareTitle": "Lista de compras ({from} a {to})",
+    "shareWhatsapp": "Enviar por WhatsApp",
+    "share": "Partilhar",
+    "clear": "Desmarcar tudo"
+  },
+  "Workout": {
+    "back": "Voltar aos treinos",
+    "exercises": "Exercícios",
+    "setsReps": "{sets, plural, one {# série} other {# séries}} de {reps} repetições",
+    "setsSeconds": "{sets, plural, one {# série} other {# séries}} de {seconds} segundos",
+    "rest": "Descanso de {seconds} s",
+    "easier": "Mais fácil",
+    "harder": "Mais difícil",
+    "start": "Começar o treino",
+    "screenOn": "Durante o treino, o ecrã fica ligado."
+  },
+  "Player": {
+    "exerciseOf": "Exercício {n} de {total}",
+    "setOf": "Série {set} de {sets}",
+    "rest": "Descanso",
+    "nextUp": "A seguir: {name}",
+    "secondsLeft": "Faltam {seconds} segundos",
+    "repsDone": "{done} de {total} repetições",
+    "addRep": "Mais uma",
+    "howTo": "Como fazer",
+    "easier": "Mais fácil",
+    "harder": "Mais difícil",
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "skipRest": "Saltar",
+    "pause": "Pausa",
+    "resume": "Continuar",
+    "finish": "Terminar",
+    "exit": "Sair do treino",
+    "exitShort": "Sair",
+    "progress": "Progresso do treino",
+    "noExercises": "Este treino ainda não tem exercícios.",
+    "finishedTitle": "Muito bem!",
+    "finishedText": "Fizeste {minutes} min de movimento. O teu corpo agradece.",
+    "saveError": "Não foi possível guardar. Tenta de novo quando tiveres internet.",
+    "retry": "Tentar de novo",
+    "backToday": "Voltar ao Hoje"
   }
 }

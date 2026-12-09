@@ -1,4 +1,5 @@
 import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -66,10 +67,12 @@ export interface DailyTargetsRow {
   rules_version: string;
 }
 
-/** Metas em vigor nesta data (a mais recente que já começou). Fonte única para todos os ecrãs. */
-export const getTargetsFor = cache(async (userId: string, date: string): Promise<DailyTargetsRow | null> => {
-  const supabase = await createClient();
-  const { data } = await supabase
+/**
+ * Metas em vigor nesta data (a mais recente que já começou). ÚNICA leitura de daily_targets:
+ * os ecrãs usam-na pela sessão dela; o motor de planos, pelo cliente do servidor.
+ */
+export async function readTargets(db: SupabaseClient, userId: string, date: string): Promise<DailyTargetsRow | null> {
+  const { data } = await db
     .from("daily_targets")
     .select("start_date, kcal, protein_g, carbs_g, fat_g, fiber_g, calcium_mg, water_ml, steps, rules_version")
     .eq("user_id", userId)
@@ -78,4 +81,9 @@ export const getTargetsFor = cache(async (userId: string, date: string): Promise
     .limit(1)
     .maybeSingle<DailyTargetsRow>();
   return data;
-});
+}
+
+/** Fonte única das metas para todos os ecrãs. */
+export const getTargetsFor = cache(async (userId: string, date: string): Promise<DailyTargetsRow | null> =>
+  readTargets(await createClient(), userId, date),
+);

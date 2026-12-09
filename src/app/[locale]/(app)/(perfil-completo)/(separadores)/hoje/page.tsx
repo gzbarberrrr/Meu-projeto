@@ -13,6 +13,7 @@ import { MOVEMENT_TARGET_MINUTES, ratio } from "@/lib/day/progress";
 import { formatNumber } from "@/lib/format";
 import { getAppProfile, getTargetsFor } from "@/server/app/profile";
 import { getDayPlan, getDayProgress } from "@/server/app/day";
+import { ensureWeekPlan } from "@/server/plans/generate";
 import type { Locale } from "@/i18n/routing";
 
 export default async function TodayPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -33,6 +34,8 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
   const today = todayIn(tz);
   const part = dayPart(hourIn(tz));
 
+  // Plano da semana: gerado na primeira visita da semana (e pela tarefa de segunda-feira).
+  await ensureWeekPlan(p.id, today);
   const supabase = await createClient();
   const [{ data: checkin }, targets, plan, progress] = await Promise.all([
     supabase.from("checkins").select("symptoms").eq("user_id", p.id).eq("date", today).maybeSingle<{ symptoms: string[] }>(),

@@ -29,7 +29,7 @@ insert into public.recipes (slug, title, summary, meal_types, kcal, protein_g, c
     '{"pt-PT": "Iogurte grego com aveia e frutos vermelhos", "pt-BR": "Iogurte grego com aveia e frutas vermelhas"}',
     '{"pt-PT": "Pequeno-almoço rico em proteína e cálcio.", "pt-BR": "Café da manhã rico em proteína e cálcio."}',
     array['breakfast']::public.meal_type[], 380, 26, 42, 11, 7, 320, 5,
-    array['vegetarian', 'fish_free'], array['high_protein', 'bone_health', 'fiber'], array['weight_gain', 'fatigue'], array['PT', 'BR'], true, false),
+    array['vegetarian', 'fish_free'], array['high_protein', 'bone_health', 'fiber'], array['belly_weight', 'fatigue'], array['PT', 'BR'], true, false),
   ('exemplo-omelete-espinafres',
     '{"pt-PT": "Omelete de espinafres e queijo fresco", "pt-BR": "Omelete de espinafre e queijo minas frescal"}',
     '{"pt-PT": "Pronta em 10 minutos.", "pt-BR": "Pronta em 10 minutos."}',

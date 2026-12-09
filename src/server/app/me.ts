@@ -8,7 +8,8 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { isSupabaseConfigured } from "@/lib/env";
 import { isAdult, parseIsoDate } from "@/lib/age";
 import { canChooseWeightLoss } from "@/lib/nutrition/targets";
-import { isIsoDate } from "@/lib/dates";
+import { addDays, isIsoDate, weekStart } from "@/lib/dates";
+import { generateWeekPlan } from "@/server/plans/generate";
 import { unexplainedWeightLoss } from "@/lib/health/red-flags";
 import { CONSENT_VERSIONS } from "@/config/consents";
 import { routing, type Locale } from "@/i18n/routing";
@@ -84,7 +85,10 @@ export async function updateProfile(_: MeFormState, form: FormData): Promise<MeF
   if (error) return { error: error.message.includes("18") ? "underAge" : "server" };
 
   const profile = await getAppProfile();
-  const targets = await recalculateTargets(createServiceClient(), user.id, profileToday(profile)).catch(() => null);
+  const today = profileToday(profile);
+  const targets = await recalculateTargets(createServiceClient(), user.id, today).catch(() => null);
+  // Restrições, objetivo ou limitações podem ter mudado: refazer o plano a partir de hoje (mantendo o que já fez).
+  await generateWeekPlan(user.id, { date: today, fromDate: today }).catch(() => null);
   return { ok: targets ? "savedTargets" : "saved" };
 }
 
@@ -113,7 +117,12 @@ export async function addWeight(_: WeightFormState, form: FormData): Promise<Wei
   if (error) return { error: "server" };
 
   // O peso entra nas metas: recalcular (e nunca permitir perder peso com IMC < 20).
-  if (weight !== null) await recalculateTargets(createServiceClient(), user.id, today).catch(() => null);
+  if (weight !== null && date === today) {
+    await recalculateTargets(createServiceClient(), user.id, today).catch(() => null);
+    // O plano de hoje fica como está; a partir de amanhã segue as novas metas.
+    const tomorrow = addDays(today, 1);
+    if (weekStart(tomorrow) === weekStart(today)) await generateWeekPlan(user.id, { date: today, fromDate: tomorrow }).catch(() => null);
+  }
   const { data: logs } = await supabase.from("weight_logs").select("date, weight_kg").eq("user_id", user.id).order("date");
   return { ok: true, unexplainedLoss: unexplainedWeightLoss((logs ?? []).map((l) => ({ date: l.date, weight_kg: l.weight_kg == null ? null : Number(l.weight_kg) })), profile?.goal) };
 }

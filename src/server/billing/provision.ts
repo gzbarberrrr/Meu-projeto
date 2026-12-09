@@ -130,6 +130,8 @@ export async function applyQuizToAccount(userId: string, quiz: QuizSession) {
       cooking_time: a.cookingTime ?? null,
       activity_level: a.activity ?? null,
       strength_experience: a.strength ?? null,
+      symptoms: a.symptoms ?? [],
+      main_symptom: a.mainSymptom ?? a.symptoms?.[0] ?? null,
       ai_enabled: quiz.consents.ai_features?.granted === true,
     })
     .eq("id", userId);

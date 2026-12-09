@@ -66,9 +66,33 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
-/* Ao sair da conta: apagar as páginas guardadas (têm dados pessoais). */
+/*
+ * Guardar páginas para usar sem internet (o plano do dia e a lista de compras), com os ficheiros
+ * estáticos de que precisam para funcionar (secção 15).
+ */
+async function keepOffline(urls) {
+  const pages = await caches.open(PAGES_CACHE);
+  const statics = await caches.open(STATIC_CACHE);
+  for (const raw of urls.slice(0, 5)) {
+    const url = new URL(raw, self.location.origin);
+    if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) continue;
+    try {
+      const response = await fetch(url, { credentials: "same-origin", headers: { Accept: "text/html" } });
+      if (!response.ok || response.redirected) continue;
+      const html = await response.clone().text();
+      await pages.put(url, response);
+      const assets = [...new Set(html.match(/\/_next\/static\/[^"'\s)]+/g) ?? [])];
+      await Promise.all(assets.map((a) => statics.match(a).then((hit) => hit || statics.add(a).catch(() => {}))));
+    } catch {
+      // sem rede: fica para a próxima
+    }
+  }
+}
+
 self.addEventListener("message", (event) => {
+  /* Ao sair da conta: apagar as páginas guardadas (têm dados pessoais). */
   if (event.data === "clear-pages") event.waitUntil(caches.delete(PAGES_CACHE));
+  if (event.data && event.data.type === "keep-offline" && Array.isArray(event.data.urls)) event.waitUntil(keepOffline(event.data.urls));
 });
 
 /* Notificações (fase 6). */

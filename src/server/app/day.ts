@@ -1,68 +1,118 @@
 import "server-only";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
+import { addDays } from "@/lib/dates";
 import { computeProgress, MEAL_ORDER, type PlannedMeal, type PlannedWorkout } from "@/lib/day/progress";
 import type { Locale } from "@/i18n/routing";
 
 type Localized = Record<string, string> | null;
 const pick = (v: Localized, locale: Locale) => (v ? (v[locale] ?? v["pt-PT"] ?? "") : "");
 
+export interface DayPlan {
+  meals: PlannedMeal[];
+  workouts: PlannedWorkout[];
+}
+
+type MealRow = {
+  id: number;
+  day: string;
+  meal_type: string;
+  done: boolean;
+  recipe: {
+    id: string;
+    slug: string;
+    title: Localized;
+    kcal: number;
+    protein_g: number;
+    carbs_g: number;
+    fat_g: number;
+    benefits: string[];
+    portions: Localized;
+    image_url: string | null;
+    prep_minutes: number;
+  } | null;
+};
+type WorkoutRow = {
+  id: number;
+  day: string;
+  done: boolean;
+  actual_minutes: number | null;
+  workout: { id: string; slug: string; title: Localized; duration_minutes: number; image_url: string | null; category: string } | null;
+};
+
 /**
- * O plano do dia (refeições e treinos). É a MESMA consulta usada no Hoje e no Comer,
- * para que os dois ecrãs mostrem sempre exatamente o mesmo plano.
+ * Os planos (refeições e treinos) de um intervalo de dias, por dia. É a ÚNICA leitura dos planos:
+ * Hoje, Comer e Mexer passam todos por aqui, para mostrarem sempre exatamente o mesmo plano.
  */
-export const getDayPlan = cache(async (userId: string, date: string, locale: Locale) => {
+export const getPlanRange = cache(async (userId: string, from: string, to: string, locale: Locale): Promise<Record<string, DayPlan>> => {
   const supabase = await createClient();
   const [{ data: meals }, { data: workouts }] = await Promise.all([
     supabase
       .from("meal_plans")
-      .select("id, meal_type, done, recipe:recipes (id, slug, title, kcal, protein_g, image_url, prep_minutes)")
+      .select("id, day, meal_type, done, recipe:recipes (id, slug, title, kcal, protein_g, carbs_g, fat_g, benefits, portions, image_url, prep_minutes)")
       .eq("user_id", userId)
-      .eq("day", date),
+      .gte("day", from)
+      .lte("day", to),
     supabase
       .from("workout_plans")
-      .select("id, done, actual_minutes, workout:workouts (id, slug, title, duration_minutes, image_url)")
+      .select("id, day, done, actual_minutes, workout:workouts (id, slug, title, duration_minutes, image_url, category)")
       .eq("user_id", userId)
-      .eq("day", date),
+      .gte("day", from)
+      .lte("day", to),
   ]);
 
-  type MealRow = { id: number; meal_type: string; done: boolean; recipe: { id: string; slug: string; title: Localized; kcal: number; protein_g: number; image_url: string | null; prep_minutes: number } | null };
-  type WorkoutRow = { id: number; done: boolean; actual_minutes: number | null; workout: { id: string; slug: string; title: Localized; duration_minutes: number; image_url: string | null } | null };
+  const out: Record<string, DayPlan> = {};
+  for (let d = from; d <= to; d = addDays(d, 1)) out[d] = { meals: [], workouts: [] };
 
-  const plannedMeals: PlannedMeal[] = ((meals ?? []) as unknown as MealRow[])
-    .filter((m) => m.recipe)
-    .map((m) => ({
+  for (const m of (meals ?? []) as unknown as MealRow[]) {
+    if (!m.recipe || !out[m.day]) continue;
+    const r = m.recipe;
+    out[m.day].meals.push({
       id: m.id,
       mealType: m.meal_type,
       done: m.done,
       recipe: {
-        id: m.recipe!.id,
-        slug: m.recipe!.slug,
-        title: pick(m.recipe!.title, locale),
-        kcal: m.recipe!.kcal,
-        proteinG: Number(m.recipe!.protein_g),
-        imageUrl: m.recipe!.image_url,
-        prepMinutes: m.recipe!.prep_minutes,
+        id: r.id,
+        slug: r.slug,
+        title: pick(r.title, locale),
+        kcal: r.kcal,
+        proteinG: Number(r.protein_g),
+        carbsG: Number(r.carbs_g),
+        fatG: Number(r.fat_g),
+        benefits: r.benefits ?? [],
+        portions: pick(r.portions, locale) || undefined,
+        imageUrl: r.image_url,
+        prepMinutes: r.prep_minutes,
       },
-    }))
-    .sort((a, b) => MEAL_ORDER.indexOf(a.mealType as never) - MEAL_ORDER.indexOf(b.mealType as never));
-
-  const plannedWorkouts: PlannedWorkout[] = ((workouts ?? []) as unknown as WorkoutRow[])
-    .filter((w) => w.workout)
-    .map((w) => ({
+    });
+  }
+  for (const w of (workouts ?? []) as unknown as WorkoutRow[]) {
+    if (!w.workout || !out[w.day]) continue;
+    out[w.day].workouts.push({
       id: w.id,
       done: w.done,
       actualMinutes: w.actual_minutes,
       workout: {
-        id: w.workout!.id,
-        slug: w.workout!.slug,
-        title: pick(w.workout!.title, locale),
-        durationMinutes: w.workout!.duration_minutes,
-        imageUrl: w.workout!.image_url,
+        id: w.workout.id,
+        slug: w.workout.slug,
+        title: pick(w.workout.title, locale),
+        durationMinutes: w.workout.duration_minutes,
+        imageUrl: w.workout.image_url,
+        category: w.workout.category,
       },
-    }));
+    });
+  }
+  for (const day of Object.values(out)) {
+    day.meals.sort((a, b) => MEAL_ORDER.indexOf(a.mealType as never) - MEAL_ORDER.indexOf(b.mealType as never));
+    day.workouts.sort((a, b) => a.id - b.id);
+  }
+  return out;
+});
 
-  return { meals: plannedMeals, workouts: plannedWorkouts };
+/** O plano de um dia: o mesmo no Hoje, no Comer e no Mexer. */
+export const getDayPlan = cache(async (userId: string, date: string, locale: Locale): Promise<DayPlan> => {
+  const range = await getPlanRange(userId, date, date, locale);
+  return range[date] ?? { meals: [], workouts: [] };
 });
 
 export const getDayProgress = cache(async (userId: string, date: string, locale: Locale) => {
