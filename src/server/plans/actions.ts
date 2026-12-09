@@ -1,12 +1,13 @@
 "use server";
 
-import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth/session";
 import { weekStart } from "@/lib/dates";
-import { lowEnergyWorkout, swapAlternatives, type MealType } from "@/lib/plans/engine";
+import { lowEnergyWorkout } from "@/lib/plans/engine";
 import { getAppProfile, profileToday } from "@/server/app/profile";
 import { loadEngineContent } from "./content";
 import { PROFILE_FOR_ENGINE, toEngineProfile } from "./generate";
+import { isValidMealSwap, isValidWorkoutSwap, mealSwapContext, mealSwapOptions, workoutSwapContext } from "./swap";
 
 export interface SwapOption {
   id: string;
@@ -18,31 +19,13 @@ export interface SwapOption {
   imageUrl: string | null;
 }
 
-async function context(mealPlanId: number) {
-  const { user } = await getCurrentUser();
-  if (!user || !Number.isInteger(mealPlanId)) return null;
-  const supabase = await createClient();
-  const { data: row } = await supabase.from("meal_plans").select("id, day, meal_type, recipe_id, done, week_start").eq("id", mealPlanId).eq("user_id", user.id).maybeSingle();
-  if (!row) return null;
-  const db = createServiceClient();
-  const [{ data: profile }, content, { data: week }] = await Promise.all([
-    db.from("profiles").select(PROFILE_FOR_ENGINE).eq("id", user.id).maybeSingle(),
-    loadEngineContent(db),
-    db.from("meal_plans").select("recipe_id, day").eq("user_id", user.id).eq("week_start", row.week_start),
-  ]);
-  if (!profile) return null;
-  const used = new Map<string, number>();
-  for (const m of week ?? []) used.set(m.recipe_id, (used.get(m.recipe_id) ?? 0) + 1);
-  const sameDay = (week ?? []).filter((m) => m.day === row.day).map((m) => m.recipe_id);
-  const current = content.recipes.find((r) => r.id === row.recipe_id);
-  return { user, row, db, content, profile: toEngineProfile(profile as never), used, sameDay, current };
-}
-
 /** Alternativas equivalentes para "Trocar" (secção 9.3). Só receitas publicadas e adequadas a ela. */
 export async function getSwapOptions(mealPlanId: number, locale: string): Promise<SwapOption[]> {
-  const ctx = await context(mealPlanId);
-  if (!ctx?.current || ctx.row.done) return [];
-  const alts = swapAlternatives(ctx.content.recipes, ctx.profile, ctx.current, ctx.row.meal_type as MealType, ctx.used, ctx.sameDay);
+  const { user } = await getCurrentUser();
+  if (!user) return [];
+  const ctx = await mealSwapContext(user.id, mealPlanId);
+  if (!ctx) return [];
+  const alts = mealSwapOptions(ctx);
   if (!alts.length) return [];
   const { data } = await ctx.db.from("recipes").select("id, slug, title, image_url").in("id", alts.map((a) => a.id));
   const meta = new Map((data ?? []).map((r) => [r.id, r]));
@@ -55,11 +38,21 @@ export async function getSwapOptions(mealPlanId: number, locale: string): Promis
 
 /** Grava a troca, só depois da escolha dela e só para uma das alternativas válidas. */
 export async function swapMeal(mealPlanId: number, recipeId: string): Promise<{ ok: boolean }> {
-  const ctx = await context(mealPlanId);
-  if (!ctx?.current || ctx.row.done) return { ok: false };
-  const valid = swapAlternatives(ctx.content.recipes, ctx.profile, ctx.current, ctx.row.meal_type as MealType, ctx.used, ctx.sameDay, 50);
-  if (!valid.some((r) => r.id === recipeId)) return { ok: false };
-  const { error } = await ctx.db.from("meal_plans").update({ recipe_id: recipeId }).eq("id", mealPlanId).eq("user_id", ctx.user.id);
+  const { user } = await getCurrentUser();
+  if (!user || typeof recipeId !== "string") return { ok: false };
+  const ctx = await mealSwapContext(user.id, mealPlanId);
+  if (!ctx || !isValidMealSwap(ctx, recipeId)) return { ok: false };
+  const { error } = await ctx.db.from("meal_plans").update({ recipe_id: recipeId }).eq("id", mealPlanId).eq("user_id", user.id);
+  return { ok: !error };
+}
+
+/** Troca de treino (proposta pelo assistente), só depois da confirmação dela. */
+export async function swapWorkout(workoutPlanId: number, workoutId: string): Promise<{ ok: boolean }> {
+  const { user } = await getCurrentUser();
+  if (!user || typeof workoutId !== "string") return { ok: false };
+  const ctx = await workoutSwapContext(user.id, workoutPlanId);
+  if (!ctx || !isValidWorkoutSwap(ctx, workoutId)) return { ok: false };
+  const { error } = await ctx.db.from("workout_plans").update({ workout_id: workoutId }).eq("id", workoutPlanId).eq("user_id", user.id);
   return { ok: !error };
 }
 

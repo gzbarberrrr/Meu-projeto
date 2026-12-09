@@ -7,7 +7,7 @@ import { UTM_COOKIE, UTM_KEYS } from "@/lib/analytics/events";
 const intl = createIntlMiddleware(routing);
 
 /** Áreas que exigem sessão (sem o prefixo de idioma). */
-const PROTECTED = ["/hoje", "/comer", "/mexer", "/sentir", "/eu", "/comecar", "/completar-perfil", "/admin"];
+const PROTECTED = ["/hoje", "/comer", "/mexer", "/sentir", "/eu", "/pergunta", "/comecar", "/completar-perfil", "/admin"];
 /** Áreas que não fazem sentido com sessão iniciada. */
 const GUEST_ONLY = ["/entrar", "/registar"];
 

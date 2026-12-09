@@ -16,9 +16,11 @@ export interface ResultViewProps {
   answers: QuizAnswers;
   recipes: PreviewRecipe[];
   workouts: PreviewWorkout[];
+  /** Nota personalizada (texto com IA, só com consentimento), mostrada depois dos sintomas. */
+  aiNote?: React.ReactNode;
 }
 
-export function ResultView({ sessionId, name, answers: a, recipes, workouts }: ResultViewProps) {
+export function ResultView({ sessionId, name, answers: a, recipes, workouts, aiNote }: ResultViewProps) {
   const t = useTranslations("Result");
   const tq = useTranslations("Quiz");
   const locale = useLocale();
@@ -51,6 +53,8 @@ export function ResultView({ sessionId, name, answers: a, recipes, workouts }: R
           <p>{t("noSymptoms")}</p>
         )}
       </section>
+
+      {aiNote}
 
       {targets ? (
         <section className="flex flex-col gap-3">

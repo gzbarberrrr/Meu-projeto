@@ -157,3 +157,15 @@ export async function sendUserEmail(
     return deliver({ to, ...email });
   });
 }
+
+/** Avisos internos ao administrador (ex.: teto de gasto com IA). Sem dados de utilizadoras. */
+export async function sendAdminEmail(subject: string, text: string) {
+  const to = process.env.ADMIN_EMAIL;
+  if (!to) {
+    console.warn(`[admin] ${subject} (ADMIN_EMAIL em falta: aviso só no registo)`);
+    return false;
+  }
+  const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  await deliver({ to, subject, html: `<p>${escaped}</p>`, text });
+  return true;
+}

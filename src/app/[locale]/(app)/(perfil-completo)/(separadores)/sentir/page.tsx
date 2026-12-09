@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, FileDown, Lightbulb, NotebookPen } from "lucide-react";
+import { findCorrelations, MIN_DAYS } from "@/lib/insights/correlations";
+import { loadInsightDays } from "@/server/insights/data";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -33,6 +35,7 @@ export default async function FeelPage({
   setRequestLocale(locale);
   const sp = await searchParams;
   const t = await getTranslations("Feel");
+  const ti = await getTranslations("Insights");
   const tc = await getTranslations("Checkin");
   const profile = (await getAppProfile())!;
   const today = profileToday(profile);
@@ -52,6 +55,10 @@ export default async function FeelPage({
     .lte("date", today)
     .order("date");
   const checkins = (data ?? []) as FeelCheckin[];
+  // Ligações descobertas: últimas 4 semanas, calculadas em código (sem IA).
+  const insightDays = await loadInsightDays(supabase, profile.id, addDays(today, -27), today);
+  const loggedDays = insightDays.filter((d) => d.sleep != null || d.energy != null || d.mood != null).length;
+  const correlations = findCorrelations(insightDays);
   const byDate = new Map(checkins.map((c) => [c.date, c]));
   const doneToday = byDate.has(today);
 
@@ -229,8 +236,54 @@ export default async function FeelPage({
             </ul>
           </Card>
         ) : null}
-        <p className="text-muted">{t("discoveriesSoon")}</p>
       </section>
+
+      <section aria-labelledby="discoveries-title" className="flex flex-col gap-3">
+        <h2 id="discoveries-title" className="flex items-center gap-2 text-2xl font-semibold">
+          <Lightbulb className="size-6 text-secondary-ink" aria-hidden /> {ti("discoveriesTitle")}
+        </h2>
+        <Card className="flex flex-col gap-4">
+          {loggedDays < MIN_DAYS ? (
+            <p>{ti("needMore", { days: loggedDays })}</p>
+          ) : correlations.length ? (
+            <>
+              <ul className="flex flex-col gap-4">
+                {correlations.map((c) => (
+                  <li key={c.key} className="flex flex-col gap-1">
+                    <p>{ti(`correlation.${c.key}`, { with: formatDecimal(c.withAvg, locale), without: formatDecimal(c.withoutAvg, locale) })}</p>
+                    <p className="text-muted">{ti("basedOn", { withDays: c.withDays, withoutDays: c.withoutDays })}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="font-semibold">{ti("disclaimer")}</p>
+            </>
+          ) : (
+            <p>{ti("none")}</p>
+          )}
+        </Card>
+      </section>
+
+      <Card className="flex flex-col gap-3">
+        <h2 className="flex items-center gap-2 text-2xl font-semibold">
+          <NotebookPen className="size-6 text-primary" aria-hidden /> {ti("reportTitle")}
+        </h2>
+        <p>{ti("reportCardText")}</p>
+        <Button asChild variant="outline" size="full">
+          <Link href="/sentir/relatorio">{ti("reportCta")}</Link>
+        </Button>
+      </Card>
+
+      <Card className="flex flex-col gap-3">
+        <h2 className="flex items-center gap-2 text-2xl font-semibold">
+          <FileDown className="size-6 text-primary" aria-hidden /> {ti("doctorTitle")}
+        </h2>
+        <p>{ti("doctorText")}</p>
+        <Button asChild variant="outline" size="full">
+          <a href="/api/relatorio-medico" download>
+            {ti("doctorCta")}
+          </a>
+        </Button>
+      </Card>
     </>
   );
 }

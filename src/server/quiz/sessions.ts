@@ -21,6 +21,7 @@ export interface QuizSession {
   checkout_session_id: string | null;
   auto_login_used_at: string | null;
   unsubscribed_at: string | null;
+  result_text: string | null;
   created_at: string;
 }
 

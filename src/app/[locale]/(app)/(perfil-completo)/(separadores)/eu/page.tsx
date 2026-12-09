@@ -17,6 +17,8 @@ import { calculateTargets, canChooseWeightLoss } from "@/lib/nutrition/targets";
 import { formatDecimal, formatIsoDate, formatNumber } from "@/lib/format";
 import { getAppProfile, getTargetsFor, profileToday } from "@/server/app/profile";
 import { setProfileLocale } from "@/server/app/me";
+import { ConversationList } from "@/components/ai/conversation-list";
+import { listConversations } from "@/server/ai/assistant/conversations";
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
@@ -36,11 +38,13 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
   const p = (await getAppProfile())!;
   const today = profileToday(p);
   const supabase = await createClient();
-  const [targets, { data: weights }, { data: consents }, { data: sub }] = await Promise.all([
+  const ta = await getTranslations("Assistant");
+  const [targets, { data: weights }, { data: consents }, { data: sub }, conversations] = await Promise.all([
     getTargetsFor(p.id, today),
     supabase.from("weight_logs").select("date, weight_kg, waist_cm").eq("user_id", p.id).order("date"),
     supabase.from("consents").select("kind, granted, created_at").eq("user_id", p.id).order("created_at", { ascending: false }),
     supabase.from("subscriptions").select("status, plan, current_period_end, trial_end, cancel_at_period_end").eq("user_id", p.id).maybeSingle(),
+    listConversations(),
   ]);
   const logs = (weights ?? []).map((w) => ({ date: w.date as string, weight: w.weight_kg == null ? null : Number(w.weight_kg), waist: w.waist_cm == null ? null : Number(w.waist_cm) }));
   const lastWeight = [...logs].reverse().find((l) => l.weight != null);
@@ -174,6 +178,10 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
       <Section id="me-prefs" title={t("sections.preferences")}>
         <LocaleSwitcher persist={setProfileLocale} />
         <ThemeToggle />
+      </Section>
+
+      <Section id="conversas" title={ta("conversationsTitle")}>
+        <ConversationList items={conversations} />
       </Section>
 
       <Section id="me-privacy" title={t("sections.privacy")}>

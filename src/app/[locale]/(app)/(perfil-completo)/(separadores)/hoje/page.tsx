@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CalendarHeart, Moon, PartyPopper, Sparkles } from "lucide-react";
+import { CalendarHeart, MessageCircleQuestion, Moon, PartyPopper, Sparkles } from "lucide-react";
 import { Link, redirect } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -30,6 +30,7 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
   const tp = await getTranslations("Phase");
   const tc = await getTranslations("Checkin");
   const tt = await getTranslations("Tips");
+  const ta = await getTranslations("Assistant");
   const tz = p.timezone || "Europe/Lisbon";
   const today = todayIn(tz);
   const part = dayPart(hourIn(tz));
@@ -143,6 +144,16 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
           </Card>
         )}
       </section>
+
+      <Card className="flex flex-col gap-3">
+        <h2 className="flex items-center gap-2 text-2xl font-semibold">
+          <MessageCircleQuestion className="size-6 text-primary" aria-hidden /> {ta("todayTitle")}
+        </h2>
+        <p>{ta("todayText")}</p>
+        <Button asChild variant="outline" size="full">
+          <Link href="/pergunta">{ta("todayCta")}</Link>
+        </Button>
+      </Card>
 
       <p className="flex items-center gap-2 text-muted">
         <CalendarHeart className="size-5" aria-hidden />

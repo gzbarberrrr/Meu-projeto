@@ -388,3 +388,48 @@ describe("planos e conteúdos (fase 4)", () => {
     expect(rows[0].n).toBeGreaterThan(0);
   });
 });
+
+describe("Fase 5: inteligência", () => {
+  it("lotes, alertas de orçamento e gasto do mês: invisíveis para o browser", async () => {
+    await db.query("insert into public.ai_batches (id, kind, status, request_count) values ('msgbatch_1', 'weekly_report', 'pending', 3)");
+    await db.query("insert into public.ai_budget_alerts (month, level) values ('2026-12', 80)");
+    await db.query(
+      "insert into public.ai_usage (user_id, feature, model, input_tokens, output_tokens, estimated_cost_usd, stop_reason) values ($1, 'assistant', 'claude-opus-5-5', 10, 10, 1.25, 'end_turn')",
+      [ANA],
+    );
+    await as(ANA, async (tx) => {
+      expect((await tx.query("select * from public.ai_batches")).rows).toHaveLength(0);
+      expect((await tx.query("select * from public.ai_budget_alerts")).rows).toHaveLength(0);
+      await expectDenied(tx, "insert into public.ai_batches (id, kind, status) values ('x', 'weekly_report', 'pending')", [], /row-level security|permission denied/);
+      await expectDenied(tx, "select public.ai_month_spend()", [], /permission denied/);
+    });
+    const admin = await as(ANA, async (tx) => (await tx.query("select * from public.ai_batches")).rows.length, "admin");
+    expect(admin).toBe(1);
+    const spend = await db.query<{ s: string }>("select public.ai_month_spend()::text s");
+    expect(Number(spend.rows[0].s)).toBeGreaterThanOrEqual(1.25);
+    // O mesmo alerta não é enviado duas vezes no mesmo mês.
+    await expect(db.query("insert into public.ai_budget_alerts (month, level) values ('2026-12', 80)")).rejects.toThrow(/duplicate|unique/);
+  });
+
+  it("um só relatório semanal por pessoa e por semana; ela lê os seus, não os de outra", async () => {
+    await db.query("insert into public.insights (user_id, week_start, kind, text, data) values ($1, '2026-12-07', 'weekly_report', 'texto', '{}')", [ANA]);
+    await expect(
+      db.query("insert into public.insights (user_id, week_start, kind, text, data) values ($1, '2026-12-07', 'weekly_report', 'outro', '{}')", [ANA]),
+    ).rejects.toThrow(/duplicate|unique/);
+    expect(await as(ANA, async (tx) => (await tx.query("select * from public.insights where kind = 'weekly_report'")).rows.length)).toBe(1);
+    expect(await as(BIA, async (tx) => (await tx.query("select * from public.insights")).rows.length)).toBe(0);
+  });
+
+  it("registo de refeições: cada uma grava e apaga só as suas", async () => {
+    await as(ANA, async (tx) => {
+      await tx.query("insert into public.meal_logs (user_id, date, source, foods, kcal, confirmed) values ($1, current_date, 'photo', '[]', 400, true)", [ANA]);
+      expect((await tx.query("select * from public.meal_logs")).rows).toHaveLength(1);
+      await expectDenied(tx, "insert into public.meal_logs (user_id, date, source, foods) values ($1, current_date, 'manual', '[]')", [BIA], /row-level security/);
+    });
+  });
+
+  it("o texto do resultado do quiz tem limite de tamanho", async () => {
+    const { rows } = await db.query<{ id: string }>("insert into public.quiz_sessions (email) values ('t@exemplo.pt') returning id");
+    await expect(db.query("update public.quiz_sessions set result_text = repeat('a', 2001) where id = $1", [rows[0].id])).rejects.toThrow(/check/);
+  });
+});

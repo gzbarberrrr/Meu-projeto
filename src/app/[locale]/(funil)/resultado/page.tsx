@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { QuizAiNote } from "@/components/funnel/quiz-ai-note";
 import { ResultView } from "@/components/funnel/result-view";
 import { LocalResult } from "@/components/funnel/local-result";
 import { TrackOnMount } from "@/components/analytics/track-on-mount";
@@ -23,7 +25,17 @@ export default async function ResultPage({ params, searchParams }: { params: Pro
     <>
       <TrackOnMount event="result_view" />
       {session?.name ? (
-        <ResultView sessionId={session.id} name={session.name} answers={session.answers} {...content} />
+        <ResultView
+          sessionId={session.id}
+          name={session.name}
+          answers={session.answers}
+          {...content}
+          aiNote={
+            <Suspense fallback={null}>
+              <QuizAiNote session={session} />
+            </Suspense>
+          }
+        />
       ) : (
         <LocalResult sessionId={id} {...content} />
       )}

@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ShoppingCart, UtensilsCrossed } from "lucide-react";
+import { Camera, ShoppingCart, UtensilsCrossed } from "lucide-react";
+import { createClient } from "@/lib/supabase/server";
+import { MealLogList } from "@/components/eat/meal-log-list";
 import { getPathname, Link, redirect } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -29,7 +31,21 @@ export default async function EatPage({ params, searchParams }: { params: Promis
   const day = isIsoDate(dia) && dia >= start && dia <= end ? dia : today;
 
   await ensureWeekPlan(p.id, today);
-  const [week, targets] = await Promise.all([getPlanRange(p.id, start, end, loc), getTargetsFor(p.id, day)]);
+  const tl = await getTranslations("MealLog");
+  const supabase = await createClient();
+  const [week, targets, { data: logs }] = await Promise.all([
+    getPlanRange(p.id, start, end, loc),
+    getTargetsFor(p.id, day),
+    supabase.from("meal_logs").select("id, source, meal_type, foods, kcal, protein_g").eq("user_id", p.id).eq("date", day).neq("source", "plan").order("created_at"),
+  ]);
+  const dayLogs = (logs ?? []).map((l) => ({
+    id: l.id as number,
+    source: l.source as "photo" | "manual",
+    mealType: l.meal_type as string | null,
+    foods: ((l.foods as { name?: string }[]) ?? []).map((f) => f.name ?? "").filter(Boolean),
+    kcal: l.kcal as number | null,
+    proteinG: l.protein_g == null ? null : Number(l.protein_g),
+  }));
   const plan = week[day];
   const weekHasMeals = Object.values(week).some((d) => d.meals.length);
   const n = (v: number) => formatNumber(v, loc);
@@ -98,6 +114,25 @@ export default async function EatPage({ params, searchParams }: { params: Promis
               </Card>
             )}
           </section>
+
+          <Card className="flex flex-col gap-3">
+            <h2 className="flex items-center gap-2 text-2xl font-semibold">
+              <Camera className="size-6 text-primary" aria-hidden /> {tl("entryTitle")}
+            </h2>
+            {dayLogs.length ? (
+              <>
+                <h3 className="text-lg font-semibold">{tl("todayLogs")}</h3>
+                <MealLogList items={dayLogs} hideCalories={p.hide_calories} />
+              </>
+            ) : (
+              <p>{tl("entryText")}</p>
+            )}
+            {day === today ? (
+              <Button asChild variant="outline" size="full">
+                <Link href="/comer/registar">{tl("entryCta")}</Link>
+              </Button>
+            ) : null}
+          </Card>
 
           <Card className="flex flex-col gap-3">
             <h2 className="flex items-center gap-2 text-2xl font-semibold">
