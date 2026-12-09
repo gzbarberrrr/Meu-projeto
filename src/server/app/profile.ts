@@ -27,6 +27,8 @@ export interface AppProfile {
   limitations: string[];
   restrictions: string[];
   foods_to_avoid: string[];
+  main_symptom: string | null;
+  symptoms: string[];
   cooking_time: string | null;
   activity_level: ActivityLevel | null;
   strength_experience: string | null;
@@ -39,7 +41,7 @@ export interface AppProfile {
 }
 
 const COLUMNS =
-  "id, name, birth_date, country, locale, timezone, phase, hrt, goal, height_cm, limitations, restrictions, foods_to_avoid, cooking_time, activity_level, strength_experience, hide_calories, hide_weight, ai_enabled, reminders, onboarding_completed_at, created_at";
+  "id, name, birth_date, country, locale, timezone, phase, hrt, goal, height_cm, limitations, restrictions, foods_to_avoid, main_symptom, symptoms, cooking_time, activity_level, strength_experience, hide_calories, hide_weight, ai_enabled, reminders, onboarding_completed_at, created_at";
 
 /** Perfil completo da utilizadora com sessão (uma consulta por pedido). */
 export const getAppProfile = cache(async (): Promise<AppProfile | null> => {

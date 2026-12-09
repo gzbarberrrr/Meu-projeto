@@ -335,3 +335,56 @@ describe("RLS: cada utilizadora só vê os seus dados", () => {
     });
   });
 });
+
+/** Como o servidor (sem RLS), numa transação desfeita no fim. */
+async function asServer(fn: (tx: Transaction) => Promise<void>) {
+  await db
+    .transaction(async (tx) => {
+      await fn(tx);
+      await tx.rollback();
+    })
+    .catch((e) => {
+      if (!String(e).includes("rollback")) throw e;
+    });
+}
+
+describe("planos e conteúdos (fase 4)", () => {
+  it("um treino só é publicado com exercícios e com vídeo ou imagem em todos eles", async () => {
+    await asServer(async (tx) => {
+      await tx.query("update public.workouts set image_url = 'https://exemplo.pt/t.jpg', reviewed_at = now() where slug = 'exemplo-forca-iniciante-20'");
+      await expectDenied(tx, "update public.workouts set published = true where slug = 'exemplo-forca-iniciante-20'", [], /vídeo ou imagem/);
+      await tx.query(
+        `update public.exercises set image_url = 'https://exemplo.pt/e.jpg'
+         where id in (select we.exercise_id from public.workout_exercises we join public.workouts w on w.id = we.workout_id where w.slug = 'exemplo-forca-iniciante-20')`,
+      );
+      await tx.query("update public.workouts set published = true where slug = 'exemplo-forca-iniciante-20'");
+      const { rows } = await tx.query<{ published: boolean }>("select published from public.workouts where slug = 'exemplo-forca-iniciante-20'");
+      expect(rows[0].published).toBe(true);
+      await expectDenied(
+        tx,
+        `insert into public.workouts (slug, title, category, level, duration_minutes, image_url, reviewed_at, published)
+         values ('vazio', '{"pt-PT": "Vazio"}', 'mobility', 'beginner', 10, 'https://exemplo.pt/v.jpg', now(), true)`,
+        [],
+        /sem exercícios/,
+      );
+    });
+  });
+
+  it("sintomas no perfil e nas receitas só com o vocabulário do quiz", async () => {
+    await as(ANA, async (tx) => {
+      await tx.query("update public.profiles set main_symptom = 'insomnia', symptoms = array['insomnia', 'hot_flashes'] where id = $1", [ANA]);
+      const me = (await tx.query<{ main_symptom: string; symptoms: string[] }>("select main_symptom, symptoms from public.profiles where id = $1", [ANA])).rows[0];
+      expect(me).toEqual({ main_symptom: "insomnia", symptoms: ["insomnia", "hot_flashes"] });
+      await expectDenied(tx, "update public.profiles set main_symptom = 'weight_gain' where id = $1", [ANA], /check/);
+      await expectDenied(tx, "update public.profiles set symptoms = array['weight_gain'] where id = $1", [ANA], /check/);
+    });
+    await asServer(async (tx) => {
+      await expectDenied(tx, "update public.recipes set helps_symptoms = array['weight_gain'] where slug = 'exemplo-sopa-lentilhas'", [], /check/);
+    });
+  });
+
+  it("os exemplos de desenvolvimento usam o vocabulário certo de sintomas", async () => {
+    const { rows } = await db.query<{ n: number }>("select count(*)::int n from public.recipes where 'belly_weight' = any (helps_symptoms)");
+    expect(rows[0].n).toBeGreaterThan(0);
+  });
+});

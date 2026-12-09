@@ -13,6 +13,7 @@ import { generateWeekPlan } from "@/server/plans/generate";
 import { unexplainedWeightLoss } from "@/lib/health/red-flags";
 import { CONSENT_VERSIONS } from "@/config/consents";
 import { routing, type Locale } from "@/i18n/routing";
+import { SYMPTOMS } from "@/lib/quiz/definition";
 import { getStripe, isStripeConfigured } from "@/server/billing/stripe";
 import { recalculateTargets } from "./targets";
 import { getAppProfile, profileToday } from "./profile";
@@ -40,6 +41,8 @@ const profileSchema = z.object({
   restrictions: z.array(z.enum(RESTRICTIONS)),
   foods_to_avoid: z.array(z.string().trim().min(1).max(40)).max(30),
   cooking_time: z.enum(COOKING),
+  symptoms: z.array(z.enum(SYMPTOMS)).max(SYMPTOMS.length),
+  main_symptom: z.enum(SYMPTOMS).nullable(),
 });
 
 export type MeFormState = { ok?: "saved" | "savedTargets"; error?: "invalid" | "underAge" | "server" | "goalBlocked"; fields?: string[] } | null;
@@ -64,9 +67,14 @@ export async function updateProfile(_: MeFormState, form: FormData): Promise<MeF
       .map((s) => s.trim())
       .filter(Boolean),
     cooking_time: form.get("cooking_time"),
+    symptoms: form.getAll("symptoms"),
+    main_symptom: form.get("main_symptom") || null,
   });
   if (!parsed.success) return { error: "invalid", fields: parsed.error.issues.map((i) => String(i.path[0])) };
   const v = parsed.data;
+  // O sintoma principal é sempre um dos sintomas dela.
+  if (v.main_symptom && !v.symptoms.includes(v.main_symptom)) v.symptoms.push(v.main_symptom);
+  v.symptoms = [...new Set(v.symptoms)];
   if (!isAdult(parseIsoDate(v.birth_date)!)) return { error: "underAge", fields: ["birth_date"] };
 
   const supabase = await createClient();

@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { updateProfile, type MeFormState } from "@/server/app/me";
 import type { AppProfile } from "@/server/app/profile";
+import { SYMPTOMS } from "@/lib/quiz/definition";
 
 const PHASES = ["perimenopause", "menopause", "postmenopause", "surgical_or_treatment", "unknown"] as const;
 const HRT = ["yes", "no", "considering", "prefer_not_to_say"] as const;
@@ -23,6 +24,7 @@ const selectCls = "min-h-touch w-full rounded-lg border-2 border-border bg-surfa
 export function ProfileForm({ profile, weightLossAllowed, maxBirthDate }: { profile: AppProfile; weightLossAllowed: boolean; maxBirthDate: string }) {
   const t = useTranslations("Me");
   const tp = useTranslations("Phase");
+  const tq = useTranslations("Quiz");
   const [state, action, pending] = useActionState<MeFormState, FormData>(updateProfile, null);
   const bad = (f: string) => state?.fields?.includes(f) || undefined;
 
@@ -42,7 +44,7 @@ export function ProfileForm({ profile, weightLossAllowed, maxBirthDate }: { prof
     </div>
   );
 
-  const checks = (name: "limitations" | "restrictions", label: string, options: readonly string[], text: (o: string) => string) => (
+  const checks = (name: "limitations" | "restrictions" | "symptoms", label: string, options: readonly string[], text: (o: string) => string) => (
     <fieldset className="flex flex-col gap-2">
       <legend className="mb-1 font-semibold">{label}</legend>
       {options.map((o) => (
@@ -75,6 +77,21 @@ export function ProfileForm({ profile, weightLossAllowed, maxBirthDate }: { prof
       </div>
       {select("activity_level", t("activity"), ACTIVITY, (o) => t(`activityOptions.${o}`))}
       {select("strength_experience", t("strength"), STRENGTH, (o) => t(`strengthOptions.${o}`))}
+      {checks("symptoms", t("symptoms"), SYMPTOMS, (o) => tq(`symptom.${o}`))}
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="me-main_symptom">{t("mainSymptom")}</Label>
+        <select id="me-main_symptom" name="main_symptom" defaultValue={profile.main_symptom ?? ""} aria-describedby="me-main-hint" className={selectCls}>
+          <option value="">{t("mainSymptomNone")}</option>
+          {SYMPTOMS.map((o) => (
+            <option key={o} value={o}>
+              {tq(`symptom.${o}`)}
+            </option>
+          ))}
+        </select>
+        <p id="me-main-hint" className="text-muted">
+          {t("mainSymptomHint")}
+        </p>
+      </div>
       {checks("limitations", t("limitations"), LIMITATIONS, (o) => t(`limitationOptions.${o}`))}
       {checks("restrictions", t("restrictions"), RESTRICTIONS, (o) => t(`restrictionOptions.${o}`))}
       <div className="flex flex-col gap-2">

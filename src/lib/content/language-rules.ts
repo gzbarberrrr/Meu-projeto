@@ -52,6 +52,21 @@ export const ENGLISH_WORDS = [
   "skip",
   "home",
   "browser",
+  // Comida e treino (receitas e treinos importados).
+  "bowl",
+  "wrap",
+  "smoothie",
+  "detox",
+  "snack",
+  "brunch",
+  "toast",
+  "overnight oats",
+  "pancake",
+  "burger",
+  "fit",
+  "slim",
+  "burn",
+  "fat",
 ];
 
 function normalize(text: string) {

@@ -10,8 +10,11 @@ PWA em Next.js (App Router) + TypeScript + Tailwind CSS + Supabase.
 página de planos, Stripe (checkout, webhooks, portal), emails transacionais e de recuperação, analítica com consentimento.
 **Fase 3 — Núcleo da app** (concluída): navegação com 5 separadores, onboarding guiado, Hoje, registo diário
 (com fila offline e bandeiras vermelhas), Sentir (calendário e tendências de 7/30/90 dias), Eu (perfil, metas
-explicadas, peso, lembretes, subscrição, consentimentos, exportar e apagar a conta). Comer e Mexer mostram um
-estado vazio até à fase 4.
+explicadas, peso, lembretes, subscrição, consentimentos, exportar e apagar a conta).
+**Fase 4 — Planos** (concluída): `calculateTargets`, motor de planos determinístico, Comer (plano por dia, receitas
+por região, "Trocar" com alternativas equivalentes, lista de compras offline com partilha por WhatsApp), Mexer
+(treinos da semana, "Dia sem energia", exercícios com vídeo ou imagem, leitor com temporizador e ecrã ligado) e
+importação de conteúdos validada. Sem receitas e treinos publicados, Comer e Mexer mostram um estado vazio honesto.
 As fases seguintes estão descritas na especificação do produto (secção 16).
 
 ## Arrancar
@@ -61,6 +64,15 @@ pagamento, a pessoa entra logo (uma única vez, até 1 hora depois); se já exis
 - Um email cujo conteúdo real ainda não existe (sem receita publicada, sem nutricionista, sem testemunho,
   sem cupão) **não é enviado**: nada é inventado.
 
+### Conteúdos (receitas e treinos)
+
+O motor de planos só usa conteúdo **publicado** (com imagem própria e revisão); os exemplos de `seed.sql` nunca
+aparecem. A equipa importa o conteúdo com `npm run content:import -- ficheiro.json [--check | --publish]`, que valida
+as duas línguas, as palavras proibidas, os macros e as imagens: ver [`scripts/content/README.md`](scripts/content/README.md).
+
+`/api/cron/planos` corre de hora a hora e gera o plano da semana de quem está na segunda-feira às 00:00 no seu fuso
+(com subscrição ativa). O plano também é gerado na primeira visita da semana e refeito quando ela muda o perfil.
+
 ### Analítica
 
 PostHog na região UE, só depois de "Aceitar" no aviso de consentimento. Sem captura automática, sem IP,
@@ -75,6 +87,7 @@ ficam no cookie `np_utm` (90 dias) e acompanham os eventos até ao pagamento.
 | `npm run build` / `npm start` | build e servidor de produção |
 | `npm test` | testes (Vitest), incluindo migrações + RLS num Postgres em memória (PGlite) |
 | `npm run typecheck` / `npm run lint` | TypeScript e ESLint |
+| `npm run content:import -- f.json` | valida e importa receitas, exercícios e treinos (`--check`, `--publish`) |
 | `npm run icons` | gera os ícones PNG a partir de `scripts/icon.svg` |
 
 ## Organização
@@ -87,14 +100,16 @@ src/app/[locale]/         páginas (pt-PT sem prefixo: /entrar; pt-BR com prefix
   (auth)/                 entrar, registar, recuperar, nova-palavra-passe, menor + ações do servidor
   (app)/                  área com sessão (exige nome e data de nascimento ≥ 18 anos)
 src/app/auth/callback     regresso dos emails e do login social
-src/app/api/              checkout/concluido, stripe/webhook, stripe/portal, email/cancelar, cron/emails
-src/config/               preços, regras de nutrição (calculateTargets), consentimentos, nutricionista/testemunhos
-src/server/               código só do servidor: faturação, emails, quiz, ligações assinadas
+src/app/api/              checkout/concluido, stripe/webhook, stripe/portal, email/cancelar, cron/emails, cron/planos
+src/config/               preços, regras de nutrição (calculateTargets), regras dos planos, consentimentos, nutricionista/testemunhos
+src/lib/plans/            motor de planos, lista de compras e passos do leitor de treino (lógica pura, testada)
+src/server/               código só do servidor: faturação, emails, quiz, app, planos, ligações assinadas
 src/proxy.ts              idioma + renovação da sessão + proteção das rotas
 src/lib/                  utilitários (idade, paleta/contraste, regras de linguagem, Supabase)
 supabase/migrations/      esquema, RLS e armazenamento
 supabase/seed.sql         conquistas + conteúdos de EXEMPLO (não publicados)
-public/sw.js              service worker (offline: páginas visitadas + ecrã sem ligação)
+public/sw.js              service worker (offline: plano do dia, lista de compras, páginas visitadas)
+scripts/content/          importação validada de conteúdos
 tests/unit/               testes
 ```
 
@@ -112,4 +127,8 @@ tests/unit/               testes
 - Só `server/app/targets.ts` escreve metas e só `server/app/profile.ts` as lê para os ecrãs (números iguais em todo o lado).
 - Registo diário: escalas validadas, bandeiras vermelhas (sangramento pós-menopausa, dor no peito, autoagressão,
   tristeza persistente, perda de peso não procurada), datas no fuso da utilizadora.
+- Planos: meta ±5% e proteína atingida, a mesma receita no máximo 2 vezes por semana, restrições e alimentos
+  evitados respeitados, treinos adaptados às limitações; Hoje, Comer e Mexer leem o plano pela mesma função.
+- Um treino só é publicado com exercícios e com vídeo ou imagem em todos eles (restrição na base de dados).
+- Importação de conteúdos: duas línguas, sem palavras proibidas nem em inglês, kcal coerentes com os macros.
 - Contraste WCAG AA de todas as combinações de cores da paleta, em modo claro e escuro.

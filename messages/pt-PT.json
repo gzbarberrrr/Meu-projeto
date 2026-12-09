@@ -790,8 +790,8 @@
     "target": "a tua meta: {kcal} kcal e {protein} g",
     "targetNoKcal": "a tua meta: {protein} g",
     "noMealsDay": "Não há refeições planeadas para este dia.",
-    "macros": "{kcal} kcal · proteína {protein} g · hidratos {carbs} g · gordura {fat} g",
-    "macrosNoKcal": "Proteína {protein} g · hidratos {carbs} g · gordura {fat} g",
+    "macros": "{kcal} kcal · proteína {protein} g · hidratos {carbs} g · gordura {fatG} g",
+    "macrosNoKcal": "Proteína {protein} g · hidratos {carbs} g · gordura {fatG} g",
     "benefitsLabel": "Benefícios",
     "benefit": {
       "high_protein": "Rica em proteína",
@@ -999,7 +999,11 @@
     "deleteConfirm": "Apagar definitivamente",
     "deleteCancel": "Manter a conta",
     "deleteError": "Não foi possível apagar a conta. Tenta outra vez ou responde a um dos nossos emails.",
-    "signOut": "Sair"
+    "signOut": "Sair",
+    "symptoms": "Sintomas que sentes",
+    "mainSymptom": "O sintoma que mais te incomoda",
+    "mainSymptomNone": "Nenhum em especial",
+    "mainSymptomHint": "O teu plano dá prioridade às receitas e aos treinos que ajudam com este sintoma."
   },
   "Deleted": {
     "title": "A tua conta foi apagada",

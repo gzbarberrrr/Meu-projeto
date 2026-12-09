@@ -54,8 +54,8 @@ export function MealCard({ meal, hideCalories, canSwap }: { meal: PlannedMeal; h
     });
 
   const macros = hideCalories
-    ? t("macrosNoKcal", { protein: n(r.proteinG), carbs: n(r.carbsG ?? 0), fat: n(r.fatG ?? 0) })
-    : t("macros", { kcal: n(r.kcal), protein: n(r.proteinG), carbs: n(r.carbsG ?? 0), fat: n(r.fatG ?? 0) });
+    ? t("macrosNoKcal", { protein: n(r.proteinG), carbs: n(r.carbsG ?? 0), fatG: n(r.fatG ?? 0) })
+    : t("macros", { kcal: n(r.kcal), protein: n(r.proteinG), carbs: n(r.carbsG ?? 0), fatG: n(r.fatG ?? 0) });
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface" aria-labelledby={`meal-${meal.id}`}>
