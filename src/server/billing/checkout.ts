@@ -8,7 +8,8 @@ import { getFirstWeekPrice, getPrices, getTrialMode, TRIAL_DAYS, type Plan } fro
 import { publicEnv } from "@/lib/env";
 import { parseUtm, UTM_COOKIE } from "@/lib/analytics/events";
 import { createServiceClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth/session";
+import { getCurrentUser, hasActiveSubscription } from "@/lib/auth/session";
+import { emailHasAccess } from "./access";
 import { canUseServerStorage, getQuizSession, isUuid } from "@/server/quiz/sessions";
 import { readOfferToken } from "@/server/security/tokens";
 import { REFERRAL_COOKIE, REFERRAL_TRIAL_DAYS, normalizeReferralCode } from "@/lib/referrals/code";
@@ -16,7 +17,7 @@ import { referrerOf } from "@/server/referrals";
 import { getStripe, isStripeConfigured } from "./stripe";
 
 export interface CheckoutState {
-  error?: "notConfigured" | "generic";
+  error?: "notConfigured" | "generic" | "alreadySubscribed";
 }
 
 /** Cria a sessão de pagamento do Stripe e leva a utilizadora para lá. */
@@ -30,13 +31,18 @@ export async function startCheckout(_: CheckoutState, formData: FormData): Promi
   const quizId = formData.get("s");
   const quiz = isUuid(quizId) ? await getQuizSession(quizId) : null;
   const { user } = await getCurrentUser();
+  const prefix = locale === "pt-PT" ? "" : `/${locale}`;
+  // Quem já é cliente vai para a app; nunca abrir um segundo pagamento.
+  if (user && (await hasActiveSubscription())) redirect(`${prefix}/hoje`);
+  if (!user && quiz?.email && canUseServerStorage() && (await emailHasAccess(createServiceClient(), quiz.email))) {
+    return { error: "alreadySubscribed" };
+  }
   const jar = await cookies();
   const utm = parseUtm(jar.get(UTM_COOKIE)?.value);
   // Convite de uma amiga: 1 mês grátis (nunca para a própria pessoa que convidou).
   const referralCode = normalizeReferralCode(jar.get(REFERRAL_COOKIE)?.value);
   const referrerId = referralCode && canUseServerStorage() ? await referrerOf(referralCode) : null;
   const referral = referrerId && referrerId !== user?.id ? referralCode : null;
-  const prefix = locale === "pt-PT" ? "" : `/${locale}`;
 
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [{ price: price.stripePriceId, quantity: 1 }];
   const trialMode = getTrialMode();

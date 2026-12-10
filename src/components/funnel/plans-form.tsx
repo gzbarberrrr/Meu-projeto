@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { FormMessage } from "@/components/ui/form-message";
 import { cn } from "@/lib/utils";
@@ -24,6 +25,11 @@ export function PlansForm({ cards, sessionId, offer }: { cards: PlanCard[]; sess
   return (
     <form action={action} onSubmit={() => track("checkout_start", { plan })} className="flex flex-col gap-5">
       <FormMessage>{state.error ? t(`errors.${state.error}`) : null}</FormMessage>
+      {state.error === "alreadySubscribed" ? (
+        <Button asChild size="full">
+          <Link href="/entrar?seguinte=/hoje">{t("signInToApp")}</Link>
+        </Button>
+      ) : null}
       {sessionId ? <input type="hidden" name="s" value={sessionId} /> : null}
       {offer ? <input type="hidden" name="oferta" value={offer} /> : null}
       <fieldset className="flex flex-col gap-4">

@@ -18,7 +18,7 @@
     "promise": "Um plano de alimentação, treino e sono feito para a tua fase da menopausa, e não para uma rapariga de 25 anos.",
     "cta": "Descobrir o meu plano",
     "haveAccount": "Já tens conta?",
-    "signIn": "Entrar",
+    "signIn": "Já sou cliente",
     "eyebrow": "Para mulheres na peri e pós-menopausa",
     "quizNote": "Questionário de 2 minutos. Não precisas de cartão para o fazer.",
     "validatedBy": "Plano revisto por {name}, {credential}",
@@ -578,9 +578,11 @@
     "planLabel": "Escolher o plano",
     "errors": {
       "notConfigured": "O pagamento ainda não está ligado. Tenta outra vez mais tarde.",
-      "generic": "Não conseguimos abrir o pagamento. Tenta outra vez daqui a pouco."
+      "generic": "Não conseguimos abrir o pagamento. Tenta outra vez daqui a pouco.",
+      "alreadySubscribed": "Já tens uma subscrição ativa com este email. Entra com ele para abrires a app."
     },
-    "referralBanner": "Uma amiga convidou-te: tens o primeiro mês grátis."
+    "referralBanner": "Uma amiga convidou-te: tens o primeiro mês grátis.",
+    "signInToApp": "Entrar na app"
   },
   "Welcome": {
     "metaTitle": "Bem-vinda",

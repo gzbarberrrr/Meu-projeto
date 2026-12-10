@@ -12,6 +12,8 @@ import { Gift } from "lucide-react";
 import { REFERRAL_COOKIE } from "@/lib/referrals/code";
 import { canUseServerStorage } from "@/server/quiz/sessions";
 import { referrerOf } from "@/server/referrals";
+import { getCurrentUser, hasActiveSubscription } from "@/lib/auth/session";
+import { redirect } from "@/i18n/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +31,9 @@ export default async function PlansPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  // Cliente com acesso não volta a ver os planos: segue para a app.
+  const { user } = await getCurrentUser();
+  if (user && (await hasActiveSubscription())) redirect({ href: "/hoje", locale });
   const { s, oferta } = await searchParams;
   const t = await getTranslations("Plans");
   const prices = getPrices(locale as Locale);

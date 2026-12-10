@@ -10,6 +10,8 @@ const intl = createIntlMiddleware(routing);
 const PROTECTED = ["/hoje", "/comer", "/mexer", "/sentir", "/eu", "/pergunta", "/comecar", "/completar-perfil", "/admin"];
 /** Áreas que não fazem sentido com sessão iniciada. */
 const GUEST_ONLY = ["/entrar", "/registar"];
+/** Site de vendas e quiz: quem já tem conta segue para a app (sem subscrição, a app manda para os planos). */
+const SALES = ["/", "/quiz"];
 
 function stripLocale(pathname: string): { locale: string | null; path: string } {
   for (const locale of routing.locales) {
@@ -46,7 +48,7 @@ export default async function proxy(request: NextRequest) {
     return redirectWithCookies(url, response);
   }
 
-  if (userId && matches(path, GUEST_ONLY)) {
+  if (userId && (matches(path, GUEST_ONLY) || SALES.includes(path))) {
     const url = request.nextUrl.clone();
     url.pathname = `${prefix}/hoje`;
     url.search = "";
