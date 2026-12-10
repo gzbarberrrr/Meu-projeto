@@ -61,6 +61,7 @@ export function fakeDb(responder: Responder = () => undefined) {
       return builder;
     },
     rpc: async () => ({ data: 0, error: null }),
+    auth: { admin: { getUserById: async (id: string) => ({ data: { user: { id, email: `${id}@exemplo.pt` } }, error: null }) } },
     storage: { from: () => ({ upload: async () => ({ error: null }), remove: async () => ({ error: null }) }) },
   };
   return db;

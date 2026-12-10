@@ -6,10 +6,10 @@ import { Input } from "@/components/ui/input";
 import { requestPush } from "@/lib/push";
 import { savePushSubscription, saveReminders } from "@/server/app/settings";
 import type { ReminderKey, Reminders } from "@/server/app/profile";
+import { DEFAULT_TIMES as DEFAULT_TIME } from "@/lib/notifications/plan";
 import { SwitchRow } from "./switch-row";
 
-const KEYS: ReminderKey[] = ["checkin", "water", "workout", "bedtime"];
-const DEFAULT_TIME: Record<ReminderKey, string> = { checkin: "08:30", water: "11:00", workout: "18:00", bedtime: "22:30" };
+const KEYS: ReminderKey[] = ["checkin", "workout", "dinner", "water", "bedtime", "weekly_report"];
 
 export function RemindersForm({ initial }: { initial: Reminders }) {
   const t = useTranslations("Me");

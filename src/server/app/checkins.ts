@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { checkinSchema, toRow, type CheckinInput } from "@/lib/checkin/schema";
 import { detectRedFlags, type RedFlag } from "@/lib/health/red-flags";
 import { addDays } from "@/lib/dates";
+import { awardAchievements } from "@/server/achievements";
 import { getAppProfile, profileToday } from "./profile";
 
 export type SaveCheckinResult = { ok: true; date: string; redFlags: RedFlag[] } | { ok: false; error: "invalid" | "future" | "auth" | "server" };
@@ -38,6 +39,7 @@ export async function saveCheckin(input: CheckinInput): Promise<SaveCheckinResul
     note: c.note,
     recentMoods: (recent ?? []).map((r) => r.mood as string | null),
   });
+  await awardAchievements(user.id, today);
   return { ok: true, date: c.date, redFlags };
 }
 
@@ -67,6 +69,7 @@ export async function setMealDone(mealPlanId: number, done: boolean): Promise<{ 
     .update({ done, done_at: done ? new Date().toISOString() : null })
     .eq("id", mealPlanId)
     .eq("user_id", user.id);
+  if (!error && done) await awardAchievements(user.id, profileToday(await getAppProfile()));
   return { ok: !error };
 }
 
@@ -76,5 +79,6 @@ export async function setWorkoutDone(workoutPlanId: number, done: boolean): Prom
   if (!user || !Number.isInteger(workoutPlanId)) return { ok: false };
   const supabase = await createClient();
   const { error } = await supabase.from("workout_plans").update({ done }).eq("id", workoutPlanId).eq("user_id", user.id);
+  if (!error && done) await awardAchievements(user.id, profileToday(await getAppProfile()));
   return { ok: !error };
 }

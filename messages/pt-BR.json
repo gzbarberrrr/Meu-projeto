@@ -489,11 +489,13 @@
     "annualEquivalent": "Equivale a {price} por mês",
     "trial": {
       "free_7_days": "7 dias grátis",
-      "first_week_1eur": "Primeira semana por {price}"
+      "first_week_1eur": "Primeira semana por {price}",
+      "referral": "1 mês grátis"
     },
     "trialThen": {
       "free_7_days": "Depois, {price}. Cancele quando quiser.",
-      "first_week_1eur": "Depois, {price}. Cancele quando quiser."
+      "first_week_1eur": "Depois, {price}. Cancele quando quiser.",
+      "referral": "Depois, {price}. Cancele quando quiser."
     },
     "benefitsTitle": "O que você ganha",
     "benefits": [
@@ -514,7 +516,8 @@
     "errors": {
       "notConfigured": "O pagamento ainda não está conectado. Tente de novo mais tarde.",
       "generic": "Não conseguimos abrir o pagamento. Tente de novo daqui a pouco."
-    }
+    },
+    "referralBanner": "Uma amiga convidou você: o primeiro mês é grátis."
   },
   "Welcome": {
     "metaTitle": "Boas-vindas",
@@ -599,6 +602,14 @@
         "Se preferir cancelar, você pode fazer isso em dois toques antes dessa data, sem perguntas."
       ],
       "cta": "Gerenciar a minha assinatura"
+    },
+    "weekly_report": {
+      "subject": "O resumo da sua semana",
+      "preview": "Como foi a semana e uma pequena meta para a próxima.",
+      "body": [
+        "Você pode desligar este email em Eu, na seção Lembretes e notificações."
+      ],
+      "cta": "Ver o relatório completo"
     }
   },
   "Unsubscribed": {
@@ -848,7 +859,7 @@
       "profile": "Os meus dados",
       "targets": "As minhas metas",
       "body": "Peso e cintura",
-      "reminders": "Lembretes",
+      "reminders": "Lembretes e notificações",
       "subscription": "Assinatura",
       "preferences": "Preferências",
       "privacy": "Privacidade e dados"
@@ -959,13 +970,15 @@
       "server": "Não foi possível salvar. Tente de novo."
     },
     "reminderNames": {
-      "checkin": "Registro diário",
+      "checkin": "Registro diário (de manhã)",
       "water": "Água",
       "workout": "Treino",
-      "bedtime": "Hora de dormir"
+      "bedtime": "Hora de dormir",
+      "dinner": "Jantar de hoje",
+      "weekly_report": "Relatório de domingo"
     },
     "reminderAt": "Horário",
-    "remindersNote": "No máximo 2 notificações por dia. Os lembretes chegam como notificações quando a NutriPhase está na tela inicial do celular.",
+    "remindersNote": "No máximo 2 notificações por dia. Se você ligar mais, recebe as mais importantes: primeiro o relatório de domingo, depois o registro diário, o treino, o jantar, a água e a hora de dormir. As notificações chegam quando a NutriPhase está na tela inicial do celular.",
     "subscriptionStatus": {
       "trialing": "Período de teste até {date}",
       "active": "Ativa, renova em {date}",
@@ -1004,7 +1017,8 @@
     "symptoms": "Sintomas que você sente",
     "mainSymptom": "O sintoma que mais incomoda você",
     "mainSymptomNone": "Nenhum em especial",
-    "mainSymptomHint": "Seu plano dá prioridade às receitas e aos treinos que ajudam com este sintoma."
+    "mainSymptomHint": "Seu plano dá prioridade às receitas e aos treinos que ajudam com este sintoma.",
+    "weeklyEmail": "Receber o relatório de domingo por email"
   },
   "Deleted": {
     "title": "A sua conta foi apagada",
@@ -1381,5 +1395,117 @@
     "footer": "Gerado pela NutriPhase em {date}. Informação registrada pela própria usuária; não substitui a avaliação clínica.",
     "page": "Página {n} de {total}",
     "filename": "nutriphase-resumo-sintomas"
+  },
+  "Notifications": {
+    "title": "NutriPhase",
+    "checkin": "Bom dia, {name}. Como você dormiu?",
+    "checkinNoName": "Bom dia. Como você dormiu?",
+    "dinner": "Seu jantar de hoje: {recipe}. Leve, para você dormir melhor.",
+    "strength": "10 minutos de força hoje? Seus ossos agradecem.",
+    "workout": "Seu treino de hoje: {title}. Na hora que for melhor para você.",
+    "water": "Que tal um copo de água agora?",
+    "bedtime": "Está quase na hora de descansar. Luz baixa e telas de lado ajudam a pegar no sono.",
+    "weeklyReport": "{name}, o resumo da sua semana já está pronto.",
+    "weeklyReportNoName": "O resumo da sua semana já está pronto."
+  },
+  "Achievements": {
+    "title": "Conquistas",
+    "intro": "Pequenos marcos ligados aos seus hábitos. Sem pressa: cada uma chega no seu tempo.",
+    "count": "{earned} de {total}",
+    "earnedOn": "Você conseguiu em {date}",
+    "notYet": "Ainda por vir",
+    "newTitle": "Nova conquista",
+    "seeAll": "Ver suas conquistas"
+  },
+  "Referral": {
+    "title": "Convidar uma amiga",
+    "intro": "Compartilhe o seu link. Sua amiga ganha 1 mês grátis e, quando ela começar a pagar, você também ganha 1 mês grátis.",
+    "linkLabel": "Seu link de convite",
+    "share": "Compartilhar",
+    "copy": "Copiar link",
+    "copied": "Link copiado.",
+    "shareText": "Estou usando a NutriPhase para cuidar da alimentação, do treino e do sono nesta fase. Com este link você ganha 1 mês grátis:",
+    "stats": "Amigas que já entraram com o seu convite: {joined}. Meses grátis que você ganhou: {rewarded}.",
+    "unavailable": "Os convites ainda não estão disponíveis. Tente mais tarde.",
+    "pageTitle": "Você recebeu um convite",
+    "pageText": "Uma amiga convidou você para a NutriPhase: alimentação, treino e bem-estar para a perimenopausa e a menopausa. Com este convite, o primeiro mês é grátis.",
+    "pageSteps": [
+      "Responda a algumas perguntas (cerca de 3 minutos).",
+      "Veja o seu plano personalizado.",
+      "Comece com 1 mês grátis. Cancele quando quiser."
+    ],
+    "pageCta": "Começar",
+    "pageInvalid": "Este convite não é mais válido, mas você pode conhecer a NutriPhase mesmo assim.",
+    "pageInvalidCta": "Conhecer a NutriPhase",
+    "metaTitle": "Convite para a NutriPhase"
+  },
+  "Learn": {
+    "title": "Aprender",
+    "intro": "Textos curtos, de cerca de 3 minutos, sobre o que muda nesta fase e o que ajuda.",
+    "weekTitle": "Leitura da semana",
+    "minutes": "{n} min de leitura",
+    "draft": "Rascunho para revisão: só a administração vê este texto.",
+    "empty": "Os primeiros textos estão sendo revisados pela nossa nutricionista. Eles vão aparecer aqui em breve.",
+    "back": "Voltar para Aprender",
+    "allTitle": "Todos os textos",
+    "reviewedBy": "Revisado por {name} em {date}.",
+    "disclaimer": "Informação geral de bem-estar. Não substitui a orientação do seu médico.",
+    "listen": "Ouvir este texto",
+    "entryText": "Textos curtos sobre esta fase, escolhidos para você.",
+    "entryCta": "Ver os textos",
+    "askMore": "Ficou alguma dúvida? Pergunte à NutriPhase."
+  },
+  "Admin": {
+    "metaTitle": "Painel interno",
+    "title": "Painel interno",
+    "intro": "Números agregados, sem dados de nenhuma pessoa em particular.",
+    "period": "Período",
+    "days": "{n, plural, =365 {1 ano} other {# dias}}",
+    "funnelTitle": "Do quiz ao pagamento",
+    "funnelStep": {
+      "started": "Começaram o quiz",
+      "completed": "Terminaram o quiz",
+      "email": "Deixaram o email",
+      "checkout": "Abriram o pagamento",
+      "trial": "Começaram o período grátis",
+      "paid": "Já pagam"
+    },
+    "ofStart": "{pct}% do início",
+    "ofPrevious": "{pct}% do passo anterior",
+    "trialTitle": "Do período grátis ao pagamento",
+    "trialText": "{paid} de {ended} períodos grátis terminados passaram a pagar ({rate}%).",
+    "trialEmpty": "Ainda nenhum período grátis terminou neste período.",
+    "retentionTitle": "Retenção por semana",
+    "retentionIntro": "Porcentagem de quem fez pelo menos um registro diário em cada semana, contando a partir da semana em que terminou o registro guiado.",
+    "cohort": "Semana de início",
+    "size": "Pessoas",
+    "weekN": "Semana {n}",
+    "retentionEmpty": "Ainda sem dados de retenção.",
+    "answersTitle": "Respostas do quiz",
+    "answersBase": "Base: {n} questionários terminados neste período.",
+    "group": {
+      "symptoms": "Sintomas mais escolhidos",
+      "mainSymptom": "Sintoma que mais incomoda",
+      "phase": "Fase",
+      "goal": "Objetivo",
+      "hrt": "Terapia hormonal",
+      "age": "Idade",
+      "activity": "Atividade",
+      "restrictions": "Restrições alimentares",
+      "cooking": "Tempo para cozinhar"
+    },
+    "ageBand": "{band} anos",
+    "sourcesTitle": "Origem das visitas",
+    "source": "Origem",
+    "sessions": "Sessões",
+    "converted": "Período grátis",
+    "rate": "Conversão",
+    "direct": "Direto ou desconhecido",
+    "aiTitle": "Gasto com IA este mês",
+    "aiText": "{spend} de {budget} (teto mensal).",
+    "aiUnknown": "Sem dados de gasto.",
+    "empty": "Sem dados neste período.",
+    "count": "Número",
+    "share": "Porcentagem"
   }
 }

@@ -5,6 +5,7 @@ import { captureServer } from "@/lib/analytics/server";
 import { getStripe } from "@/server/billing/stripe";
 import { provisionCheckout } from "@/server/billing/provision";
 import { syncSubscription } from "@/server/billing/subscriptions";
+import { rewardReferrer } from "@/server/referrals";
 import { getQuizSession } from "@/server/quiz/sessions";
 
 /** Consentimento de analítica e id anónimo, a partir da sessão do quiz ligada ao pagamento. */
@@ -53,6 +54,15 @@ export async function POST(request: NextRequest) {
         if (event.type === "customer.subscription.deleted" || (previous.cancel_at_period_end === false && sub.cancel_at_period_end)) {
           await captureServer(target.id, "subscription_cancel", {}, target.consented);
         }
+        break;
+      }
+      case "invoice.paid": {
+        // Primeiro pagamento a sério de uma amiga convidada: quem a convidou ganha 1 mês grátis.
+        const invoice = event.data.object;
+        if (invoice.amount_paid <= 0 || !invoice.customer) break;
+        const customer = typeof invoice.customer === "string" ? invoice.customer : invoice.customer.id;
+        const { data: owner } = await db.from("subscriptions").select("user_id").eq("stripe_customer_id", customer).maybeSingle();
+        if (owner) await rewardReferrer(owner.user_id, getStripe(), db);
         break;
       }
       default:

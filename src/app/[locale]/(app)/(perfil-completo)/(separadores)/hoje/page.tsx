@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CalendarHeart, MessageCircleQuestion, Moon, PartyPopper, Sparkles } from "lucide-react";
+import { Award, CalendarHeart, MessageCircleQuestion, Moon, PartyPopper, Sparkles } from "lucide-react";
 import { Link, redirect } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -7,13 +7,16 @@ import { ProgressRing } from "@/components/app/progress-ring";
 import { WaterButtons } from "@/components/app/water-buttons";
 import { DayPlanList } from "@/components/app/day-plan-list";
 import { createClient } from "@/lib/supabase/server";
-import { dayPart, daysUntilMonday, hourIn, todayIn, weekday } from "@/lib/dates";
+import { addDays, dayPart, daysUntilMonday, hourIn, todayIn, weekday } from "@/lib/dates";
 import { pickTodayCard } from "@/lib/day/card";
 import { MOVEMENT_TARGET_MINUTES, ratio } from "@/lib/day/progress";
 import { formatNumber } from "@/lib/format";
 import { getAppProfile, getTargetsFor } from "@/server/app/profile";
 import { getDayPlan, getDayProgress } from "@/server/app/day";
 import { ensureWeekPlan } from "@/server/plans/generate";
+import { listAchievements } from "@/server/achievements";
+import { learnFor } from "@/server/learn/articles";
+import { ArticleCard } from "@/components/learn/article-card";
 import type { Locale } from "@/i18n/routing";
 
 export default async function TodayPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -38,12 +41,21 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
   // Plano da semana: gerado na primeira visita da semana (e pela tarefa de segunda-feira).
   await ensureWeekPlan(p.id, today);
   const supabase = await createClient();
-  const [{ data: checkin }, targets, plan, progress] = await Promise.all([
+  const [{ data: checkin }, targets, plan, progress, achievements] = await Promise.all([
     supabase.from("checkins").select("symptoms").eq("user_id", p.id).eq("date", today).maybeSingle<{ symptoms: string[] }>(),
     getTargetsFor(p.id, today),
     getDayPlan(p.id, today, loc),
     getDayProgress(p.id, today, loc),
+    listAchievements(supabase, p.id, loc),
   ]);
+  // Conquista dos últimos 3 dias: um aviso discreto, sem confetes nem pressão.
+  const recentSince = addDays(today, -2);
+  const newAchievement = achievements
+    .filter((a) => a.earnedAt && todayIn(tz, new Date(a.earnedAt)) >= recentSince)
+    .sort((a, b) => b.earnedAt!.localeCompare(a.earnedAt!))[0];
+  const tach = await getTranslations("Achievements");
+  const tl = await getTranslations("Learn");
+  const { weekly } = await learnFor(p, today);
   const card = pickTodayCard(part, today, checkin);
   const firstDay = p.onboarding_completed_at && todayIn(tz, new Date(p.onboarding_completed_at)) === today;
   const name = p.name ?? "";
@@ -60,6 +72,21 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
           </p>
         ) : null}
       </header>
+
+      {newAchievement ? (
+        <Card className="flex items-start gap-3">
+          <Award className="mt-1 size-8 shrink-0 text-primary" aria-hidden />
+          <div className="flex flex-col gap-1">
+            <h2 className="text-xl font-semibold">
+              {tach("newTitle")}: {newAchievement.title}
+            </h2>
+            <p>{newAchievement.description}</p>
+            <Link href="/eu#conquistas" className="inline-flex min-h-touch items-center font-semibold text-primary underline underline-offset-4">
+              {tach("seeAll")}
+            </Link>
+          </div>
+        </Card>
+      ) : null}
 
       {card.kind === "checkin" ? (
         <Card className="flex flex-col gap-3 border-2 border-primary">
@@ -154,6 +181,8 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
           <Link href="/pergunta">{ta("todayCta")}</Link>
         </Button>
       </Card>
+
+      {weekly ? <ArticleCard article={weekly} locale={loc} highlight={tl("weekTitle")} /> : null}
 
       <p className="flex items-center gap-2 text-muted">
         <CalendarHeart className="size-5" aria-hidden />

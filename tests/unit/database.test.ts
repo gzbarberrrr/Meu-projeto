@@ -433,3 +433,76 @@ describe("Fase 5: inteligência", () => {
     await expect(db.query("update public.quiz_sessions set result_text = repeat('a', 2001) where id = $1", [rows[0].id])).rejects.toThrow(/check/);
   });
 });
+
+describe("Fase 6: retenção e crescimento", () => {
+  it("registo de notificações: invisível para o browser e nunca a mesma duas vezes no mesmo dia", async () => {
+    await asServer(async (tx) => {
+      await tx.query("insert into public.notification_log (user_id, local_date, kind, channel) values ($1, '2026-12-09', 'checkin', 'push')", [ANA]);
+      await tx.exec("savepoint s");
+      await expect(tx.query("insert into public.notification_log (user_id, local_date, kind, channel) values ($1, '2026-12-09', 'checkin', 'push')", [ANA])).rejects.toThrow(/duplicate|unique/);
+      await tx.exec("rollback to savepoint s");
+    });
+    await as(ANA, async (tx) => {
+      expect((await tx.query("select * from public.notification_log")).rows).toHaveLength(0);
+      await expectDenied(tx, "insert into public.notification_log (user_id, local_date, kind, channel) values ($1, current_date, 'water', 'push')", [ANA], /row-level security|permission denied/);
+    });
+  });
+
+  it("email do relatório: ligado por omissão e ela pode desligar", async () => {
+    await as(ANA, async (tx) => {
+      expect((await tx.query<{ weekly_email: boolean }>("select weekly_email from public.profiles where id = $1", [ANA])).rows[0].weekly_email).toBe(true);
+      await tx.query("update public.profiles set weekly_email = false where id = $1", [ANA]);
+      expect((await tx.query<{ weekly_email: boolean }>("select weekly_email from public.profiles where id = $1", [ANA])).rows[0].weekly_email).toBe(false);
+    });
+  });
+
+  it("conquistas: ela vê as suas, mas só o servidor as atribui", async () => {
+    await db.query("insert into public.user_achievements (user_id, achievement_id) values ($1, 'first_week')", [BIA]);
+    await as(ANA, async (tx) => {
+      expect((await tx.query("select * from public.achievements")).rows).toHaveLength(8);
+      expect((await tx.query("select * from public.user_achievements")).rows).toHaveLength(0);
+      await expectDenied(tx, "insert into public.user_achievements (user_id, achievement_id) values ($1, 'checkins_30')", [ANA], /row-level security|permission denied/);
+    });
+    expect(await as(BIA, async (tx) => (await tx.query("select * from public.user_achievements")).rows.length)).toBe(1);
+  });
+
+  it("convites: um código por pessoa, várias amigas por código, criadas só pelo servidor", async () => {
+    await asServer(async (tx) => {
+      await tx.query("insert into public.referral_codes (user_id, code) values ($1, 'ANACODE2')", [ANA]);
+      await tx.exec("savepoint s");
+      await expect(tx.query("insert into public.referral_codes (user_id, code) values ($1, 'ANACODE2')", [BIA])).rejects.toThrow(/duplicate|unique/);
+      await tx.exec("rollback to savepoint s");
+      await tx.query("insert into public.referrals (referrer_id, code, referred_id, status) values ($1, 'ANACODE2', $2, 'joined')", [ANA, BIA]);
+      // A mesma amiga não pode ser ligada duas vezes.
+      await tx.exec("savepoint t");
+      await expect(tx.query("insert into public.referrals (referrer_id, code, referred_id, status) values ($1, 'ANACODE2', $2, 'joined')", [ANA, BIA])).rejects.toThrow(/duplicate|unique/);
+      await tx.exec("rollback to savepoint t");
+      // Outra amiga com o mesmo código: permitido.
+      await tx.query("insert into public.referrals (referrer_id, code, status) values ($1, 'ANACODE2', 'joined')", [ANA]);
+    });
+    await db.query("insert into public.referral_codes (user_id, code) values ($1, 'ANACODE2')", [ANA]);
+    await as(ANA, async (tx) => {
+      expect((await tx.query("select code from public.referral_codes")).rows).toEqual([{ code: "ANACODE2" }]);
+      await expectDenied(tx, "insert into public.referrals (referrer_id, code, status) values ($1, 'ANACODE2', 'pending')", [ANA], /row-level security|permission denied/);
+      await expectDenied(tx, "insert into public.referral_codes (user_id, code) values ($1, 'OUTRO234')", [ANA], /row-level security|permission denied|duplicate/);
+    });
+    expect(await as(BIA, async (tx) => (await tx.query("select * from public.referral_codes")).rows.length)).toBe(0);
+  });
+
+  it("retenção por coorte: só o servidor, com a percentagem por semana", async () => {
+    await asServer(async (tx) => {
+      await tx.query("update public.profiles set onboarding_completed_at = date_trunc('week', now()) - interval '14 days' + interval '10 hours' where id = $1", [ANA]);
+      const cohort = (await tx.query<{ c: string }>("select (date_trunc('week', now()) - interval '14 days')::date::text c")).rows[0].c;
+      await tx.query("insert into public.checkins (user_id, date, sleep) values ($1, $2::date, 3), ($1, $2::date + 8, 3)", [ANA, cohort]);
+      const { rows } = await tx.query<{ cohort: string; size: number; week: number; active: number }>("select cohort::text, size, week, active from public.admin_retention(8)");
+      const mine = rows.filter((r) => r.cohort === cohort);
+      expect(mine.map((r) => [r.week, r.active])).toEqual([
+        [0, 1],
+        [1, 1],
+        [2, 0],
+      ]);
+      expect(mine[0].size).toBe(1);
+    });
+    await as(ANA, async (tx) => expectDenied(tx, "select * from public.admin_retention(8)", [], /permission denied/), "admin");
+  });
+});

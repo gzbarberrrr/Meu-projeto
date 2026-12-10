@@ -9,8 +9,10 @@ import { publicEnv } from "@/lib/env";
 import { parseUtm, UTM_COOKIE } from "@/lib/analytics/events";
 import { createServiceClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth/session";
-import { getQuizSession, isUuid } from "@/server/quiz/sessions";
+import { canUseServerStorage, getQuizSession, isUuid } from "@/server/quiz/sessions";
 import { readOfferToken } from "@/server/security/tokens";
+import { REFERRAL_COOKIE, REFERRAL_TRIAL_DAYS, normalizeReferralCode } from "@/lib/referrals/code";
+import { referrerOf } from "@/server/referrals";
 import { getStripe, isStripeConfigured } from "./stripe";
 
 export interface CheckoutState {
@@ -28,12 +30,17 @@ export async function startCheckout(_: CheckoutState, formData: FormData): Promi
   const quizId = formData.get("s");
   const quiz = isUuid(quizId) ? await getQuizSession(quizId) : null;
   const { user } = await getCurrentUser();
-  const utm = parseUtm((await cookies()).get(UTM_COOKIE)?.value);
+  const jar = await cookies();
+  const utm = parseUtm(jar.get(UTM_COOKIE)?.value);
+  // Convite de uma amiga: 1 mês grátis (nunca para a própria pessoa que convidou).
+  const referralCode = normalizeReferralCode(jar.get(REFERRAL_COOKIE)?.value);
+  const referrerId = referralCode && canUseServerStorage() ? await referrerOf(referralCode) : null;
+  const referral = referrerId && referrerId !== user?.id ? referralCode : null;
   const prefix = locale === "pt-PT" ? "" : `/${locale}`;
 
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [{ price: price.stripePriceId, quantity: 1 }];
   const trialMode = getTrialMode();
-  if (trialMode === "first_week_1eur") {
+  if (trialMode === "first_week_1eur" && !referral) {
     const firstWeek = getFirstWeekPrice();
     if (!firstWeek.stripePriceId) return { error: "notConfigured" };
     // Cobrado já; a subscrição só começa a cobrar depois dos 7 dias.
@@ -49,8 +56,8 @@ export async function startCheckout(_: CheckoutState, formData: FormData): Promi
       mode: "subscription",
       line_items: lineItems,
       subscription_data: {
-        trial_period_days: TRIAL_DAYS,
-        metadata: { quiz_session_id: quiz?.id ?? "", user_id: user?.id ?? "" },
+        trial_period_days: referral ? REFERRAL_TRIAL_DAYS : TRIAL_DAYS,
+        metadata: { quiz_session_id: quiz?.id ?? "", user_id: user?.id ?? "", referral_code: referral ?? "" },
       },
       payment_method_collection: "always",
       customer_email: user?.email ?? quiz?.email ?? undefined,
@@ -62,7 +69,8 @@ export async function startCheckout(_: CheckoutState, formData: FormData): Promi
         user_id: user?.id ?? "",
         locale,
         plan,
-        trial_mode: trialMode,
+        trial_mode: referral ? "referral_30_days" : trialMode,
+        referral_code: referral ?? "",
         ...utm,
       },
       success_url: `${publicEnv.siteUrl}/api/checkout/concluido?session_id={CHECKOUT_SESSION_ID}&locale=${locale}`,

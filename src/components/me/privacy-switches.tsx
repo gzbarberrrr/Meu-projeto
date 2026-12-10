@@ -24,6 +24,6 @@ export function PrivacySwitches({ marketing, analytics, ai }: { marketing: boole
   );
 }
 
-export function PreferenceSwitch({ name, label, checked }: { name: "hide_calories" | "hide_weight"; label: string; checked: boolean }) {
+export function PreferenceSwitch({ name, label, checked }: { name: "hide_calories" | "hide_weight" | "weekly_email"; label: string; checked: boolean }) {
   return <SwitchRow label={label} checked={checked} onChange={(v) => setPreference(name, v)} />;
 }

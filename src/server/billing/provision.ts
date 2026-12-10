@@ -8,6 +8,7 @@ import { getQuizSession, type QuizSession } from "@/server/quiz/sessions";
 import { sendUserEmail } from "@/server/email/send";
 import { getStripe } from "./stripe";
 import { upsertSubscriptionForUser } from "./subscriptions";
+import { recordReferralJoin } from "@/server/referrals";
 
 export interface ProvisionResult {
   userId: string;
@@ -83,7 +84,18 @@ export async function provisionCheckout(checkoutSessionId: string): Promise<Prov
   }
 
   // 3. Subscrição (sempre o estado mais recente do Stripe).
+  const { data: prior } = await db.from("subscriptions").select("stripe_subscription_id").eq("user_id", userId).maybeSingle();
   await upsertSubscriptionForUser(userId, subscription);
+
+  // 3b. Convite de uma amiga: liga-a a quem convidou (a recompensa chega com o primeiro pagamento).
+  if (meta.referral_code) {
+    await recordReferralJoin({
+      code: meta.referral_code,
+      referredId: userId,
+      checkoutSessionId: session.id,
+      alreadyCustomer: Boolean(prior?.stripe_subscription_id && prior.stripe_subscription_id !== subscription.id),
+    }).catch((e) => console.error("[convites] falha a registar", e));
+  }
 
   // 4. Email de boas-vindas (o registo de envios impede repetições).
   await sendUserEmail(userId, email, locale, "welcome", { name: quiz?.name ?? null }).catch(() => undefined);

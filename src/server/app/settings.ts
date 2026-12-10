@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const reminder = z.object({ on: z.boolean(), time });
 const remindersSchema = z
-  .object({ checkin: reminder, water: reminder, workout: reminder, bedtime: reminder })
+  .object({ checkin: reminder, water: reminder, workout: reminder, bedtime: reminder, dinner: reminder, weekly_report: reminder })
   .partial()
   .strict();
 
@@ -29,7 +29,7 @@ const pushSchema = z.object({
   keys: z.object({ p256dh: z.string().min(10).max(200), auth: z.string().min(10).max(100) }),
 });
 
-/** Guarda a autorização de notificações deste aparelho (o envio chega na fase 6). */
+/** Guarda a autorização de notificações deste aparelho. */
 export async function savePushSubscription(input: unknown): Promise<{ ok: boolean }> {
   const parsed = pushSchema.safeParse(input);
   if (!parsed.success || !parsed.data.endpoint.startsWith("https://")) return { ok: false };
@@ -53,8 +53,8 @@ export async function completeOnboarding(): Promise<{ ok: boolean }> {
 }
 
 /** Preferências simples do perfil (interruptores). */
-export async function setPreference(key: "hide_calories" | "hide_weight" | "ai_enabled", value: boolean): Promise<{ ok: boolean }> {
-  if (!["hide_calories", "hide_weight", "ai_enabled"].includes(key) || typeof value !== "boolean") return { ok: false };
+export async function setPreference(key: "hide_calories" | "hide_weight" | "ai_enabled" | "weekly_email", value: boolean): Promise<{ ok: boolean }> {
+  if (!["hide_calories", "hide_weight", "ai_enabled", "weekly_email"].includes(key) || typeof value !== "boolean") return { ok: false };
   const { user } = await getCurrentUser();
   if (!user) return { ok: false };
   const supabase = await createClient();

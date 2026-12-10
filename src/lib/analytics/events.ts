@@ -19,6 +19,7 @@ export type AnalyticsEvent =
   | "workout_done"
   | "weekly_report_open"
   | "referral_sent"
+  | "learn_article_open"
   | "ai_chat_message"
   | "ai_chat_feedback"
   | "ai_swap_proposed"

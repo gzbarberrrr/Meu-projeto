@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Download } from "lucide-react";
+import { BookOpen, Download } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { TrendChart } from "@/components/feel/trend-chart";
@@ -19,6 +20,13 @@ import { getAppProfile, getTargetsFor, profileToday } from "@/server/app/profile
 import { setProfileLocale } from "@/server/app/me";
 import { ConversationList } from "@/components/ai/conversation-list";
 import { listConversations } from "@/server/ai/assistant/conversations";
+import { AchievementList } from "@/components/growth/achievement-list";
+import { listAchievements } from "@/server/achievements";
+import { ReferralCard } from "@/components/growth/referral-card";
+import { referralSummary } from "@/server/referrals";
+import { canUseServerStorage } from "@/server/quiz/sessions";
+import { publicEnv } from "@/lib/env";
+import { getCurrentUser, isAdminUser } from "@/lib/auth/session";
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
@@ -39,13 +47,21 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
   const today = profileToday(p);
   const supabase = await createClient();
   const ta = await getTranslations("Assistant");
-  const [targets, { data: weights }, { data: consents }, { data: sub }, conversations] = await Promise.all([
+  const tach = await getTranslations("Achievements");
+  const tr = await getTranslations("Referral");
+  const tl = await getTranslations("Learn");
+  const tad = await getTranslations("Admin");
+  const admin = isAdminUser((await getCurrentUser()).user);
+  const [targets, { data: weights }, { data: consents }, { data: sub }, conversations, achievements] = await Promise.all([
     getTargetsFor(p.id, today),
     supabase.from("weight_logs").select("date, weight_kg, waist_cm").eq("user_id", p.id).order("date"),
     supabase.from("consents").select("kind, granted, created_at").eq("user_id", p.id).order("created_at", { ascending: false }),
     supabase.from("subscriptions").select("status, plan, current_period_end, trial_end, cancel_at_period_end").eq("user_id", p.id).maybeSingle(),
     listConversations(),
+    listAchievements(supabase, p.id, locale),
   ]);
+  const referral = canUseServerStorage() ? await referralSummary(p.id).catch(() => null) : null;
+  const inviteUrl = referral?.code ? `${publicEnv.siteUrl}${locale === "pt-PT" ? "" : `/${locale}`}/convite/${referral.code}` : null;
   const logs = (weights ?? []).map((w) => ({ date: w.date as string, weight: w.weight_kg == null ? null : Number(w.weight_kg), waist: w.waist_cm == null ? null : Number(w.waist_cm) }));
   const lastWeight = [...logs].reverse().find((l) => l.weight != null);
   const latestConsent = (kind: string) => (consents ?? []).find((c) => c.kind === kind);
@@ -86,6 +102,21 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
   return (
     <>
       <h1 className="text-3xl font-semibold">{t("title")}</h1>
+      {admin ? (
+        <Link href="/admin" className="inline-flex min-h-touch w-fit items-center font-semibold text-primary underline underline-offset-4">
+          {tad("title")}
+        </Link>
+      ) : null}
+
+      <Card className="flex flex-col gap-3">
+        <h2 className="flex items-center gap-2 text-2xl font-semibold">
+          <BookOpen className="size-6 text-primary" aria-hidden /> {tl("title")}
+        </h2>
+        <p>{tl("entryText")}</p>
+        <Button asChild variant="outline" size="full">
+          <Link href="/eu/aprender">{tl("entryCta")}</Link>
+        </Button>
+      </Card>
 
       <Section id="me-profile" title={t("sections.profile")}>
         <ProfileForm profile={p} weightLossAllowed={weightLossAllowed} maxBirthDate={maxBirth.toISOString().slice(0, 10)} />
@@ -158,8 +189,25 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
         ) : null}
       </Section>
 
+      <Section id="conquistas" title={tach("title")}>
+        <AchievementList items={achievements} locale={locale} />
+      </Section>
+
+      <Section id="convidar" title={tr("title")}>
+        <p>{tr("intro")}</p>
+        {inviteUrl ? (
+          <>
+            <ReferralCard url={inviteUrl} />
+            <p className="text-muted">{tr("stats", { joined: referral!.joined, rewarded: referral!.rewarded })}</p>
+          </>
+        ) : (
+          <p className="text-muted">{tr("unavailable")}</p>
+        )}
+      </Section>
+
       <Section id="me-reminders" title={t("sections.reminders")}>
         <RemindersForm initial={p.reminders} />
+        <PreferenceSwitch name="weekly_email" label={t("weeklyEmail")} checked={p.weekly_email} />
       </Section>
 
       <Section id="me-sub" title={t("sections.subscription")}>

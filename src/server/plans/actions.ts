@@ -1,5 +1,6 @@
 "use server";
 
+import { awardAchievements } from "@/server/achievements";
 import { createServiceClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth/session";
 import { weekStart } from "@/lib/dates";
@@ -96,5 +97,6 @@ export async function completeWorkout(workoutId: string, minutes: number): Promi
       { user_id: user.id, week_start: weekStart(today), day: today, workout_id: workoutId, done: true, actual_minutes: actual },
       { onConflict: "user_id,day,workout_id" },
     );
+  if (!error) await awardAchievements(user.id, today);
   return { ok: !error };
 }

@@ -62,6 +62,7 @@ const PROFILE: AppProfile = {
   hide_weight: false,
   ai_enabled: true,
   reminders: {},
+  weekly_email: true,
   onboarding_completed_at: "2026-12-01T10:00:00Z",
   created_at: "2026-12-01T10:00:00Z",
 };

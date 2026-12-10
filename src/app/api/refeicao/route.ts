@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { addDays } from "@/lib/dates";
 import { mealLogInputSchema, mealTotals } from "@/lib/ai/meal-estimate";
 import { getAppProfile, profileToday } from "@/server/app/profile";
+import { awardAchievements } from "@/server/achievements";
 
 export const dynamic = "force-dynamic";
 
@@ -56,5 +57,6 @@ export async function POST(request: Request) {
     if (photoPath) await supabase.storage.from("meal-photos").remove([photoPath]);
     return NextResponse.json({ error: "server" }, { status: 500 });
   }
+  await awardAchievements(profile.id, today);
   return NextResponse.json({ ok: true });
 }

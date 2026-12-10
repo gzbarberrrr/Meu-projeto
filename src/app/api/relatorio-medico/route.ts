@@ -1,3 +1,4 @@
+import { awardAchievements } from "@/server/achievements";
 import { NextResponse } from "next/server";
 import { createTranslator } from "next-intl";
 import ptPT from "../../../../messages/pt-PT.json";
@@ -61,6 +62,7 @@ export async function GET() {
       today,
     },
   );
+  await awardAchievements(profile.id, today, ["first_doctor_export"]);
   return new Response(Buffer.from(pdf), {
     headers: {
       "Content-Type": "application/pdf",

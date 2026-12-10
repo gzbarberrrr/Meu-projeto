@@ -10,7 +10,7 @@ export interface Reminder {
   on: boolean;
   time: string;
 }
-export type ReminderKey = "checkin" | "water" | "workout" | "bedtime";
+export type ReminderKey = "checkin" | "water" | "workout" | "bedtime" | "dinner" | "weekly_report";
 export type Reminders = Partial<Record<ReminderKey, Reminder>>;
 
 export interface AppProfile {
@@ -36,12 +36,13 @@ export interface AppProfile {
   hide_weight: boolean;
   ai_enabled: boolean;
   reminders: Reminders;
+  weekly_email: boolean;
   onboarding_completed_at: string | null;
   created_at: string;
 }
 
 const COLUMNS =
-  "id, name, birth_date, country, locale, timezone, phase, hrt, goal, height_cm, limitations, restrictions, foods_to_avoid, main_symptom, symptoms, cooking_time, activity_level, strength_experience, hide_calories, hide_weight, ai_enabled, reminders, onboarding_completed_at, created_at";
+  "id, name, birth_date, country, locale, timezone, phase, hrt, goal, height_cm, limitations, restrictions, foods_to_avoid, main_symptom, symptoms, cooking_time, activity_level, strength_experience, hide_calories, hide_weight, ai_enabled, reminders, weekly_email, onboarding_completed_at, created_at";
 
 /** Perfil completo da utilizadora com sessão (uma consulta por pedido). */
 export const getAppProfile = cache(async (): Promise<AppProfile | null> => {
@@ -83,6 +84,12 @@ export async function readTargets(db: SupabaseClient, userId: string, date: stri
     .limit(1)
     .maybeSingle<DailyTargetsRow>();
   return data;
+}
+
+/** Histórico das metas de proteína (para as conquistas: a meta que valia em cada dia). */
+export async function readProteinTargetHistory(db: SupabaseClient, userId: string): Promise<{ start_date: string; protein_g: number }[]> {
+  const { data } = await db.from("daily_targets").select("start_date, protein_g").eq("user_id", userId).order("start_date", { ascending: true });
+  return (data ?? []) as { start_date: string; protein_g: number }[];
 }
 
 /** Fonte única das metas para todos os ecrãs. */

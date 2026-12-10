@@ -11,7 +11,7 @@ export type FunnelTemplate =
   | "recovery_nutritionist"
   | "recovery_testimonial"
   | "recovery_offer";
-export type UserTemplate = "welcome" | "trial_ending";
+export type UserTemplate = "welcome" | "trial_ending" | "weekly_report";
 export type EmailTemplate = FunnelTemplate | UserTemplate;
 
 /** Emails que são marketing: só com consentimento e sempre com ligação para deixar de receber. */

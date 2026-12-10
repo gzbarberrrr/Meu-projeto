@@ -54,3 +54,9 @@ export function monthGrid(month: string) {
 export function isIsoDate(value: unknown): value is string {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T12:00:00Z`));
 }
+
+/** Minutos desde a meia-noite no fuso horário dado (0 a 1439). */
+export function minutesIn(timeZone: string, now = new Date()): number {
+  const [h, m] = new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now).split(":").map(Number);
+  return h * 60 + m;
+}

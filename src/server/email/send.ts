@@ -140,20 +140,25 @@ async function fillFunnelContent(template: FunnelTemplate, input: RenderInput, q
   }
 }
 
-/** Emails de quem já tem conta (boas-vindas, aviso do fim do período grátis). */
+/** Emails de quem já tem conta (boas-vindas, aviso do fim do período grátis, relatório semanal). */
 export async function sendUserEmail(
   userId: string,
   to: string,
   locale: Locale,
   template: UserTemplate,
-  data: { name: string | null; values?: Record<string, string | number> },
+  data: { name: string | null; values?: Record<string, string | number>; extraParagraphs?: string[] },
 ) {
   if (!canUseServerStorage()) return false;
   return withLog({ user_id: userId }, template, async () => {
     const base = `${publicEnv.siteUrl}${localePrefix(locale)}`;
+    // Sem sessão, a página do relatório leva primeiro a "Entrar" e depois volta ao relatório.
     const ctaUrl =
-      template === "trial_ending" ? `${publicEnv.siteUrl}/api/stripe/portal?locale=${locale}` : `${base}/entrar?seguinte=${encodeURIComponent("/hoje")}`;
-    const email = renderEmail({ locale, template, name: data.name, ctaUrl, values: data.values });
+      template === "trial_ending"
+        ? `${publicEnv.siteUrl}/api/stripe/portal?locale=${locale}`
+        : template === "weekly_report"
+          ? `${base}/sentir/relatorio`
+          : `${base}/entrar?seguinte=${encodeURIComponent("/hoje")}`;
+    const email = renderEmail({ locale, template, name: data.name, ctaUrl, values: data.values, extraParagraphs: data.extraParagraphs });
     return deliver({ to, ...email });
   });
 }

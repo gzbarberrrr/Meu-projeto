@@ -7,6 +7,11 @@ import { PlansForm, type PlanCard } from "@/components/funnel/plans-form";
 import { isUuid } from "@/server/quiz/sessions";
 import { readOfferToken } from "@/server/security/tokens";
 import type { Locale } from "@/i18n/routing";
+import { cookies } from "next/headers";
+import { Gift } from "lucide-react";
+import { REFERRAL_COOKIE } from "@/lib/referrals/code";
+import { canUseServerStorage } from "@/server/quiz/sessions";
+import { referrerOf } from "@/server/referrals";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +32,10 @@ export default async function PlansPage({
   const { s, oferta } = await searchParams;
   const t = await getTranslations("Plans");
   const prices = getPrices(locale as Locale);
-  const mode = getTrialMode();
+  // Convite de uma amiga válido: 1 mês grátis em vez do período normal (o pagamento confirma de novo).
+  const referralCookie = (await cookies()).get(REFERRAL_COOKIE)?.value;
+  const invited = Boolean(referralCookie && canUseServerStorage() && (await referrerOf(referralCookie)));
+  const mode = invited ? "referral" : getTrialMode();
   const money = (cents: number) => formatMoney(cents, prices.annual.currency, locale);
   const firstWeek = money(getFirstWeekPrice().amountCents);
   const sessionId = isUuid(s) ? s : undefined;
@@ -57,6 +65,12 @@ export default async function PlansPage({
         <p className="mt-2 text-muted">{t("subtitle")}</p>
       </div>
 
+      {invited ? (
+        <p className="flex items-start gap-3 rounded-lg border-2 border-success bg-surface p-4 text-success-ink">
+          <Gift className="mt-0.5 size-6 shrink-0" aria-hidden /> {t("referralBanner")}
+        </p>
+      ) : null}
+
       {offer ? <p className="rounded-lg border-2 border-success bg-surface p-4 text-success-ink">{t("offer", { date: formatDate(offer.expiresAt, locale) })}</p> : null}
 
       <PlansForm cards={cards} sessionId={sessionId} offer={offer ? oferta : undefined} />
@@ -64,7 +78,7 @@ export default async function PlansPage({
       <ul className="flex flex-col gap-3">
         <li className="flex items-start gap-3">
           <Bell className="mt-0.5 size-6 shrink-0 text-primary" aria-hidden />
-          <span>{mode === "free_7_days" ? t("reminder") : t("reminderPaidWeek")}</span>
+          <span>{mode === "first_week_1eur" ? t("reminderPaidWeek") : t("reminder")}</span>
         </li>
         <li className="flex items-start gap-3">
           <ShieldCheck className="mt-0.5 size-6 shrink-0 text-primary" aria-hidden />
