@@ -17,6 +17,10 @@ por região, "Trocar" com alternativas equivalentes, lista de compras offline co
 importação de conteúdos validada. Sem receitas e treinos publicados, Comer e Mexer mostram um estado vazio honesto.
 As fases seguintes estão descritas na especificação do produto (secção 16).
 
+## Publicar
+
+Passo a passo para pôr a app no ar na Vercel: [`docs/publicar-na-vercel.md`](docs/publicar-na-vercel.md).
+
 ## Arrancar
 
 ```bash
@@ -48,7 +52,7 @@ Sem as variáveis do Supabase a app arranca na mesma; os formulários de conta m
 1. Criar dois preços recorrentes (anual e mensal) e pôr os IDs em `STRIPE_PRICE_ANNUAL` / `STRIPE_PRICE_MONTHLY`.
    Os valores mostrados vêm de `PRICE_*_CENTS`: têm de coincidir com os do Stripe.
 2. Webhook para `<site>/api/stripe/webhook` com os eventos `checkout.session.completed` e
-   `customer.subscription.created|updated|deleted`; o segredo vai para `STRIPE_WEBHOOK_SECRET`.
+   `customer.subscription.created|updated|deleted` e `invoice.paid`; o segredo vai para `STRIPE_WEBHOOK_SECRET`.
 3. Ativar o *Customer Portal* (cancelar, mudar de plano, faturas).
 4. Testar em local: `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
 
