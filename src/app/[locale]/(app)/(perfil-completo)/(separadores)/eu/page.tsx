@@ -248,6 +248,11 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
               <Download aria-hidden /> {t("export")}
             </a>
           </Button>
+          <Button asChild variant="outline" size="full">
+            <a href="/api/conta/exportar?formato=pdf" download>
+              <Download aria-hidden /> {t("exportPdf")}
+            </a>
+          </Button>
           <p className="text-muted">{t("exportHint")}</p>
         </div>
         <DeleteAccount />

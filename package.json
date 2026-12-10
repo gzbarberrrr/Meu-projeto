@@ -14,7 +14,8 @@
     "icons": "node scripts/generate-icons.mjs",
     "content:import": "tsx scripts/content/import.ts",
     "ai:eval": "tsx --tsconfig scripts/ai-evals/tsconfig.json scripts/ai-evals/run.ts",
-    "check:bundle": "node scripts/check-bundle-secrets.mjs"
+    "check:bundle": "node scripts/check-bundle-secrets.mjs",
+    "e2e": "playwright test --trace off"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",
@@ -42,7 +43,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@electric-sql/pglite": "^0.6.3",
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",

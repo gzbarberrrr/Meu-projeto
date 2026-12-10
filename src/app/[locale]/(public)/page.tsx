@@ -7,7 +7,9 @@ import { TrackOnMount } from "@/components/analytics/track-on-mount";
 import { getNutritionist, testimonials } from "@/config/site";
 import { getPrices, TRIAL_DAYS } from "@/config/pricing";
 import { formatMoney } from "@/lib/format";
-import type { Locale } from "@/i18n/routing";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
+import { routing, type Locale } from "@/i18n/routing";
 
 const FAMILIAR = [
   { key: "belly", Icon: Scale },
@@ -26,6 +28,8 @@ interface HomeMessages {
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  // Caminhos com ponto (ex.: /algo.txt) chegam aqui sem passar pelo proxy.
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("Home");
   const home = ((await getMessages()) as unknown as { Home: HomeMessages }).Home;

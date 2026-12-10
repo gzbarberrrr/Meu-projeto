@@ -249,17 +249,113 @@
     "termsTitle": "Termos de uso",
     "privacyTitle": "Política de privacidade",
     "draftNotice": "Versão provisória. O texto final está sendo revisado por um advogado e fica disponível antes do lançamento.",
-    "privacyPoints": [
-      "Os seus dados ficam guardados em servidores na União Europeia, em conformidade com o RGPD e a LGPD.",
-      "Os dados de saúde (sintomas, sono, peso) só são tratados com o seu consentimento explícito, que você pode retirar a qualquer momento.",
-      "Algumas funcionalidades usam um fornecedor de inteligência artificial (Anthropic). Nunca enviamos a ele o seu nome, e-mail ou data de nascimento.",
-      "Você pode exportar ou apagar todos os seus dados a partir do seu perfil."
-    ],
     "termsPoints": [
       "A NutriPhase é para maiores de 18 anos.",
       "A NutriPhase oferece informação geral de bem-estar e não substitui orientação médica.",
       "Você pode cancelar a assinatura quando quiser."
-    ]
+    ],
+    "privacySections": [
+      {
+        "title": "Quem trata seus dados",
+        "items": [
+          "A NutriPhase é a controladora dos dados pessoais que coletamos pelo site e pelo app."
+        ]
+      },
+      {
+        "title": "Que dados guardamos",
+        "items": [
+          "Conta: nome, e-mail e data de nascimento (para confirmar que você tem 18 anos ou mais e calcular suas metas).",
+          "Respostas ao quiz e perfil: fase, sintomas, objetivos, altura, peso, preferências alimentares e nível de atividade.",
+          "Registros do dia a dia: sono, energia, humor, sintomas, fogachos, peso, água, refeições e treinos.",
+          "Fotos de refeições, só quando você decide enviá-las.",
+          "Conversas com a assistente da NutriPhase.",
+          "Assinatura: status e datas. Os dados do cartão são tratados pela Stripe e nunca passam pelos nossos servidores."
+        ]
+      },
+      {
+        "title": "Dados de saúde",
+        "items": [
+          "Sintomas, sono, peso e ciclo são dados sensíveis de saúde (artigo 9.º do RGPD e artigo 11 da LGPD). Só os tratamos com seu consentimento explícito, dado no quiz e registrado com data.",
+          "Sem esse consentimento não conseguimos criar o plano. Você pode retirá-lo a qualquer momento excluindo a conta: os dados são apagados na hora."
+        ]
+      },
+      {
+        "title": "Para que usamos os dados",
+        "items": [
+          "Calcular suas metas diárias e criar os planos de alimentação e treino (execução do contrato e consentimento explícito).",
+          "Enviar os lembretes e o relatório semanal que você escolheu (dá para desligar no perfil).",
+          "E-mails com dicas e novidades, só se você aceitar (dá para parar de receber no perfil ou no próprio e-mail).",
+          "Estatísticas de uso, só se você aceitar no aviso de analítica. Usamos um identificador anônimo, nunca seu nome nem seu e-mail.",
+          "Cobrança e cumprimento de obrigações legais."
+        ]
+      },
+      {
+        "title": "Inteligência artificial",
+        "items": [
+          "Algumas funções (a assistente, a análise de fotos de refeições e o texto do relatório semanal) usam o Claude, da Anthropic.",
+          "Enviamos apenas o necessário: faixa etária, fase, sintomas, metas e plano, com um identificador interno anônimo. Nunca enviamos seu nome, e-mail ou data de nascimento.",
+          "Segundo as condições comerciais da Anthropic, o que enviamos não é usado para treinar modelos.",
+          "Você pode desligar a inteligência artificial no perfil. Todas as funções têm uma alternativa que funciona sem ela."
+        ]
+      },
+      {
+        "title": "Quem nos ajuda a prestar o serviço",
+        "items": [
+          "Supabase: banco de dados, contas e fotos, em servidores na União Europeia.",
+          "Vercel: hospedagem do site e do app, na região de Frankfurt.",
+          "Stripe: pagamentos e faturas.",
+          "Resend: envio de e-mails.",
+          "Anthropic: inteligência artificial (veja acima).",
+          "PostHog: estatísticas de uso, em servidores na União Europeia, só com seu consentimento.",
+          "Quando algum desses serviços trata dados fora do Espaço Econômico Europeu, a transferência é feita com as garantias previstas no RGPD e na LGPD (cláusulas contratuais-padrão da Comissão Europeia ou o Quadro de Privacidade de Dados UE-EUA)."
+        ]
+      },
+      {
+        "title": "Cookies e dados guardados no seu aparelho",
+        "items": [
+          "Sessão (cookies que começam com «sb-»): mantêm você conectada. Necessários. Duram enquanto a sessão estiver ativa.",
+          "np_ref: guarda o código de convite de uma amiga para aplicar o mês grátis. Necessário para o convite. Dura 30 dias.",
+          "np_utm: guarda a origem da visita (por exemplo, o nome de uma campanha), sem identificar você. Dura 90 dias.",
+          "No armazenamento do navegador guardamos ainda: sua escolha sobre a analítica, o tema claro ou escuro, o progresso do quiz, a lista de compras e os check-ins feitos sem internet (até serem enviados).",
+          "A ferramenta de estatísticas só é carregada depois que você toca em «Aceitar» no aviso de analítica."
+        ]
+      },
+      {
+        "title": "Por quanto tempo",
+        "items": [
+          "Dados da conta: enquanto a conta existir. Quando você exclui a conta, apagamos o perfil, os registros, as fotos e as conversas, e cancelamos a assinatura.",
+          "Respostas ao quiz de quem não cria conta: 90 dias.",
+          "Histórico dos lembretes enviados e dos e-mails do quiz: 90 dias.",
+          "Uso da assistente: ligado à sua conta por 12 meses. Depois fica apenas o custo, sem ligação a você.",
+          "Faturas: pelo prazo exigido pela lei fiscal."
+        ]
+      },
+      {
+        "title": "Seus direitos",
+        "items": [
+          "Você pode pedir acesso, correção, exclusão, limitação ou portabilidade dos seus dados, e se opor ao tratamento.",
+          "Na aba «Eu» você pode corrigir o perfil, baixar todos os seus dados (JSON e PDF), mudar os consentimentos e excluir a conta.",
+          "Se achar que seus dados não foram bem tratados, você pode fazer uma reclamação à Autoridade Nacional de Proteção de Dados (ANPD), no Brasil, ou à Comissão Nacional de Proteção de Dados (CNPD), em Portugal."
+        ]
+      },
+      {
+        "title": "Segurança",
+        "items": [
+          "As conexões são sempre criptografadas. No banco de dados, cada pessoa só consegue ler os próprios dados, e as fotos ficam numa área privada.",
+          "As chaves de acesso aos serviços externos ficam apenas nos nossos servidores."
+        ]
+      },
+      {
+        "title": "Idade mínima e alterações",
+        "items": [
+          "A NutriPhase é só para maiores de 18 anos.",
+          "Se mudarmos esta política de forma importante, avisamos por e-mail antes de a mudança entrar em vigor."
+        ]
+      }
+    ],
+    "privacyContact": "Para qualquer dúvida sobre seus dados, escreva para <link>{email}</link>.",
+    "privacyContactPending": "O contato para dúvidas de privacidade é publicado antes do lançamento.",
+    "privacyIntro": "Explicamos aqui, em linguagem simples, que dados guardamos, para quê e como você pode controlá-los."
   },
   "Quiz": {
     "metaTitle": "Descubra o seu plano",
@@ -1003,8 +1099,8 @@
     },
     "consentHealthNote": "Sem este consentimento não conseguimos criar o seu plano. Para retirá-lo, apague a conta.",
     "consentSince": "Desde {date}",
-    "export": "Baixar os meus dados",
-    "exportHint": "Um arquivo com tudo o que guardamos sobre você.",
+    "export": "Baixar meus dados (JSON)",
+    "exportHint": "O JSON é a cópia completa, para você guardar ou levar para outro serviço. O PDF tem o mesmo conteúdo, pronto para ler.",
     "delete": "Apagar a conta e todos os dados",
     "deleteHint": "Apagamos o seu perfil, registros, fotos e conversas, e cancelamos a assinatura. Não é possível desfazer.",
     "deleteConfirmTitle": "Tem certeza?",
@@ -1018,7 +1114,8 @@
     "mainSymptom": "O sintoma que mais incomoda você",
     "mainSymptomNone": "Nenhum em especial",
     "mainSymptomHint": "Seu plano dá prioridade às receitas e aos treinos que ajudam com este sintoma.",
-    "weeklyEmail": "Receber o relatório de domingo por email"
+    "weeklyEmail": "Receber o relatório de domingo por email",
+    "exportPdf": "Baixar meus dados (PDF)"
   },
   "Deleted": {
     "title": "A sua conta foi apagada",
@@ -1507,5 +1604,41 @@
     "empty": "Sem dados neste período.",
     "count": "Número",
     "share": "Porcentagem"
+  },
+  "DataExport": {
+    "title": "Meus dados na NutriPhase",
+    "intro": "Este documento reúne tudo o que guardamos sobre você. O arquivo JSON tem exatamente o mesmo conteúdo, num formato que você pode levar para outro serviço.",
+    "exportedAt": "Exportado em {date}",
+    "fieldsNote": "Os nomes dos campos (em cinza) são os nomes técnicos usados no banco de dados.",
+    "account": "Conta",
+    "count": "Registros: {count}",
+    "empty": "Sem registros.",
+    "truncated": "Mostramos os primeiros {shown} de {total} registros. O arquivo JSON tem todos.",
+    "page": "NutriPhase · Meus dados · Página {page} de {total}",
+    "section": {
+      "profiles": "Perfil",
+      "consents": "Consentimentos",
+      "daily_targets": "Metas diárias",
+      "weight_logs": "Registros de peso",
+      "checkins": "Check-ins diários",
+      "water_logs": "Água",
+      "meal_plans": "Planos de refeições",
+      "workout_plans": "Planos de treino",
+      "meal_logs": "Refeições registradas",
+      "insights": "Ligações descobertas e relatórios",
+      "user_achievements": "Conquistas",
+      "subscriptions": "Assinatura",
+      "referral_codes": "Seu código de convite",
+      "referrals": "Amigas que você convidou",
+      "referral_received": "Convite que você recebeu",
+      "push_subscriptions": "Dispositivos com notificações",
+      "ai_conversations": "Conversas com a assistente",
+      "ai_messages": "Mensagens das conversas",
+      "quiz_sessions": "Respostas ao quiz",
+      "ai_usage": "Uso da assistente",
+      "email_log": "E-mails enviados",
+      "notification_log": "Notificações enviadas",
+      "other": "Outros dados"
+    }
   }
 }

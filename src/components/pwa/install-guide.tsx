@@ -30,15 +30,13 @@ function isStandalone() {
 
 export function InstallGuide() {
   const t = useTranslations("Install");
-  const [platform, setPlatform] = useState<Platform>("other");
   const [installed, setInstalled] = useState(false);
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
-    // Só no browser: a deteção depende do aparelho.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPlatform(detectPlatform());
     const standalone = isStandalone();
+    // Só no browser: depende de como a app foi aberta.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setInstalled(standalone);
     // No iPhone não há evento de instalação: conta a primeira abertura a partir do ecrã inicial.
     if (standalone) {
@@ -96,7 +94,7 @@ export function InstallGuide() {
   );
 
   const android = (
-    <Card key="android">
+    <Card key="android" data-install-android="">
       <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold">
         <MoreVertical className="size-6" aria-hidden /> {t("androidTitle")}
       </h2>
@@ -122,6 +120,7 @@ export function InstallGuide() {
     </Card>
   );
 
-  // Mostra primeiro as instruções do aparelho dela.
-  return <div className="flex flex-col gap-6">{platform === "android" ? [android, ios] : [ios, android]}</div>;
+  // As instruções do aparelho dela aparecem primeiro: o script do <head> marca os Android
+  // antes da primeira pintura e o CSS troca a ordem, sem a página saltar.
+  return <div className="flex flex-col gap-6">{[ios, android]}</div>;
 }

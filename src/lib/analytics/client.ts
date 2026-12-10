@@ -1,6 +1,6 @@
 "use client";
 
-import posthog from "posthog-js";
+import type { PostHog } from "posthog-js";
 import { parseUtm, sanitizeProps, UTM_COOKIE, type AnalyticsEvent } from "./events";
 
 export const CONSENT_KEY = "np-analytics-consent";
@@ -13,7 +13,8 @@ declare global {
   }
 }
 
-let started = false;
+// A biblioteca só é descarregada depois do "Aceitar": sem consentimento, nem chega ao aparelho.
+let client: Promise<PostHog | null> | null = null;
 
 export function getAnalyticsConsent(): Consent | null {
   try {
@@ -30,27 +31,36 @@ export function setAnalyticsConsent(value: Consent) {
   } catch {
     // sem armazenamento: vale só nesta visita
   }
-  if (started) {
-    if (value === "denied") posthog.opt_out_capturing();
-    else posthog.opt_in_capturing();
+  if (client) {
+    void client.then((ph) => {
+      if (!ph) return;
+      if (value === "denied") ph.opt_out_capturing();
+      else ph.opt_in_capturing();
+    });
   }
   window.dispatchEvent(new Event("np-consent-change"));
 }
 
-function start() {
+function withClient(fn: (ph: PostHog) => void) {
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-  if (started || !key) return started;
-  posthog.init(key, {
-    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com",
-    autocapture: false,
-    capture_pageview: false,
-    capture_pageleave: false,
-    disable_session_recording: true,
-    person_profiles: "identified_only",
-    property_denylist: ["$ip"],
+  if (!key || getAnalyticsConsent() !== "granted") return;
+  client ??= import("posthog-js")
+    .then(({ default: ph }) => {
+      ph.init(key, {
+        api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com",
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        disable_session_recording: true,
+        person_profiles: "identified_only",
+        property_denylist: ["$ip"],
+      });
+      return ph;
+    })
+    .catch(() => null);
+  void client.then((ph) => {
+    if (ph) fn(ph);
   });
-  started = true;
-  return true;
 }
 
 export function readUtm() {
@@ -62,10 +72,10 @@ export function track(event: AnalyticsEvent, props: Record<string, unknown> = {}
   if (typeof window === "undefined") return;
   const payload = sanitizeProps({ ...readUtm(), ...props });
   (window.__npEvents ??= []).push({ event, props: payload });
-  if (getAnalyticsConsent() === "granted" && start()) posthog.capture(event, payload);
+  withClient((ph) => ph.capture(event, payload));
 }
 
 /** Liga os eventos a um identificador anónimo (id da sessão do quiz), nunca ao email. */
 export function identifyAnonymous(id: string) {
-  if (getAnalyticsConsent() === "granted" && start()) posthog.identify(id);
+  withClient((ph) => ph.identify(id));
 }

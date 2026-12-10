@@ -118,11 +118,12 @@ export async function DashboardView({ d, locale }: { d: Dashboard; locale: strin
       <Section id="adm-retention" title={t("retentionTitle")}>
         <p className="text-muted">{t("retentionIntro")}</p>
         {d.retention.length ? (
-          <div className="overflow-x-auto">
+          // Com o teclado também se desliza a tabela; a coluna da coorte fica fixa à esquerda.
+          <div className="overflow-x-auto rounded-lg focus-visible:outline-2 focus-visible:outline-primary" tabIndex={0} role="region" aria-label={t("retentionTitle")}>
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr>
-                  <th scope="col" className="p-2">{t("cohort")}</th>
+                  <th scope="col" className="sticky left-0 z-10 bg-surface p-2">{t("cohort")}</th>
                   <th scope="col" className="p-2">{t("size")}</th>
                   {d.retention[0].weeks.map((_, i) => (
                     <th key={i} scope="col" className="p-2 whitespace-nowrap">
@@ -134,7 +135,7 @@ export async function DashboardView({ d, locale }: { d: Dashboard; locale: strin
               <tbody>
                 {d.retention.map((c) => (
                   <tr key={c.cohort} className="border-t border-border">
-                    <th scope="row" className="p-2 font-normal whitespace-nowrap">{formatIsoDate(c.cohort.slice(0, 10), locale)}</th>
+                    <th scope="row" className="sticky left-0 z-10 bg-surface p-2 font-normal whitespace-nowrap">{formatIsoDate(c.cohort.slice(0, 10), locale)}</th>
                     <td className="p-2">{n(c.size)}</td>
                     {c.weeks.map((w, i) => (
                       <td key={i} className="p-2" style={w != null ? { backgroundColor: `color-mix(in srgb, var(--color-primary) ${Math.round(w * 0.3)}%, transparent)` } : undefined}>

@@ -118,13 +118,14 @@ export function QuizFlow() {
     );
   }
 
-  if (!state || !step) return <p aria-busy>…</p>;
+  // A mesma altura mínima antes e depois de ler o progresso: o rodapé não salta.
+  if (!state || !step) return <section className="min-h-[70vh]" aria-busy="true" />;
   const a = state.answers;
   const isInfo = step === "validation" || step === "preparing";
   const showProgress = step !== "preparing";
 
   return (
-    <section className="flex flex-col gap-6" aria-live="polite">
+    <section className="flex min-h-[70vh] flex-col gap-6" aria-live="polite">
       {showProgress ? (
         <div className="flex flex-col gap-3">
           <div className="flex min-h-touch items-center justify-between gap-4">
