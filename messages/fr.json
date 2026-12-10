@@ -1,0 +1,1631 @@
+{
+  "Metadata": {
+    "title": "NutriPhase · Alimentation, exercice et sommeil pour votre étape de la ménopause",
+    "description": "Un programme d'alimentation, d'exercice et de sommeil conçu pour la périménopause, la ménopause et la postménopause.",
+    "appName": "NutriPhase"
+  },
+  "Common": {
+    "appName": "NutriPhase",
+    "loading": "Chargement…",
+    "back": "Retour",
+    "continue": "Continuer",
+    "save": "Enregistrer",
+    "or": "ou",
+    "skipToContent": "Aller au contenu"
+  },
+  "Home": {
+    "title": "Vous retrouver.",
+    "promise": "Mieux manger, bouger et dormir pendant la ménopause, avec un programme fait pour vous, toujours dans votre poche.",
+    "cta": "Découvrir mon programme",
+    "signIn": "Je suis déjà cliente",
+    "eyebrow": "Péri et postménopause",
+    "quizNote": "Questionnaire de 2 minutes, sans carte bancaire.",
+    "validatedBy": "Programme relu par {name}, {credential}",
+    "featuresTitle": "Tout au même endroit",
+    "features": {
+      "eat": {
+        "title": "Manger simplement",
+        "text": "Des repas faciles, avec les protéines dont vous avez besoin."
+      },
+      "move": {
+        "title": "Gagner en force",
+        "text": "De courtes séances à la maison, à votre rythme."
+      },
+      "feel": {
+        "title": "Comprendre votre corps",
+        "text": "Notez comment vous vous sentez et voyez ce qui vous aide."
+      }
+    },
+    "mock": {
+      "label": "Écran {screen} de l'application NutriPhase",
+      "today": {
+        "name": "Aujourd'hui",
+        "date": "Mardi 14 mai",
+        "greeting": "Bonjour, Ana",
+        "protein": "Protéines",
+        "proteinValue": "62 sur 95 g",
+        "checkin": "Comment avez-vous dormi ?",
+        "meal": "Déjeuner",
+        "mealInfo": "Saumon aux pois chiches · 30 min"
+      },
+      "eat": {
+        "title": "Manger",
+        "breakfast": {
+          "when": "Petit-déjeuner",
+          "name": "Yaourt, flocons d'avoine et fruits rouges"
+        },
+        "lunch": {
+          "when": "Déjeuner",
+          "name": "Saumon au four et pois chiches"
+        },
+        "dinner": {
+          "when": "Dîner",
+          "name": "Soupe de lentilles et potiron"
+        },
+        "swap": "Changer un repas"
+      },
+      "move": {
+        "title": "Bouger",
+        "workout": "Renforcement à la maison",
+        "minutes": "20 minutes · sans matériel",
+        "week": "3 séances sur 4 cette semaine",
+        "lowEnergy": "Peu d'énergie ? Il y a une séance de 10 minutes."
+      },
+      "feel": {
+        "title": "Ressentir",
+        "sleep": "Sommeil",
+        "week": "7 derniers jours",
+        "pattern": "Nous avons repéré un lien",
+        "patternText": "Vous dormez mieux les jours où vous marchez."
+      }
+    },
+    "nutritionistTitle": "Qui se cache derrière le programme",
+    "testimonialsTitle": "Ce qu'en disent nos utilisatrices",
+    "testimonialAge": "{age} ans",
+    "finalTitle": "Commencez par votre programme",
+    "finalText": "Répondez à quelques questions et voyez ce que vous pouvez changer dès cette semaine.",
+    "haveAccount": "Vous avez déjà un compte ?"
+  },
+  "Footer": {
+    "disclaimer": "NutriPhase donne des informations générales de bien-être et ne remplace pas un avis médical.",
+    "language": "Langue",
+    "install": "Installer l'application"
+  },
+  "Locale": {
+    "label": "Langue"
+  },
+  "Theme": {
+    "toDark": "Passer en mode sombre",
+    "toLight": "Passer en mode clair",
+    "dark": "Mode sombre",
+    "light": "Mode clair"
+  },
+  "Auth": {
+    "signInTitle": "Bon retour parmi nous",
+    "signInSubtitle": "Connectez-vous pour voir votre programme du jour.",
+    "signUpTitle": "Créer votre compte",
+    "signUpSubtitle": "Cela prend une minute. Vos données sont conservées dans l'Union européenne.",
+    "name": "Comment vous appelez-vous ?",
+    "namePlaceholder": "Votre prénom",
+    "birthDate": "Date de naissance",
+    "birthDateHint": "Nous l'utilisons uniquement pour calculer vos objectifs. Nous ne la partageons jamais.",
+    "email": "E-mail",
+    "emailPlaceholder": "nom@exemple.fr",
+    "password": "Mot de passe",
+    "passwordHint": "Au moins 8 caractères.",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "signIn": "Se connecter",
+    "signUp": "Créer un compte",
+    "signOut": "Se déconnecter",
+    "magicLink": "M'envoyer un lien de connexion",
+    "magicLinkHint": "Sans mot de passe : vous recevez un e-mail avec un lien qui vous connecte.",
+    "withGoogle": "Continuer avec Google",
+    "withApple": "Continuer avec Apple",
+    "forgotPassword": "Mot de passe oublié ?",
+    "noAccount": "Pas encore de compte ?",
+    "createAccount": "Créer un compte",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "acceptTerms": "J'ai lu et j'accepte les Conditions et la Politique de confidentialité.",
+    "terms": "Conditions",
+    "privacy": "Politique de confidentialité",
+    "disclaimer": "NutriPhase donne des informations générales de bien-être et ne remplace pas un avis médical.",
+    "checkEmailTitle": "Consultez vos e-mails",
+    "checkEmailText": "Nous avons envoyé un message à {email}. Ouvrez le lien qu'il contient pour continuer. Si vous ne le trouvez pas, regardez dans les courriers indésirables.",
+    "resetTitle": "Réinitialiser le mot de passe",
+    "resetSubtitle": "Indiquez votre e-mail et nous vous enverrons un lien pour en choisir un nouveau.",
+    "resetSend": "Envoyer le lien",
+    "newPasswordTitle": "Choisissez un nouveau mot de passe",
+    "newPasswordSave": "Enregistrer le mot de passe",
+    "passwordUpdated": "Mot de passe mis à jour. Vous pouvez continuer.",
+    "completeTitle": "Encore une étape",
+    "completeSubtitle": "Pour préparer votre programme, nous avons besoin de votre prénom et de votre date de naissance.",
+    "underAgeTitle": "NutriPhase s'adresse aux femmes adultes",
+    "underAgeText": "Cette application est conçue pour les femmes de 18 ans et plus, nous ne pouvons donc pas créer votre compte. Si vous avez des questions sur votre corps, parlez-en à un adulte de confiance ou à votre médecin.",
+    "errors": {
+      "generic": "Un problème est survenu de notre côté. Réessayez dans un instant.",
+      "notConfigured": "Le service des comptes n'est pas encore connecté. Réessayez plus tard.",
+      "invalidCredentials": "L'e-mail ou le mot de passe est incorrect. Vérifiez et réessayez.",
+      "emailInvalid": "Cet e-mail semble incomplet. Vérifiez qu'il contient un @ et un domaine.",
+      "passwordShort": "Le mot de passe doit contenir au moins 8 caractères.",
+      "nameRequired": "Indiquez votre prénom, pour que nous puissions vous appeler ainsi.",
+      "birthDateInvalid": "Indiquez votre date de naissance complète.",
+      "underAge": "NutriPhase est réservée aux personnes de 18 ans et plus.",
+      "termsRequired": "Pour créer votre compte, vous devez accepter les Conditions et la Politique de confidentialité.",
+      "emailTaken": "Un compte existe déjà avec cet e-mail. Essayez de vous connecter.",
+      "rateLimited": "Trop de tentatives d'affilée. Attendez une minute et réessayez.",
+      "linkExpired": "Ce lien a expiré. Demandez-en un nouveau et utilisez-le dans les minutes qui suivent."
+    },
+    "useMagicLink": "Je préfère recevoir un lien par e-mail",
+    "usePassword": "Se connecter avec un mot de passe"
+  },
+  "Today": {
+    "greeting": "Bonjour, {name}",
+    "greetingNoName": "Bonjour",
+    "greetingPart": {
+      "morning": "Bonjour, {name}",
+      "afternoon": "Bon après-midi, {name}",
+      "evening": "Bonsoir, {name}"
+    },
+    "firstDay": "Premier jour terminé",
+    "card": {
+      "morningTitle": "Comment avez-vous dormi ?",
+      "morningText": "Faites votre suivi du jour. Cela prend moins de 30 secondes.",
+      "morningCta": "Faire mon suivi",
+      "tipTitle": "Le conseil du jour",
+      "tipFor": "Pour {symptom}",
+      "eveningTitle": "Préparez votre nuit",
+      "eveningText": "Un dîner léger, moins d'écrans et une chambre fraîche aident à s'endormir.",
+      "eveningRoutine": [
+        "Dînez 2 à 3 heures avant le coucher.",
+        "Évitez l'alcool et la caféine en fin de journée.",
+        "Gardez la chambre fraîche et sombre.",
+        "Essayez 5 minutes de respiration lente."
+      ],
+      "noCheckinLater": "Vous n'avez pas encore fait votre suivi du jour.",
+      "editCheckin": "Corriger le suivi du jour"
+    },
+    "planTitle": "Votre journée",
+    "planEmpty": "Votre programme de repas et de séances sera bientôt prêt. Il apparaîtra ici et dans l'onglet Manger.",
+    "progressTitle": "Vos progrès du jour",
+    "protein": "Protéines",
+    "water": "Eau",
+    "movement": "Mouvement",
+    "calories": "Calories",
+    "ofTarget": "{value} sur {target}",
+    "addWater": "Un verre d'eau de plus (250 ml)",
+    "removeWater": "Un verre d'eau de moins",
+    "noTargets": "Vos objectifs apparaîtront ici une fois votre profil complété.",
+    "completeProfile": "Compléter le profil",
+    "newContent": "{days, plural, one {Nouveau contenu demain, lundi} other {Nouveau contenu dans # jours, lundi}}",
+    "newContentToday": "Il y a du nouveau contenu aujourd'hui"
+  },
+  "Install": {
+    "title": "Installer NutriPhase sur votre téléphone",
+    "intro": "Vous ouvrirez ainsi NutriPhase comme n'importe quelle application, d'un geste depuis l'écran d'accueil.",
+    "installButton": "Installer maintenant",
+    "installed": "NutriPhase est déjà installée sur cet appareil.",
+    "iosTitle": "Sur iPhone (Safari)",
+    "iosStep1": "Ouvrez cette page dans Safari.",
+    "iosStep2": "Touchez le bouton Partager (le carré avec une flèche vers le haut), dans la barre du bas.",
+    "iosStep3": "Faites défiler et choisissez « Sur l'écran d'accueil ».",
+    "iosStep4": "Touchez « Ajouter ». L'icône de NutriPhase apparaît sur l'écran d'accueil.",
+    "androidTitle": "Sur Android (Chrome)",
+    "androidStep1": "Ouvrez cette page dans Chrome.",
+    "androidStep2": "Touchez le menu (les trois points en haut).",
+    "androidStep3": "Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+    "androidStep4": "Confirmez. L'icône de NutriPhase apparaît sur l'écran d'accueil."
+  },
+  "Offline": {
+    "title": "Vous êtes hors connexion",
+    "text": "Ce n'est pas grave. Quand la connexion reviendra, NutriPhase reprendra là où vous en étiez.",
+    "retry": "Réessayer"
+  },
+  "NotFound": {
+    "title": "Cette page n'existe pas",
+    "text": "Elle a peut-être changé d'adresse. Revenez à l'accueil et repartons de là.",
+    "home": "Revenir à l'accueil"
+  },
+  "Legal": {
+    "termsTitle": "Conditions d'utilisation",
+    "privacyTitle": "Politique de confidentialité",
+    "draftNotice": "Version provisoire. Le texte définitif est en cours de relecture par un juriste et sera disponible avant le lancement.",
+    "termsPoints": [
+      "NutriPhase est réservée aux personnes de 18 ans et plus.",
+      "NutriPhase donne des informations générales de bien-être et ne remplace pas un avis médical.",
+      "Vous pouvez résilier votre abonnement quand vous le souhaitez."
+    ],
+    "privacySections": [
+      {
+        "title": "Qui traite vos données",
+        "items": [
+          "NutriPhase est responsable du traitement des données personnelles collectées via le site et l'application."
+        ]
+      },
+      {
+        "title": "Quelles données nous conservons",
+        "items": [
+          "Compte : prénom, e-mail et date de naissance (pour confirmer que vous avez 18 ans ou plus et calculer vos objectifs).",
+          "Réponses au questionnaire et profil : étape, symptômes, objectifs, taille, poids, préférences alimentaires et niveau d'activité.",
+          "Suivi quotidien : sommeil, énergie, humeur, symptômes, bouffées de chaleur, poids, eau, repas et séances.",
+          "Photos de repas, uniquement si vous choisissez de les envoyer.",
+          "Conversations avec l'assistante NutriPhase.",
+          "Abonnement : statut et dates. Les données de carte sont traitées par Stripe et ne passent jamais par nos serveurs."
+        ]
+      },
+      {
+        "title": "Données de santé",
+        "items": [
+          "Les symptômes, le sommeil, le poids et le cycle sont des données de santé (article 9 du RGPD). Nous ne les traitons qu'avec votre consentement explicite, donné dans le questionnaire et enregistré avec la date.",
+          "Sans ce consentement, nous ne pouvons pas créer votre programme. Vous pouvez le retirer à tout moment en supprimant votre compte : vos données sont alors supprimées immédiatement."
+        ]
+      },
+      {
+        "title": "À quoi servent vos données",
+        "items": [
+          "Calculer vos objectifs quotidiens et créer vos programmes d'alimentation et d'exercice (exécution du contrat et consentement explicite).",
+          "Envoyer les rappels et le bilan hebdomadaire que vous avez choisis (vous pouvez les désactiver dans votre profil).",
+          "Des e-mails avec des conseils et des nouveautés, uniquement si vous l'acceptez (vous pouvez vous désinscrire dans votre profil ou depuis l'e-mail).",
+          "Des statistiques d'utilisation, uniquement si vous l'acceptez dans l'avis de mesure d'audience. Nous utilisons un identifiant anonyme, jamais votre nom ni votre e-mail.",
+          "La facturation et le respect de nos obligations légales."
+        ]
+      },
+      {
+        "title": "Intelligence artificielle",
+        "items": [
+          "Certaines fonctions (l'assistante, l'analyse des photos de repas et le texte du bilan hebdomadaire) utilisent Claude, d'Anthropic.",
+          "Nous n'envoyons que le nécessaire : tranche d'âge, étape, symptômes, objectifs et programme, avec un identifiant interne anonyme. Nous n'envoyons jamais votre nom, votre e-mail ni votre date de naissance.",
+          "Selon les conditions commerciales d'Anthropic, ce que nous envoyons n'est pas utilisé pour entraîner des modèles.",
+          "Vous pouvez désactiver l'intelligence artificielle dans votre profil. Chaque fonction a une alternative qui marche sans elle."
+        ]
+      },
+      {
+        "title": "Qui nous aide à fournir le service",
+        "items": [
+          "Supabase : base de données, comptes et photos, sur des serveurs dans l'Union européenne.",
+          "Vercel : hébergement du site et de l'application, dans la région de Francfort.",
+          "Stripe : paiements et factures.",
+          "Resend : envoi des e-mails.",
+          "Anthropic : intelligence artificielle (voir ci-dessus).",
+          "PostHog : statistiques d'utilisation, sur des serveurs dans l'Union européenne, uniquement avec votre consentement.",
+          "Lorsque l'un de ces services traite des données hors de l'Espace économique européen, le transfert se fait avec les garanties prévues par le RGPD (clauses contractuelles types de la Commission européenne ou cadre de protection des données UE-États-Unis)."
+        ]
+      },
+      {
+        "title": "Cookies et données enregistrées sur votre appareil",
+        "items": [
+          "Session (cookies commençant par «sb-») : vous gardent connectée. Nécessaires. Ils durent tant que la session est active.",
+          "np_ref : garde le code d'invitation d'une amie pour appliquer le mois offert. Nécessaire pour l'invitation. Dure 30 jours.",
+          "np_utm : garde l'origine de la visite (par exemple, le nom d'une campagne), sans vous identifier. Dure 90 jours.",
+          "Dans le stockage du navigateur, nous gardons aussi : votre choix sur la mesure d'audience, le thème clair ou sombre, la progression du questionnaire, la liste de courses et les suivis faits hors connexion (jusqu'à leur envoi).",
+          "L'outil de statistiques n'est chargé qu'après avoir appuyé sur «Accepter» dans l'avis de mesure d'audience."
+        ]
+      },
+      {
+        "title": "Pendant combien de temps",
+        "items": [
+          "Données du compte : tant que le compte existe. Quand vous supprimez votre compte, nous supprimons le profil, le suivi, les photos et les conversations, et nous résilions l'abonnement.",
+          "Réponses au questionnaire des personnes qui ne créent pas de compte : 90 jours.",
+          "Historique des rappels envoyés et des e-mails du questionnaire : 90 jours.",
+          "Utilisation de l'assistante : liée à votre compte pendant 12 mois. Ensuite, seul le coût reste, sans lien avec vous.",
+          "Factures : pendant la durée exigée par la loi fiscale."
+        ]
+      },
+      {
+        "title": "Vos droits",
+        "items": [
+          "Vous pouvez demander l'accès, la rectification, l'effacement, la limitation ou la portabilité de vos données, et vous opposer à leur traitement.",
+          "Dans l'onglet «Moi», vous pouvez corriger votre profil, télécharger toutes vos données (JSON et PDF), modifier vos consentements et supprimer votre compte.",
+          "Si vous estimez que vos données n'ont pas été bien traitées, vous pouvez déposer une réclamation auprès de l'autorité de protection des données de votre pays (en France, la CNIL)."
+        ]
+      },
+      {
+        "title": "Sécurité",
+        "items": [
+          "Les connexions sont toujours chiffrées. Dans la base de données, chaque personne ne peut lire que ses propres données, et les photos sont gardées dans un espace privé.",
+          "Les clés d'accès aux services externes restent uniquement sur nos serveurs."
+        ]
+      },
+      {
+        "title": "Âge minimum et modifications",
+        "items": [
+          "NutriPhase est réservée aux personnes de 18 ans et plus.",
+          "Si nous modifions cette politique de façon importante, nous vous prévenons par e-mail avant l'entrée en vigueur du changement."
+        ]
+      }
+    ],
+    "privacyContact": "Pour toute question sur vos données, écrivez à <link>{email}</link>.",
+    "privacyContactPending": "Le contact pour les questions de confidentialité sera publié avant le lancement.",
+    "privacyIntro": "Nous expliquons ici, simplement, quelles données nous gardons, pourquoi, et comment vous pouvez les contrôler."
+  },
+  "Quiz": {
+    "metaTitle": "Découvrez votre programme",
+    "progress": "Question {current} sur {total}",
+    "back": "Retour",
+    "continue": "Continuer",
+    "privacyNote": "Vos réponses sont conservées de façon anonyme jusqu'à ce que vous nous donniez votre e-mail.",
+    "chooseMany": "Vous pouvez en choisir plusieurs.",
+    "age": {
+      "title": "Quel âge avez-vous ?",
+      "label": "Votre âge",
+      "placeholder": "Choisissez votre âge",
+      "under18": "Moins de 18 ans",
+      "years": "{age} ans"
+    },
+    "under18": {
+      "title": "Cette application s'adresse aux femmes adultes",
+      "text": "NutriPhase est conçue pour les femmes de 18 ans et plus, le questionnaire s'arrête donc ici. Si vous avez des questions sur votre corps, parlez-en à un adulte de confiance ou à votre médecin.",
+      "home": "Revenir à l'accueil"
+    },
+    "phase": {
+      "title": "Comment décririez-vous votre étape ?",
+      "perimenopause": "J'ai encore mes règles, mais irrégulières",
+      "menopause": "Plus de règles depuis moins de 12 mois",
+      "postmenopause": "Plus de règles depuis plus de 12 mois",
+      "surgical_or_treatment": "Ménopause chirurgicale ou due à un traitement",
+      "unknown": "Je ne sais pas"
+    },
+    "symptoms": {
+      "title": "Quels symptômes ressentez-vous ?",
+      "none": "Aucun de ceux-ci"
+    },
+    "symptom": {
+      "hot_flashes": "Bouffées de chaleur",
+      "night_sweats": "Sueurs nocturnes",
+      "insomnia": "Insomnie",
+      "brain_fog": "Brouillard mental",
+      "anxiety": "Anxiété",
+      "irritability": "Irritabilité",
+      "fatigue": "Fatigue",
+      "joint_pain": "Douleurs articulaires",
+      "belly_weight": "Prise de poids au ventre",
+      "bloating": "Ballonnements",
+      "low_libido": "Baisse de libido",
+      "dryness": "Sécheresse"
+    },
+    "mainSymptom": {
+      "title": "Lequel vous gêne le plus ?",
+      "hint": "Nous allons commencer par là."
+    },
+    "validation": {
+      "title": "Vous n'êtes pas seule.",
+      "text": "Ces symptômes sont très fréquents à cette étape, et l'alimentation, le mouvement et le sommeil peuvent aider. Ce n'est pas un manque de volonté : votre corps change, et c'est normal."
+    },
+    "hrt": {
+      "title": "Suivez-vous un traitement hormonal de la ménopause ?",
+      "yes": "Oui",
+      "no": "Non",
+      "considering": "J'y réfléchis",
+      "prefer_not_to_say": "Je préfère ne pas répondre",
+      "hint": "Le programme fonctionne avec ou sans traitement hormonal."
+    },
+    "body": {
+      "title": "Quels sont votre taille et votre poids actuels ?",
+      "height": "Taille (cm)",
+      "weight": "Poids (kg)",
+      "hint": "Nous utilisons ces chiffres uniquement pour calculer vos objectifs.",
+      "invalidHeight": "Indiquez une taille entre 120 et 220 cm.",
+      "invalidWeight": "Indiquez un poids entre 30 et 300 kg."
+    },
+    "goal": {
+      "title": "Quel est votre objectif principal ?",
+      "lose_weight": "Perdre du poids",
+      "more_energy": "Avoir plus d'énergie",
+      "sleep_better": "Mieux dormir",
+      "strength_and_bones": "Gagner en force et prendre soin de mes os",
+      "manage_symptoms": "Mieux vivre mes symptômes",
+      "loseWeightBlocked": "Compte tenu de votre poids et de votre taille, perdre du poids n'est pas la meilleure voie pour l'instant. Nous vous proposons de gagner en force et en énergie : c'est ce qui protège vos muscles et vos os."
+    },
+    "sleep": {
+      "title": "Comment est votre sommeil ?",
+      "1": "Très mauvais",
+      "2": "Mauvais",
+      "3": "Moyen",
+      "4": "Bon",
+      "5": "Très bon"
+    },
+    "activity": {
+      "title": "Combien bougez-vous par semaine ?",
+      "sedentary": "Peu : je suis assise presque toute la journée",
+      "light": "Un peu : je marche de temps en temps",
+      "moderate": "Modérément : je bouge 2 à 3 fois par semaine",
+      "active": "Active : 4 à 5 fois par semaine",
+      "very_active": "Très active : presque tous les jours"
+    },
+    "strength": {
+      "title": "Faites-vous déjà du renforcement musculaire ?",
+      "never": "Jamais",
+      "sometimes": "Parfois",
+      "regularly": "Régulièrement"
+    },
+    "limitations": {
+      "title": "Avez-vous une limitation physique ?",
+      "knees": "Genoux",
+      "back": "Dos",
+      "shoulders": "Épaules",
+      "pelvic_floor": "Périnée",
+      "none": "Aucune"
+    },
+    "food": {
+      "title": "Avez-vous des restrictions alimentaires ?",
+      "vegetarian": "Végétarienne",
+      "lactose_free": "Sans lactose",
+      "gluten_free": "Sans gluten",
+      "fish_free": "Sans poisson",
+      "none": "Aucune",
+      "dislikesLabel": "Aliments que vous n'aimez pas (facultatif)",
+      "dislikesPlaceholder": "Ex. : coriandre, aubergine",
+      "dislikesHint": "Séparez-les par des virgules."
+    },
+    "cooking": {
+      "title": "Combien de temps avez-vous pour cuisiner ?",
+      "min_15": "15 minutes",
+      "min_30": "30 minutes",
+      "enjoys_cooking": "J'aime cuisiner"
+    },
+    "preparing": {
+      "title": "Préparation de votre programme…",
+      "sleepDinner": "Nous adaptons le dîner pour que vous dormiez mieux…",
+      "hotFlashes": "Nous retirons les épices des repas du soir…",
+      "knees": "Nous choisissons des séances sans impact pour les genoux…",
+      "pelvicFloor": "Nous choisissons des séances sans sauts, en pensant au périnée…",
+      "vegetarian": "Nous choisissons des recettes végétariennes…",
+      "protein": "Nous calculons les protéines pour protéger vos muscles…",
+      "strength": "Nous préparons des séances de renforcement sur mesure…",
+      "firstDay": "Nous rassemblons tout pour votre premier jour…"
+    },
+    "email": {
+      "title": "Votre programme est presque prêt",
+      "subtitle": "Indiquez votre prénom et votre e-mail pour que nous puissions vous montrer votre programme et l'enregistrer.",
+      "name": "Comment vous appelez-vous ?",
+      "namePlaceholder": "Votre prénom",
+      "email": "E-mail",
+      "emailPlaceholder": "nom@exemple.fr",
+      "terms": "J'ai lu et j'accepte les Conditions et la Politique de confidentialité.",
+      "health": "J'accepte que NutriPhase traite mes données de santé (symptômes, poids, sommeil) pour créer et suivre mon programme. Je peux retirer ce consentement à tout moment.",
+      "ai": "Je souhaite utiliser les fonctions d'intelligence artificielle. Pour cela, certaines données (sans mon nom ni mon e-mail) sont traitées par Anthropic, un fournisseur d'IA. Facultatif.",
+      "marketing": "Je souhaite recevoir des conseils, des recettes et des nouveautés par e-mail. Facultatif.",
+      "required": "obligatoire",
+      "submit": "Voir mon programme",
+      "errors": {
+        "name": "Indiquez votre prénom, pour que nous puissions vous appeler ainsi.",
+        "email": "Cet e-mail semble incomplet. Vérifiez qu'il contient un @ et un domaine.",
+        "terms": "Pour continuer, vous devez accepter les Conditions et la Politique de confidentialité.",
+        "health": "Sans ce consentement, nous ne pouvons pas créer votre programme, car il utilise vos symptômes.",
+        "incomplete": "Il manque des réponses. Revenez en arrière pour les compléter.",
+        "generic": "Un problème est survenu de notre côté. Réessayez dans un instant."
+      }
+    }
+  },
+  "Result": {
+    "metaTitle": "Votre programme",
+    "title": "{name}, votre programme pour {phase} est prêt.",
+    "phase": {
+      "perimenopause": "la périménopause",
+      "menopause": "la ménopause",
+      "postmenopause": "la postménopause",
+      "surgical_or_treatment": "la ménopause chirurgicale ou due à un traitement",
+      "unknown": "cette étape"
+    },
+    "symptomsTitle": "Ce que votre programme fait pour vous",
+    "symptomPlan": {
+      "hot_flashes": "Des dîners plus légers et sans épices, moins d'alcool et de caféine le soir, et 5 minutes de respiration pour les moments de chaleur.",
+      "night_sweats": "Un dîner plus tôt et plus léger, et une routine du coucher qui aide la nuit à mieux se passer.",
+      "insomnia": "Des dîners qui aident à dormir, la caféine seulement le matin et une routine de sommeil simple.",
+      "brain_fog": "Des repas réguliers avec des protéines et de bonnes graisses, et du mouvement chaque jour pour l'énergie et la concentration.",
+      "anxiety": "De courtes séances de respiration et de détente, et des repas à heures fixes pour éviter les coups de fatigue.",
+      "irritability": "Des repas réguliers, de la marche et des pauses respiration tout au long de la journée.",
+      "fatigue": "Des protéines à chaque repas, de l'eau tout au long de la journée et de courtes séances qui donnent de l'énergie au lieu d'en prendre.",
+      "joint_pain": "Des séances de mobilité et de renforcement sans impact, et des recettes riches en oméga-3.",
+      "belly_weight": "Assez de protéines et du renforcement musculaire pour préserver les muscles, avec un déficit modéré et sans régime extrême.",
+      "bloating": "Des fibres introduites petit à petit, assez d'eau et des repas sans se presser.",
+      "low_libido": "Plus d'énergie et un meilleur sommeil, qui aident souvent. Et des questions à poser à votre médecin.",
+      "dryness": "Assez d'eau, de bonnes graisses et des questions à poser à votre médecin."
+    },
+    "noSymptoms": "Un programme pour garder énergie, force et os solides à cette étape.",
+    "targetTitle": "Votre objectif quotidien",
+    "target": "{kcal} kcal et {protein} g de protéines par jour, pour {purpose}.",
+    "purpose": {
+      "lose_weight": "perdre du poids sans perdre de muscle",
+      "strength_and_bones": "gagner en force et prendre soin de vos os",
+      "more_energy": "avoir plus d'énergie tout au long de la journée",
+      "sleep_better": "mieux dormir et vous réveiller avec plus d'énergie",
+      "manage_symptoms": "donner à votre corps ce dont il a besoin à cette étape"
+    },
+    "weightLossBlocked": "Compte tenu de votre poids et de votre taille, le programme mise sur la force et l'énergie plutôt que sur la perte de poids.",
+    "howCalculated": "Calculé à partir de votre âge, taille, poids et activité. Vous pouvez voir le détail dans votre profil.",
+    "dayTitle": "Une journée de votre programme",
+    "meal": {
+      "breakfast": "Petit-déjeuner",
+      "morning_snack": "Milieu de matinée",
+      "lunch": "Déjeuner",
+      "afternoon_snack": "Goûter",
+      "dinner": "Dîner"
+    },
+    "minutes": "{minutes} min",
+    "kcal": "{kcal} kcal",
+    "workoutLabel": "Séance du jour",
+    "dayEmpty": "Les recettes et la séance de votre premier jour seront prêtes quand vous ouvrirez l'application.",
+    "expectationTitle": "À quoi vous attendre",
+    "expectation": "Beaucoup de femmes ressentent plus d'énergie dans les 2 à 3 premières semaines. Chaque corps a son rythme, et le programme s'adapte avec vous.",
+    "cta": "Commencer mon programme",
+    "notFound": "Nous n'avons pas trouvé ce programme. Refaites le questionnaire, cela prend 3 minutes.",
+    "restart": "Faire le questionnaire",
+    "aiNoteTitle": "Un mot pour vous",
+    "aiNoteHint": "Texte rédigé avec l'aide de l'intelligence artificielle, à partir de vos réponses (sans votre nom ni votre e-mail)."
+  },
+  "Plans": {
+    "metaTitle": "Choisir la formule",
+    "title": "Choisissez votre formule",
+    "subtitle": "Tout ce dont vous avez besoin pour vous sentir bien à cette étape, au même endroit.",
+    "annual": "Annuel",
+    "monthly": "Mensuel",
+    "bestValue": "Meilleur choix",
+    "perYear": "{price}/an",
+    "perMonth": "{price}/mois",
+    "annualEquivalent": "Soit {price} par mois",
+    "trial": {
+      "free_7_days": "7 jours gratuits",
+      "first_week_1eur": "Première semaine à {price}",
+      "referral": "1 mois offert"
+    },
+    "trialThen": {
+      "free_7_days": "Ensuite, {price}. Résiliable à tout moment.",
+      "first_week_1eur": "Ensuite, {price}. Résiliable à tout moment.",
+      "referral": "Ensuite, {price}. Résiliable à tout moment."
+    },
+    "benefitsTitle": "Ce que vous y gagnez",
+    "benefits": [
+      "Savoir quoi manger chaque jour, avec des recettes simples et des ingrédients du supermarché.",
+      "De courtes séances de renforcement, sûres, qui prennent soin de vos muscles et de vos os.",
+      "Comprendre ce qui aggrave ou soulage vos symptômes, avec un suivi de 30 secondes par jour.",
+      "Des nuits plus sereines, avec des dîners et des routines pensés pour mieux dormir.",
+      "Apporter vos données en consultation, dans un document simple à montrer à votre médecin.",
+      "Des réponses à vos questions à toute heure, sans jugement."
+    ],
+    "guarantee": "Garantie de {days} jours : si ce n'est pas pour vous, nous vous remboursons.",
+    "reminder": "Nous vous prévenons par e-mail 2 jours avant la fin de la période gratuite.",
+    "reminderPaidWeek": "Nous vous prévenons par e-mail 2 jours avant le début de l'abonnement mensuel.",
+    "offer": "Votre offre est appliquée. Valable jusqu'au {date}.",
+    "cta": "Continuer vers le paiement",
+    "secure": "Paiement sécurisé par carte, Apple Pay ou Google Pay.",
+    "planLabel": "Choisir la formule",
+    "errors": {
+      "notConfigured": "Le paiement n'est pas encore connecté. Réessayez plus tard.",
+      "generic": "Nous n'avons pas pu ouvrir la page de paiement. Réessayez dans un instant.",
+      "alreadySubscribed": "Vous avez déjà un abonnement actif avec cet e-mail. Connectez-vous avec lui pour ouvrir l'application."
+    },
+    "referralBanner": "Une amie vous a invitée : votre premier mois est offert.",
+    "signInToApp": "Ouvrir l'application"
+  },
+  "Welcome": {
+    "metaTitle": "Bienvenue",
+    "title": "Bienvenue sur NutriPhase !",
+    "ok": "Votre programme vous attend. Nous commençons par un rapide suivi de votre forme du jour.",
+    "login": "Votre paiement est confirmé. Pour vous connecter, utilisez votre e-mail : nous vous envoyons un lien pour entrer sans mot de passe.",
+    "pending": "Nous confirmons votre paiement. Cela peut prendre une minute. Si vous n'entrez pas tout de suite, connectez-vous avec votre e-mail.",
+    "start": "Commencer",
+    "signIn": "Me connecter avec mon e-mail",
+    "installTitle": "Mettez NutriPhase sur l'écran de votre téléphone"
+  },
+  "Emails": {
+    "footer": "NutriPhase donne des informations générales de bien-être et ne remplace pas un avis médical.",
+    "unsubscribe": "Je ne veux plus recevoir ces e-mails",
+    "greeting": "Bonjour {name},",
+    "greetingNoName": "Bonjour,",
+    "plan_ready": {
+      "subject": "{name}, votre programme est prêt",
+      "preview": "Nous avons enregistré votre programme pour que vous puissiez y revenir.",
+      "body": [
+        "Merci de nous avoir dit comment vous vous sentez. Nous avons enregistré votre programme pour que vous puissiez y revenir quand vous le souhaitez.",
+        "Vous y trouverez ce que le programme fait pour chacun de vos symptômes, votre objectif quotidien et une journée type."
+      ],
+      "cta": "Voir mon programme"
+    },
+    "recovery_recipe": {
+      "subject": "Un dîner léger pour des nuits plus fraîches",
+      "preview": "Une recette NutriPhase, prête en {minutes} minutes.",
+      "body": [
+        "Les nuits avec bouffées de chaleur sont vraiment épuisantes. Un dîner plus léger, sans épices et sans alcool, fait partie des choses simples qui aident beaucoup de femmes.",
+        "Voici l'une des recettes du programme : {recipe}. Elle est prête en {minutes} minutes."
+      ],
+      "cta": "Voir mon programme"
+    },
+    "recovery_myth": {
+      "subject": "Idée reçue : à la ménopause, prendre du poids est inévitable",
+      "preview": "Ce n'est pas un manque de volonté.",
+      "body": [
+        "Beaucoup de femmes entendent que « c'est l'âge » et qu'il n'y a rien à faire. Ce n'est pas tout à fait vrai.",
+        "À cette étape, la baisse des œstrogènes change l'endroit où le corps stocke les graisses, et la perte musculaire fait dépenser moins d'énergie. C'est pourquoi les régimes habituels ne marchent plus comme avant.",
+        "Ce qui aide en général : assez de protéines à chaque repas, du renforcement musculaire 2 à 3 fois par semaine et un meilleur sommeil. Sans régime extrême et sans culpabilité."
+      ],
+      "cta": "Voir mon programme"
+    },
+    "recovery_nutritionist": {
+      "subject": "Qui se cache derrière votre programme",
+      "preview": "L'histoire de {nutritionist}.",
+      "intro": "Votre programme a été conçu par {nutritionist}, {credential}.",
+      "cta": "Voir mon programme"
+    },
+    "recovery_testimonial": {
+      "subject": "« Je me suis retrouvée »",
+      "preview": "L'expérience de {author}.",
+      "intro": "{author}, {age} ans, nous a raconté son expérience :",
+      "cta": "Voir mon programme"
+    },
+    "recovery_offer": {
+      "subject": "{name}, nous vous avons réservé une offre (48 heures)",
+      "preview": "Valable jusqu'au {date}.",
+      "body": [
+        "Votre programme vous attend toujours. Si vous voulez commencer, nous vous avons réservé une réduction.",
+        "L'offre est valable jusqu'au {date}."
+      ],
+      "cta": "Profiter de mon offre"
+    },
+    "welcome": {
+      "subject": "Bienvenue sur NutriPhase",
+      "preview": "Votre programme vous attend.",
+      "body": [
+        "Votre programme est prêt. Chaque matin, un suivi de 30 secondes nous aide à adapter la journée à ce que vous ressentez.",
+        "Pour ouvrir NutriPhase comme une application, ajoutez-la à l'écran d'accueil de votre téléphone : sur iPhone, dans Safari, touchez Partager puis « Sur l'écran d'accueil » ; sur Android, dans Chrome, ouvrez le menu et choisissez « Installer l'application ».",
+        "Pour vous connecter, utilisez cet e-mail. Pas besoin de mot de passe : demandez un lien et vous êtes connectée."
+      ],
+      "cta": "Ouvrir NutriPhase"
+    },
+    "trial_ending": {
+      "subject": "Votre période gratuite se termine le {date}",
+      "preview": "Comme promis, nous vous prévenons 2 jours avant.",
+      "body": [
+        "Comme promis, nous vous prévenons à l'avance : votre période gratuite se termine le {date}.",
+        "Si vous souhaitez continuer, vous n'avez rien à faire : l'abonnement commence ce jour-là ({price}).",
+        "Si vous préférez résilier, vous pouvez le faire en deux gestes avant cette date, sans justification."
+      ],
+      "cta": "Gérer mon abonnement"
+    },
+    "weekly_report": {
+      "subject": "Le résumé de votre semaine",
+      "preview": "Comment s'est passée la semaine et un petit objectif pour la suivante.",
+      "body": [
+        "Vous pouvez désactiver cet e-mail dans Moi, rubrique Rappels et notifications."
+      ],
+      "cta": "Voir le bilan complet"
+    }
+  },
+  "Unsubscribed": {
+    "title": "Vous ne recevrez plus ces e-mails",
+    "text": "Nous avons retiré votre e-mail de la liste. Si vous changez d'avis, vous pourrez les réactiver dans les préférences de l'application.",
+    "home": "Revenir à l'accueil",
+    "invalid": "Ce lien n'est pas valide.",
+    "invalidText": "Si vous continuez à recevoir des e-mails que vous ne voulez pas, répondez à l'un d'eux et nous nous en occuperons."
+  },
+  "Consent": {
+    "title": "Pouvons-nous mesurer l'utilisation du site ?",
+    "text": "Nous utilisons des statistiques anonymes pour comprendre ce qui fonctionne et améliorer NutriPhase. Nous n'utilisons ni votre nom ni votre e-mail. Nous ne les activons que si vous l'acceptez.",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "more": "En savoir plus"
+  },
+  "Nav": {
+    "label": "Navigation principale",
+    "today": "Aujourd'hui",
+    "eat": "Manger",
+    "move": "Bouger",
+    "feel": "Ressentir",
+    "me": "Moi"
+  },
+  "Phase": {
+    "perimenopause": "Périménopause",
+    "menopause": "Ménopause",
+    "postmenopause": "Postménopause",
+    "surgical_or_treatment": "Ménopause chirurgicale ou due à un traitement",
+    "unknown": "Étape à confirmer"
+  },
+  "Checkin": {
+    "title": "Comment vous sentez-vous aujourd'hui ?",
+    "titleOther": "Suivi du {date}",
+    "sleep": "Comment avez-vous dormi ?",
+    "energy": "Comment est votre énergie ?",
+    "scale": {
+      "1": "Très mal",
+      "2": "Mal",
+      "3": "Moyennement",
+      "4": "Bien",
+      "5": "Très bien"
+    },
+    "energyScale": {
+      "1": "Très basse",
+      "2": "Basse",
+      "3": "Moyenne",
+      "4": "Bonne",
+      "5": "Très bonne"
+    },
+    "mood": "Et le moral ?",
+    "moods": {
+      "very_low": "Au plus bas",
+      "low": "Pas très en forme",
+      "okay": "Moyen",
+      "good": "Bien",
+      "great": "Excellent"
+    },
+    "symptoms": "Symptômes du jour",
+    "symptomsHint": "Choisissez ceux que vous avez ressentis. Vous pouvez n'en choisir aucun.",
+    "symptom": {
+      "hot_flashes": "Bouffées de chaleur",
+      "night_sweats": "Sueurs nocturnes",
+      "brain_fog": "Brouillard mental",
+      "anxiety": "Anxiété",
+      "irritability": "Irritabilité",
+      "aches": "Douleurs",
+      "bloating": "Ballonnements",
+      "headache": "Mal de tête"
+    },
+    "hotFlashesCount": "Combien de bouffées de chaleur ?",
+    "less": "Moins",
+    "more": "Plus",
+    "optional": "Plus de détails (facultatif)",
+    "periodToday": "Avez-vous eu vos règles aujourd'hui ?",
+    "hrtTaken": "Avez-vous pris votre traitement hormonal ?",
+    "supplementsTaken": "Avez-vous pris des compléments ?",
+    "alcohol": "Avez-vous bu de l'alcool ?",
+    "caffeine": "Avez-vous pris de la caféine après le déjeuner ?",
+    "yes": "Oui",
+    "no": "Non",
+    "note": "Note",
+    "notePlaceholder": "Quelque chose dont vous voulez vous souvenir aujourd'hui",
+    "save": "Enregistrer le suivi",
+    "saving": "Enregistrement…",
+    "saved": "Suivi enregistré. Merci !",
+    "queued": "Vous êtes hors connexion. Le suivi est enregistré sur ce téléphone et sera envoyé dès le retour d'internet.",
+    "synced": "{count, plural, one {# suivi envoyé} other {# suivis envoyés}} après le retour de la connexion.",
+    "errors": {
+      "invalid": "Il manque la réponse sur le sommeil, l'énergie ou le moral.",
+      "future": "Vous ne pouvez pas encore remplir ce jour.",
+      "auth": "Votre session a expiré. Reconnectez-vous.",
+      "server": "L'enregistrement n'a pas fonctionné. Réessayez."
+    },
+    "bleedingToday": "Avez-vous eu des saignements vaginaux aujourd'hui ?"
+  },
+  "RedFlags": {
+    "title": "Nous voulons que vous alliez bien",
+    "self_harm": "Ce que vous avez écrit nous inquiète. Vous n'avez pas à traverser cela seule. Parlez aujourd'hui à une personne de confiance ou à un professionnel de santé.",
+    "chest_pain": "Une douleur ou une oppression dans la poitrine doit toujours être examinée par un médecin. Si la douleur est forte, soudaine ou s'accompagne d'essoufflement, appelez immédiatement le 15 ou le 112.",
+    "postmenopausal_bleeding": "Un saignement après 12 mois sans règles doit être vu par votre médecin. La plupart du temps ce n'est pas grave, mais il est important de vérifier.",
+    "persistent_low_mood": "Vous avez noté plusieurs jours difficiles. En parler à votre médecin peut aider : le moral fait aussi partie de votre santé.",
+    "unexplained_weight_loss": "Votre poids a beaucoup baissé sans que vous le cherchiez. Il vaut la peine d'en parler à votre médecin.",
+    "linesTitle": "Lignes d'écoute",
+    "linePT": "Numéro national de prévention du suicide (France) : 3114",
+    "lineBR": "SOS Amitié (France) : 09 72 39 40 50",
+    "emergency": "En cas de danger immédiat, appelez le 15 ou le 112."
+  },
+  "Onboarding": {
+    "step": "Étape {current} sur {total}",
+    "hello": "Bonjour, {name}. Comment vous sentez-vous aujourd'hui ?",
+    "helloNoName": "Bonjour. Comment vous sentez-vous aujourd'hui ?",
+    "thanks": "Merci. D'après vos réponses, voici votre journée.",
+    "dayTipTitle": "Pour aujourd'hui",
+    "dayTipDefault": "Commencez la journée avec des protéines au petit-déjeuner et faites 10 minutes de marche après le déjeuner.",
+    "dayPlanSoon": "Vos repas et les séances de la semaine seront bientôt prêts. Vous les verrez sur l'écran Aujourd'hui.",
+    "targetsTitle": "Vos objectifs quotidiens",
+    "targetsLine": "{kcal} kcal et {protein} g de protéines",
+    "reminderTitle": "Voulez-vous un rappel pour votre suivi chaque matin ?",
+    "reminderText": "Une notification par jour, à l'heure de votre choix. Vous pouvez la désactiver quand vous voulez dans l'onglet Moi.",
+    "reminderTime": "Heure du rappel",
+    "reminderYes": "Oui, rappelez-moi",
+    "reminderNo": "Pas maintenant",
+    "reminderDenied": "Votre téléphone n'a pas autorisé les notifications. Vous pourrez changer cela plus tard dans ses réglages.",
+    "reminderUnsupported": "Ce navigateur ne gère pas les notifications. Si vous mettez NutriPhase sur l'écran d'accueil, vous pourrez les recevoir.",
+    "doneTitle": "Premier jour terminé !",
+    "doneText": "Désormais, l'écran Aujourd'hui affiche votre journée : le suivi, les repas, la séance et vos progrès.",
+    "start": "Voir ma journée"
+  },
+  "Feel": {
+    "title": "Ressentir",
+    "checkinCta": "Faire le suivi du jour",
+    "checkinEdit": "Corriger le suivi du jour",
+    "checkinDone": "Suivi du jour fait",
+    "empty": "Pas encore de suivi. Faites le premier : cela prend 30 secondes.",
+    "calendarTitle": "Calendrier",
+    "filter": "Afficher",
+    "filterWellbeing": "Bien-être général",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "weekdays": [
+      "L",
+      "M",
+      "M",
+      "J",
+      "V",
+      "S",
+      "D"
+    ],
+    "weekdaysLong": [
+      "lundi",
+      "mardi",
+      "mercredi",
+      "jeudi",
+      "vendredi",
+      "samedi",
+      "dimanche"
+    ],
+    "legend": {
+      "none": "Pas de suivi",
+      "low": "Journée difficile",
+      "mid": "Journée moyenne",
+      "high": "Bonne journée",
+      "symptomYes": "Avec {symptom}",
+      "symptomNo": "Sans {symptom}"
+    },
+    "dayLabel": "{date} : {state}",
+    "trendsTitle": "Tendances",
+    "range": {
+      "7": "7 jours",
+      "30": "30 jours",
+      "90": "90 jours"
+    },
+    "sleep": "Sommeil",
+    "energy": "Énergie",
+    "hotFlashes": "Bouffées de chaleur par jour",
+    "average": "Moyenne : {value}",
+    "noData": "Pas encore assez de suivis sur cette période.",
+    "symptomDays": "Jours avec chaque symptôme",
+    "symptomDaysValue": "{count, plural, one {# jour} other {# jours}}",
+    "chartSummary": "{label} : moyenne de {avg} sur {days, plural, one {# jour} other {# jours}} avec suivi."
+  },
+  "Eat": {
+    "title": "Manger",
+    "empty": "Notre nutritionniste relit encore les recettes. Dès qu'elles seront publiées, votre programme de repas et votre liste de courses apparaîtront ici.",
+    "weekNav": "Jours de la semaine",
+    "today": "Aujourd'hui",
+    "dayTotal": "Ce jour-là : {kcal} kcal et {protein} g de protéines",
+    "dayTotalNoKcal": "Ce jour-là : {protein} g de protéines",
+    "target": "votre objectif : {kcal} kcal et {protein} g",
+    "targetNoKcal": "votre objectif : {protein} g",
+    "noMealsDay": "Aucun repas prévu ce jour-là.",
+    "macros": "{kcal} kcal · protéines {protein} g · glucides {carbs} g · lipides {fatG} g",
+    "macrosNoKcal": "Protéines {protein} g · glucides {carbs} g · lipides {fatG} g",
+    "benefitsLabel": "Bienfaits",
+    "benefit": {
+      "high_protein": "Riche en protéines",
+      "bone_health": "Bon pour les os",
+      "light_dinner_for_sleep": "Dîner léger pour mieux dormir",
+      "phytoestrogens": "Phyto-œstrogènes",
+      "fiber": "Fibres",
+      "no_spicy": "Sans épices"
+    },
+    "swap": "Changer",
+    "swapTitle": "Alternatives équivalentes",
+    "swapLoading": "Recherche d'alternatives…",
+    "swapNone": "Il n'y a pas d'alternative équivalente pour ce repas pour le moment.",
+    "swapMeta": "{kcal} kcal · {protein} g de protéines · {minutes} min",
+    "swapMetaNoKcal": "{protein} g de protéines · {minutes} min",
+    "swapError": "Le changement n'a pas fonctionné. Réessayez.",
+    "keep": "Garder",
+    "done": "Fait",
+    "shoppingTitle": "Liste de courses",
+    "shoppingText": "Tout ce qu'il vous faut pour les repas de la semaine, classé par rayon.",
+    "shoppingCta": "Voir la liste de courses"
+  },
+  "Move": {
+    "title": "Bouger",
+    "empty": "Notre équipe relit encore les séances et les vidéos. Dès qu'elles seront publiées, vos séances apparaîtront ici.",
+    "today": "Aujourd'hui",
+    "todayEmpty": "Pas de séance prévue aujourd'hui. Une marche tranquille compte aussi.",
+    "week": "Votre semaine",
+    "rest": "Repos",
+    "lowEnergy": "Journée sans énergie",
+    "lowEnergyHelp": "Remplacez la séance de renforcement du jour par une séance douce de 10 minutes.",
+    "lowEnergyDone": "C'est fait : aujourd'hui, vous avez une séance douce de 10 minutes.",
+    "lowEnergyNone": "Il n'y a pas encore de séance douce disponible. Une marche tranquille compte aussi.",
+    "start": "Commencer",
+    "done": "Fait",
+    "doneLabel": "fait",
+    "category": {
+      "strength": "Renforcement",
+      "walking_low_impact": "Marche et faible impact",
+      "mobility": "Mobilité",
+      "pelvic_floor": "Périnée",
+      "breathing": "Respiration et détente"
+    },
+    "level": {
+      "absolute_beginner": "Pour partir de zéro",
+      "beginner": "Débutante",
+      "intermediate": "Intermédiaire"
+    }
+  },
+  "Me": {
+    "title": "Moi",
+    "sections": {
+      "profile": "Mes informations",
+      "targets": "Mes objectifs",
+      "body": "Poids et tour de taille",
+      "reminders": "Rappels et notifications",
+      "subscription": "Abonnement",
+      "preferences": "Préférences",
+      "privacy": "Confidentialité et données"
+    },
+    "name": "Prénom",
+    "birthDate": "Date de naissance",
+    "country": "Pays",
+    "countries": {
+      "PT": "Portugal",
+      "BR": "Brésil",
+      "GB": "Royaume-Uni",
+      "FR": "France",
+      "IT": "Italie",
+      "ES": "Espagne"
+    },
+    "phase": "Étape",
+    "hrt": "Traitement hormonal",
+    "hrtOptions": {
+      "yes": "Oui",
+      "no": "Non",
+      "considering": "J'y réfléchis",
+      "prefer_not_to_say": "Je préfère ne pas répondre"
+    },
+    "goal": "Objectif principal",
+    "goals": {
+      "lose_weight": "Perdre du poids",
+      "more_energy": "Avoir plus d'énergie",
+      "sleep_better": "Mieux dormir",
+      "strength_and_bones": "Force et os",
+      "manage_symptoms": "Soulager les symptômes"
+    },
+    "goalBlocked": "Avec votre poids actuel, nous ne recommandons pas de perdre du poids. Choisissez un autre objectif.",
+    "height": "Taille (cm)",
+    "activity": "Activité au quotidien",
+    "activityOptions": {
+      "sedentary": "Presque toujours assise",
+      "light": "Légère",
+      "moderate": "Modérée",
+      "active": "Active",
+      "very_active": "Très active"
+    },
+    "strength": "Renforcement musculaire",
+    "strengthOptions": {
+      "never": "Jamais pratiqué",
+      "sometimes": "Parfois",
+      "regularly": "Régulièrement"
+    },
+    "limitations": "Limitations physiques",
+    "limitationOptions": {
+      "knees": "Genoux",
+      "back": "Dos",
+      "shoulders": "Épaules",
+      "pelvic_floor": "Périnée"
+    },
+    "restrictions": "Restrictions alimentaires",
+    "restrictionOptions": {
+      "vegetarian": "Végétarienne",
+      "lactose_free": "Sans lactose",
+      "gluten_free": "Sans gluten",
+      "fish_free": "Sans poisson"
+    },
+    "foodsToAvoid": "Aliments que vous préférez éviter",
+    "foodsToAvoidHint": "Séparés par des virgules. Ex. : coriandre, champignons",
+    "cooking": "Temps pour cuisiner",
+    "cookingOptions": {
+      "min_15": "Jusqu'à 15 minutes",
+      "min_30": "Jusqu'à 30 minutes",
+      "enjoys_cooking": "J'aime cuisiner"
+    },
+    "save": "Enregistrer les modifications",
+    "saved": "Modifications enregistrées.",
+    "savedTargets": "Modifications enregistrées. Vos objectifs ont été mis à jour.",
+    "errors": {
+      "invalid": "Vérifiez les champs signalés.",
+      "underAge": "NutriPhase est réservée aux personnes de 18 ans et plus.",
+      "server": "L'enregistrement n'a pas fonctionné. Réessayez.",
+      "goalBlocked": "Avec votre poids actuel, nous ne recommandons pas de perdre du poids. Choisissez un autre objectif."
+    },
+    "targetsIntro": "Calculés à partir de votre âge, taille, poids, activité et objectif, selon des règles relues par des professionnels.",
+    "targets": {
+      "kcal": "Énergie",
+      "protein": "Protéines",
+      "carbs": "Glucides",
+      "fat": "Lipides",
+      "fiber": "Fibres",
+      "calcium": "Calcium",
+      "water": "Eau",
+      "steps": "Pas"
+    },
+    "targetsHow": "Comment ils sont calculés",
+    "explain": {
+      "bmr": "Dépense au repos (formule de Mifflin-St Jeor) : {value} kcal.",
+      "tdee": "Avec votre activité (facteur {factor}) : {value} kcal.",
+      "deficit": "Pour perdre du poids en douceur, nous avons retiré {pct} %.",
+      "minimum": "Nous ne descendons jamais sous 1 300 kcal par jour.",
+      "protein": "Protéines : {perKg} g par kg de poids, pour protéger les muscles et les os.",
+      "blocked": "Avec votre poids actuel, le programme ne prévoit pas de perte de poids."
+    },
+    "targetsMissing": "Pour calculer vos objectifs, il nous manque la taille, le poids, l'activité ou l'objectif.",
+    "hideCalories": "Masquer les calories sur l'écran Aujourd'hui",
+    "hideWeight": "Masquer le poids et le tour de taille",
+    "weight": "Poids (kg)",
+    "waist": "Tour de taille (cm, facultatif)",
+    "weightDate": "Date",
+    "addWeight": "Enregistrer",
+    "weightSaved": "Enregistré.",
+    "weightEmpty": "Pas encore de poids enregistré. C'est facultatif.",
+    "weightChart": "Évolution du poids",
+    "weightLast": "Dernière mesure : {value} kg le {date}",
+    "weightErrors": {
+      "invalid": "Indiquez un poids entre 30 et 300 kg ou un tour de taille entre 40 et 200 cm.",
+      "server": "L'enregistrement n'a pas fonctionné. Réessayez."
+    },
+    "reminderNames": {
+      "checkin": "Suivi quotidien (le matin)",
+      "water": "Eau",
+      "workout": "Séance",
+      "bedtime": "Heure du coucher",
+      "dinner": "Dîner du jour",
+      "weekly_report": "Bilan du dimanche"
+    },
+    "reminderAt": "Heure",
+    "remindersNote": "2 notifications par jour au maximum. Si vous en activez plus, vous recevez les plus importantes : d'abord le bilan du dimanche, puis le suivi quotidien, la séance, le dîner, l'eau et l'heure du coucher. Les notifications arrivent quand NutriPhase est sur l'écran d'accueil du téléphone.",
+    "subscriptionStatus": {
+      "trialing": "Période d'essai jusqu'au {date}",
+      "active": "Actif, renouvelé le {date}",
+      "canceling": "Résilié : accès jusqu'au {date}",
+      "past_due": "Il y a un problème avec le paiement",
+      "none": "Pas d'abonnement actif"
+    },
+    "plan": {
+      "annual": "Formule annuelle",
+      "monthly": "Formule mensuelle"
+    },
+    "manageSubscription": "Gérer l'abonnement et les factures",
+    "language": "Langue",
+    "theme": "Apparence",
+    "aiFeatures": "Utiliser les fonctions d'intelligence artificielle",
+    "aiFeaturesHint": "Photos des repas, assistante et bilan hebdomadaire. Vos données partent sans nom, e-mail ni date de naissance.",
+    "consentsTitle": "Mes consentements",
+    "consent": {
+      "marketing": "Recevoir des e-mails avec des conseils et des nouveautés",
+      "analytics": "Statistiques d'utilisation anonymes",
+      "health_data": "Traitement de mes données de santé"
+    },
+    "consentHealthNote": "Sans ce consentement, nous ne pouvons pas créer votre programme. Pour le retirer, supprimez votre compte.",
+    "consentSince": "Depuis le {date}",
+    "export": "Télécharger mes données (JSON)",
+    "exportHint": "Le fichier JSON est la copie complète, à garder ou à emporter vers un autre service. Le PDF a le même contenu, prêt à lire.",
+    "delete": "Supprimer le compte et toutes les données",
+    "deleteHint": "Nous supprimons votre profil, votre suivi, vos photos et vos conversations, et nous résilions l'abonnement. C'est irréversible.",
+    "deleteConfirmTitle": "En êtes-vous sûre ?",
+    "deleteConfirmText": "Pour confirmer, écrivez SUPPRIMER.",
+    "deleteConfirmWord": "SUPPRIMER",
+    "deleteConfirm": "Supprimer définitivement",
+    "deleteCancel": "Garder mon compte",
+    "deleteError": "La suppression du compte n'a pas fonctionné. Réessayez ou répondez à l'un de nos e-mails.",
+    "signOut": "Se déconnecter",
+    "symptoms": "Vos symptômes",
+    "mainSymptom": "Le symptôme qui vous gêne le plus",
+    "mainSymptomNone": "Aucun en particulier",
+    "mainSymptomHint": "Votre programme donne la priorité aux recettes et aux séances qui aident pour ce symptôme.",
+    "weeklyEmail": "Recevoir le bilan du dimanche par e-mail",
+    "exportPdf": "Télécharger mes données (PDF)"
+  },
+  "Deleted": {
+    "title": "Votre compte a été supprimé",
+    "text": "Nous avons supprimé vos données et résilié votre abonnement. Merci d'avoir essayé NutriPhase.",
+    "home": "Revenir à l'accueil"
+  },
+  "Tips": {
+    "general": [
+      "Ajoutez une source de protéines à chaque repas : œufs, yaourt, légumineuses, poisson ou viande.",
+      "Une marche de 10 minutes après les repas aide à stabiliser la glycémie.",
+      "Buvez un verre d'eau au réveil et un autre avant chaque repas."
+    ],
+    "hot_flashes": [
+      "Habillez-vous en plusieurs couches et gardez un éventail ou une bouteille d'eau fraîche à portée de main.",
+      "Observez si les épices, l'alcool ou les boissons chaudes déclenchent des bouffées de chaleur et notez-le dans votre suivi.",
+      "Quand vous sentez la chaleur monter, essayez de respirer lentement : 6 respirations par minute pendant 5 minutes."
+    ],
+    "night_sweats": [
+      "Gardez la chambre fraîche, entre 16 et 19 °C, et utilisez des draps en coton.",
+      "Évitez l'alcool et les dîners copieux dans les heures avant le coucher.",
+      "Laissez un verre d'eau et des vêtements de rechange près du lit."
+    ],
+    "brain_fog": [
+      "Faites une courte liste des 3 choses importantes du jour.",
+      "Une marche en plein air aide à s'éclaircir les idées.",
+      "Bien dormir et boire assez d'eau font la différence sur la concentration."
+    ],
+    "anxiety": [
+      "Essayez 5 minutes de respiration lente : inspirez sur 4 temps et expirez sur 6.",
+      "Réduisez la caféine, surtout après le déjeuner.",
+      "Un mouvement doux, comme une marche, aide à apaiser le corps."
+    ],
+    "irritability": [
+      "Une pause de 5 minutes seule peut changer le reste de la journée.",
+      "La faim et la fatigue augmentent l'irritation : ne sautez pas de repas.",
+      "Dites à vos proches comment vous vous sentez. Vous n'avez pas à tout expliquer."
+    ],
+    "aches": [
+      "Des exercices de mobilité doux le matin aident à dérouiller les articulations.",
+      "Un renforcement musculaire adapté protège les articulations sur le long terme.",
+      "Mettez du poisson gras, des noix ou des graines de lin au menu de la semaine."
+    ],
+    "bloating": [
+      "Mangez lentement et mâchez bien.",
+      "Augmentez les fibres petit à petit et buvez de l'eau tout au long de la journée.",
+      "Une marche légère après le repas aide la digestion."
+    ],
+    "headache": [
+      "Buvez de l'eau : la déshydratation est une cause fréquente de maux de tête.",
+      "Faites une pause loin des écrans toutes les heures.",
+      "Si les maux de tête sont nouveaux, forts ou fréquents, parlez-en à votre médecin."
+    ]
+  },
+  "DayPlan": {
+    "meal": {
+      "breakfast": "Petit-déjeuner",
+      "morning_snack": "En-cas du matin",
+      "lunch": "Déjeuner",
+      "afternoon_snack": "Goûter",
+      "dinner": "Dîner"
+    },
+    "workout": "Séance",
+    "minutes": "{minutes} min",
+    "markDone": "Marquer comme fait : {title}",
+    "markUndone": "Décocher : {title}"
+  },
+  "Recipe": {
+    "back": "Retour au programme",
+    "prep": "{minutes} min de préparation",
+    "servings": "{count, plural, one {# portion} other {# portions}}",
+    "portions": "Dans l'assiette",
+    "ingredients": "Ingrédients",
+    "steps": "Préparation",
+    "noSteps": "Les étapes de cette recette ne sont pas encore disponibles.",
+    "nutrition": "Par portion",
+    "kcal": "Énergie",
+    "protein": "Protéines",
+    "carbs": "Glucides",
+    "fat": "Lipides",
+    "fiber": "Fibres"
+  },
+  "Shopping": {
+    "back": "Retour au programme",
+    "title": "Liste de courses",
+    "intro": "Pour {count, plural, one {le # repas} other {les # repas}} qu'il vous reste à préparer du {from} au {to}.",
+    "empty": "Vous n'avez plus de repas à préparer cette semaine, la liste est donc vide.",
+    "offline": "Une fois ouverte, la liste fonctionne même sans internet.",
+    "progress": "{done} sur {total} dans le panier",
+    "toTaste": "selon votre goût",
+    "unit": {
+      "un": "pièce(s)",
+      "tbsp": "c. à soupe",
+      "tsp": "c. à café"
+    },
+    "section": {
+      "produce": "Fruits et légumes",
+      "meat_fish": "Boucherie et poissonnerie",
+      "dairy": "Produits laitiers et œufs",
+      "bakery": "Boulangerie",
+      "pantry": "Épicerie",
+      "frozen": "Surgelés",
+      "other": "Autres"
+    },
+    "shareTitle": "Liste de courses ({from} au {to})",
+    "shareWhatsapp": "Envoyer par WhatsApp",
+    "share": "Partager",
+    "clear": "Tout décocher"
+  },
+  "Workout": {
+    "back": "Retour aux séances",
+    "exercises": "Exercices",
+    "setsReps": "{sets, plural, one {# série} other {# séries}} de {reps} répétitions",
+    "setsSeconds": "{sets, plural, one {# série} other {# séries}} de {seconds} secondes",
+    "rest": "Repos de {seconds} s",
+    "easier": "Plus facile",
+    "harder": "Plus difficile",
+    "start": "Commencer la séance",
+    "screenOn": "Pendant la séance, l'écran reste allumé."
+  },
+  "Player": {
+    "exerciseOf": "Exercice {n} sur {total}",
+    "setOf": "Série {set} sur {sets}",
+    "rest": "Repos",
+    "nextUp": "Ensuite : {name}",
+    "secondsLeft": "Encore {seconds} secondes",
+    "repsDone": "{done} répétitions sur {total}",
+    "addRep": "Une de plus",
+    "howTo": "Comment faire",
+    "easier": "Plus facile",
+    "harder": "Plus difficile",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "skipRest": "Passer",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "finish": "Terminer",
+    "exit": "Quitter la séance",
+    "exitShort": "Quitter",
+    "progress": "Progression de la séance",
+    "noExercises": "Cette séance n'a pas encore d'exercices.",
+    "finishedTitle": "Bravo !",
+    "finishedText": "Vous avez bougé {minutes} min. Votre corps vous remercie.",
+    "saveError": "L'enregistrement n'a pas fonctionné. Réessayez quand vous aurez internet.",
+    "retry": "Réessayer",
+    "backToday": "Revenir à Aujourd'hui"
+  },
+  "Assistant": {
+    "title": "Demandez à NutriPhase",
+    "intro": "Posez une question sur l'alimentation, le sommeil, les symptômes, le mouvement ou votre programme.",
+    "disclaimer": "L'assistante donne des informations générales et ne remplace pas votre médecin.",
+    "suggestionsTitle": "Vous pouvez commencer par ici",
+    "suggestion": {
+      "hot_flashes": "Que manger pour avoir moins de bouffées de chaleur ?",
+      "night_sweats": "Comment mieux dormir avec des sueurs nocturnes ?",
+      "insomnia": "Que puis-je faire pour mieux dormir ?",
+      "brain_fog": "Quelles habitudes aident contre le brouillard mental ?",
+      "anxiety": "Comment apaiser l'anxiété en fin de journée ?",
+      "irritability": "Je suis irritable. Qu'est-ce qui peut aider au quotidien ?",
+      "fatigue": "Je n'ai pas d'énergie. Que puis-je changer aujourd'hui ?",
+      "joint_pain": "Quelles séances sont bonnes pour les douleurs articulaires ?",
+      "belly_weight": "Pourquoi mon ventre a-t-il changé et qu'est-ce qui aide ?",
+      "bloating": "Que faire quand je me sens ballonnée ?",
+      "low_libido": "Est-ce normal d'avoir moins envie de rapports ?",
+      "dryness": "La sécheresse vaginale se soigne-t-elle ?",
+      "general": {
+        "0": "Combien de protéines dois-je manger par jour ?",
+        "1": "Remplace mon dîner de ce soir par quelque chose de plus rapide",
+        "2": "Quelle séance puis-je faire aujourd'hui si je suis fatiguée ?",
+        "3": "Pourquoi le renforcement musculaire est-il important maintenant ?"
+      }
+    },
+    "placeholder": "Écrivez votre question",
+    "label": "Votre question",
+    "send": "Envoyer",
+    "thinking": "Réflexion en cours…",
+    "you": "Vous",
+    "assistant": "NutriPhase",
+    "newConversation": "Nouvelle conversation",
+    "history": "Conversations précédentes",
+    "back": "Retour",
+    "untitled": "Conversation",
+    "feedbackUp": "Réponse utile",
+    "feedbackDown": "Réponse peu utile",
+    "feedbackThanks": "Merci pour votre avis.",
+    "longConversation": "Cette conversation devient longue. La prochaine question ouvrira une nouvelle conversation, à partir d'un résumé de celle-ci.",
+    "newFromSummary": "Nous avons ouvert une nouvelle conversation, à partir d'un résumé de la précédente.",
+    "proposal": {
+      "mealTitle": "Proposition : changer de repas",
+      "workoutTitle": "Proposition : changer de séance",
+      "symptomTitle": "Proposition : noter un symptôme",
+      "from": "Actuellement : {title}",
+      "to": "Devient : {title}",
+      "symptom": "Ajouter au suivi du jour : {symptom}",
+      "accept": "Changer",
+      "register": "Noter",
+      "keep": "Garder",
+      "accepted": "C'est fait. Votre programme a été mis à jour.",
+      "symptomAccepted": "Noté pour aujourd'hui.",
+      "kept": "Rien n'a changé.",
+      "failed": "Ce changement n'est plus possible. Rien n'a été modifié.",
+      "protein": "{protein} g de protéines",
+      "kcal": "{kcal} kcal",
+      "minutes": "{minutes} min",
+      "viewRecipe": "Voir la recette"
+    },
+    "refusal": "Je ne peux pas vous aider avec cette question. Si elle concerne votre santé, parlez-en à votre médecin. Si vous voulez, reformulez-la.",
+    "error": {
+      "rate_limited": "Il y a beaucoup de demandes en ce moment. Réessayez dans une minute.",
+      "overloaded": "Il y a beaucoup de demandes en ce moment. Réessayez dans une minute.",
+      "connection": "Pas de connexion. Vérifiez internet et réessayez.",
+      "default": "Impossible de répondre pour le moment. Réessayez dans un instant."
+    },
+    "blocked": {
+      "not_configured": "L'assistante n'est pas disponible pour le moment.",
+      "disabled": "Les fonctions d'intelligence artificielle sont désactivées. Vous pouvez les activer dans Moi, rubrique Confidentialité et données.",
+      "no_subscription": "L'assistante fait partie de l'abonnement NutriPhase.",
+      "limit": "Vous avez atteint la limite de questions pour aujourd'hui. Vous pourrez continuer demain.",
+      "budget": "L'assistante est en pause pour quelques jours. Toutes nos excuses.",
+      "signed_out": "Connectez-vous à votre compte pour poser des questions.",
+      "invalid": "Écrivez une question de 2000 caractères maximum."
+    },
+    "seePlans": "Voir les formules",
+    "openPreferences": "Ouvrir Confidentialité et données",
+    "meanwhile": "En attendant, vous pouvez :",
+    "links": {
+      "today": "Voir le programme du jour",
+      "recipes": "Voir les recettes dans Manger",
+      "workouts": "Voir les séances dans Bouger",
+      "feel": "Voir votre suivi dans Ressentir"
+    },
+    "floating": "Une question ?",
+    "todayTitle": "Une question ?",
+    "todayText": "Demandez à NutriPhase, sur l'alimentation, les symptômes ou votre programme.",
+    "todayCta": "Poser une question",
+    "conversationsTitle": "Conversations avec l'assistante",
+    "conversationsEmpty": "Vous n'avez encore posé aucune question à l'assistante.",
+    "delete": "Supprimer",
+    "deleteLabel": "Supprimer la conversation : {title}",
+    "deleteConfirm": "Supprimer cette conversation ? Elle ne pourra pas être récupérée.",
+    "deleted": "Conversation supprimée."
+  },
+  "MealLog": {
+    "title": "Noter un repas",
+    "intro": "Notez ce que vous avez mangé en dehors du programme. Les valeurs comptent dans vos progrès du jour.",
+    "entryTitle": "Vous avez mangé autre chose ?",
+    "entryText": "Prenez une photo ou écrivez ce que vous avez mangé.",
+    "entryCta": "Noter un repas",
+    "tabPhoto": "Photo",
+    "tabManual": "Écrire",
+    "takePhoto": "Prendre ou choisir une photo",
+    "photoHint": "La photo est réduite sur votre téléphone avant l'envoi.",
+    "analyze": "Estimer les aliments",
+    "analyzing": "Analyse de la photo…",
+    "retake": "Choisir une autre photo",
+    "estimate": "Estimation",
+    "estimateHint": "Confirmez ou corrigez les aliments et les valeurs avant d'enregistrer.",
+    "confidence": {
+      "low": "Confiance faible",
+      "medium": "Confiance moyenne",
+      "high": "Confiance élevée"
+    },
+    "food": "Aliment",
+    "portion": "Portion",
+    "grams": "Grammes",
+    "kcal": "kcal",
+    "protein": "Protéines (g)",
+    "carbs": "Glucides (g)",
+    "fat": "Lipides (g)",
+    "removeFood": "Retirer : {name}",
+    "addFood": "Ajouter un aliment",
+    "optionalValues": "Les valeurs sont facultatives. Si vous ne savez pas, laissez vide.",
+    "searchRecipes": "Chercher une recette NutriPhase",
+    "searchPlaceholder": "Par exemple : pois chiches, saumon, porridge",
+    "addRecipe": "Ajouter : {title}",
+    "noRecipes": "Aucune recette trouvée.",
+    "mealType": "Repas",
+    "mealTypeNone": "Autre moment de la journée",
+    "date": "Jour",
+    "keepPhoto": "Garder la photo dans mon compte",
+    "keepPhotoHint": "Par défaut, la photo n'est pas gardée.",
+    "total": "Total : {kcal} kcal · {protein} g de protéines",
+    "totalNoKcal": "Total : {protein} g de protéines",
+    "save": "Confirmer et enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Repas noté.",
+    "backToEat": "Revenir à Manger",
+    "logAnother": "En noter un autre",
+    "errors": {
+      "not_food": "Nous n'avons pas trouvé d'aliments sur cette photo. Essayez-en une autre, ou écrivez ce que vous avez mangé.",
+      "refusal": "Nous n'avons pas pu analyser cette photo. Vous pouvez écrire ce que vous avez mangé.",
+      "unreadable": "Cette photo n'est pas assez nette. Essayez avec plus de lumière, ou écrivez ce que vous avez mangé.",
+      "error": "L'analyse n'est pas possible pour le moment. Réessayez dans un instant, ou écrivez ce que vous avez mangé.",
+      "invalid": "Cette photo n'est pas valide. Utilisez une image JPEG, PNG ou WebP.",
+      "server": "L'enregistrement n'a pas fonctionné. Réessayez.",
+      "noFoods": "Ajoutez au moins un aliment."
+    },
+    "photoUnavailable": "L'estimation par photo n'est pas disponible pour le moment. Vous pouvez écrire ce que vous avez mangé.",
+    "todayLogs": "Noté ce jour-là",
+    "deleteLog": "Supprimer",
+    "logSource": {
+      "photo": "Photo",
+      "manual": "Écrit"
+    }
+  },
+  "Insights": {
+    "discoveriesTitle": "Liens repérés",
+    "needMore": "À partir de 14 jours de suivi, nous affichons ici des liens entre vos habitudes et votre ressenti. Vous en avez déjà {days, plural, one {# jour} other {# jours}}.",
+    "none": "Nous n'avons pas encore trouvé de lien clair dans votre suivi des 4 dernières semaines. Continuez : avec plus de jours, c'est plus facile à voir.",
+    "disclaimer": "Il s'agit d'une tendance dans votre suivi, pas d'un diagnostic.",
+    "basedOn": "D'après {withDays} jours avec et {withoutDays} jours sans.",
+    "correlation": {
+      "alcohol_hot_flashes": "Les jours suivant une consommation d'alcool, vous avez noté en moyenne {with} bouffées de chaleur, contre {without} les autres jours.",
+      "alcohol_sleep": "Les nuits suivant une consommation d'alcool, votre sommeil a été en moyenne de {with} sur 5, contre {without} les autres nuits.",
+      "caffeine_sleep": "Les jours où vous avez bu du café, le sommeil de la nuit a été en moyenne de {with} sur 5, contre {without} les autres jours.",
+      "strength_sleep": "Les nuits suivant une séance de renforcement, votre sommeil a été en moyenne de {with} sur 5, contre {without} les autres nuits.",
+      "movement_energy": "Les jours où vous avez fait une séance, votre énergie a été en moyenne de {with} sur 5, contre {without} les autres jours.",
+      "movement_mood": "Les jours où vous avez fait une séance, votre moral a été en moyenne de {with} sur 5, contre {without} les autres jours."
+    },
+    "reportTitle": "Bilan hebdomadaire",
+    "reportCardText": "Le dimanche soir, un résumé de votre semaine : sommeil, énergie, symptômes et séances.",
+    "reportCta": "Voir le bilan",
+    "reportEmpty": "Le premier bilan arrivera dimanche soir, après une semaine de suivi.",
+    "reportSuggestion": "Pour la semaine prochaine",
+    "reportWeek": "Semaine du {date}",
+    "reportPrevious": "Bilans précédents",
+    "reportAi": "Rédigé avec l'aide de l'intelligence artificielle, uniquement à partir de vos chiffres.",
+    "back": "Revenir à Ressentir",
+    "doctorTitle": "Résumé pour le médecin",
+    "doctorText": "Un PDF avec votre suivi des 3 derniers mois (sommeil, énergie, moral, symptômes et bouffées de chaleur), à apporter en consultation.",
+    "doctorCta": "Télécharger le PDF"
+  },
+  "DoctorPdf": {
+    "title": "Résumé des symptômes pour la consultation",
+    "subtitle": "Suivi réalisé dans l'application NutriPhase, du {from} au {to}",
+    "patient": "Informations personnelles",
+    "name": "Nom : {name}",
+    "age": "Âge : {age} ans",
+    "phase": "Étape indiquée par la patiente : {phase}",
+    "hrt": "Traitement hormonal de la ménopause : {hrt}",
+    "hrtOptions": {
+      "yes": "oui",
+      "no": "non",
+      "considering": "en réflexion",
+      "prefer_not_to_say": "préfère ne pas répondre",
+      "unknown": "non indiqué"
+    },
+    "overview": "Vue d'ensemble",
+    "daysLogged": "Jours de suivi : {days} sur {total}",
+    "avgSleep": "Qualité du sommeil (1 à 5) : moyenne {value}",
+    "avgEnergy": "Énergie (1 à 5) : moyenne {value}",
+    "mood": "Moral : {list}",
+    "moodOptions": {
+      "very_low": "très bas",
+      "low": "bas",
+      "okay": "moyen",
+      "good": "bon",
+      "great": "très bon"
+    },
+    "hotFlashes": "Bouffées de chaleur : {total} au total, sur {days} jours comptés (moyenne de {avg} par jour)",
+    "period": "Jours avec règles notées : {days}",
+    "habits": "Alcool {alcohol} jours · café {caffeine} jours",
+    "weight": "Poids : {first} kg le {firstDate} et {last} kg le {lastDate}",
+    "symptoms": "Symptômes notés",
+    "symptomRow": "{symptom} : {days} jours ({percent} % des jours de suivi)",
+    "noSymptoms": "Aucun symptôme noté sur cette période.",
+    "weeks": "Semaine par semaine",
+    "weekCol": "Semaine",
+    "daysCol": "Jours",
+    "sleepCol": "Sommeil",
+    "energyCol": "Énergie",
+    "flashesCol": "Bouffées",
+    "patterns": "Tendances du suivi",
+    "patternsNote": "Calculées automatiquement ; ce sont des associations dans le suivi, pas des diagnostics.",
+    "footer": "Généré par NutriPhase le {date}. Informations notées par l'utilisatrice elle-même ; ne remplace pas l'évaluation clinique.",
+    "page": "Page {n} sur {total}",
+    "filename": "nutriphase-resume-symptomes"
+  },
+  "Notifications": {
+    "title": "NutriPhase",
+    "checkin": "Bonjour, {name}. Comment avez-vous dormi ?",
+    "checkinNoName": "Bonjour. Comment avez-vous dormi ?",
+    "dinner": "Votre dîner de ce soir : {recipe}. Léger, pour mieux dormir.",
+    "strength": "10 minutes de renforcement aujourd'hui ? Vos os vous remercieront.",
+    "workout": "Votre séance du jour : {title}. Quand cela vous arrange.",
+    "water": "Et si vous buviez un verre d'eau maintenant ?",
+    "bedtime": "C'est bientôt l'heure de vous reposer. Une lumière douce et moins d'écrans aident à s'endormir.",
+    "weeklyReport": "{name}, le résumé de votre semaine est prêt.",
+    "weeklyReportNoName": "Le résumé de votre semaine est prêt."
+  },
+  "Achievements": {
+    "title": "Réussites",
+    "intro": "De petites étapes liées à vos habitudes. Sans pression : chacune arrive en son temps.",
+    "count": "{earned} sur {total}",
+    "earnedOn": "Obtenue le {date}",
+    "notYet": "À venir",
+    "newTitle": "Nouvelle réussite",
+    "seeAll": "Voir vos réussites"
+  },
+  "Referral": {
+    "title": "Inviter une amie",
+    "intro": "Partagez votre lien. Votre amie reçoit 1 mois offert et, quand elle commence à payer, vous recevez vous aussi 1 mois offert.",
+    "linkLabel": "Votre lien d'invitation",
+    "share": "Partager",
+    "copy": "Copier le lien",
+    "copied": "Lien copié.",
+    "shareText": "J'utilise NutriPhase pour prendre soin de mon alimentation, de mon activité et de mon sommeil à cette étape. Avec ce lien, tu as 1 mois offert :",
+    "stats": "Amies arrivées grâce à votre invitation : {joined}. Mois offerts gagnés : {rewarded}.",
+    "unavailable": "Les invitations ne sont pas encore disponibles. Réessayez plus tard.",
+    "pageTitle": "Vous avez une invitation",
+    "pageText": "Une amie vous invite sur NutriPhase : alimentation, activité et bien-être pour la périménopause et la ménopause. Avec cette invitation, le premier mois est offert.",
+    "pageSteps": [
+      "Répondez à quelques questions (environ 3 minutes).",
+      "Découvrez votre programme personnalisé.",
+      "Commencez avec 1 mois offert. Résiliable à tout moment."
+    ],
+    "pageCta": "Commencer",
+    "pageInvalid": "Cette invitation n'est plus valable, mais vous pouvez découvrir NutriPhase quand même.",
+    "pageInvalidCta": "Découvrir NutriPhase",
+    "metaTitle": "Invitation à NutriPhase"
+  },
+  "Learn": {
+    "title": "Apprendre",
+    "intro": "De courts textes, d'environ 3 minutes, sur ce qui change à cette étape et ce qui aide.",
+    "weekTitle": "La lecture de la semaine",
+    "minutes": "{n} min de lecture",
+    "draft": "Brouillon à relire : seule l'administration voit ce texte.",
+    "empty": "Les premiers textes dans votre langue sont en préparation et en relecture. Ils apparaîtront bientôt ici.",
+    "back": "Revenir à Apprendre",
+    "allTitle": "Tous les textes",
+    "reviewedBy": "Relu par {name} le {date}.",
+    "disclaimer": "Informations générales de bien-être. Ne remplace pas l'avis de votre médecin.",
+    "listen": "Écouter ce texte",
+    "entryText": "De courts textes sur cette étape, choisis pour vous.",
+    "entryCta": "Voir les textes",
+    "askMore": "Une question ? Demandez à NutriPhase."
+  },
+  "Admin": {
+    "metaTitle": "Tableau de bord interne",
+    "title": "Tableau de bord interne",
+    "intro": "Des chiffres agrégés, sans données sur une personne en particulier.",
+    "period": "Période",
+    "days": "{n, plural, =365 {1 an} other {# jours}}",
+    "funnelTitle": "Du questionnaire au paiement",
+    "funnelStep": {
+      "started": "Ont commencé le questionnaire",
+      "completed": "Ont terminé le questionnaire",
+      "email": "Ont laissé leur e-mail",
+      "checkout": "Ont ouvert le paiement",
+      "trial": "Ont commencé la période gratuite",
+      "paid": "Paient déjà"
+    },
+    "ofStart": "{pct} % du départ",
+    "ofPrevious": "{pct} % de l'étape précédente",
+    "trialTitle": "De la période gratuite au paiement",
+    "trialText": "{paid} périodes gratuites terminées sur {ended} sont devenues payantes ({rate} %).",
+    "trialEmpty": "Aucune période gratuite ne s'est encore terminée sur cette période.",
+    "retentionTitle": "Fidélisation par semaine",
+    "retentionIntro": "Pourcentage de personnes ayant fait au moins un suivi quotidien chaque semaine, à partir de la semaine où elles ont terminé le premier suivi guidé.",
+    "cohort": "Semaine de départ",
+    "size": "Personnes",
+    "weekN": "Semaine {n}",
+    "retentionEmpty": "Pas encore de données de fidélisation.",
+    "answersTitle": "Réponses au questionnaire",
+    "answersBase": "Base : {n} questionnaires terminés sur cette période.",
+    "group": {
+      "symptoms": "Symptômes les plus choisis",
+      "mainSymptom": "Symptôme le plus gênant",
+      "phase": "Étape",
+      "goal": "Objectif",
+      "hrt": "Traitement hormonal",
+      "age": "Âge",
+      "activity": "Activité",
+      "restrictions": "Restrictions alimentaires",
+      "cooking": "Temps pour cuisiner"
+    },
+    "ageBand": "{band} ans",
+    "sourcesTitle": "Origine des visites",
+    "source": "Origine",
+    "sessions": "Sessions",
+    "converted": "Période gratuite",
+    "rate": "Conversion",
+    "direct": "Direct ou inconnu",
+    "aiTitle": "Dépenses d'IA ce mois-ci",
+    "aiText": "{spend} sur {budget} (plafond mensuel).",
+    "aiUnknown": "Pas de données de dépenses.",
+    "empty": "Pas de données sur cette période.",
+    "count": "Nombre",
+    "share": "Pourcentage"
+  },
+  "DataExport": {
+    "title": "Mes données chez NutriPhase",
+    "intro": "Ce document rassemble tout ce que nous gardons sur vous. Le fichier JSON a exactement le même contenu, dans un format que vous pouvez emporter vers un autre service.",
+    "exportedAt": "Exporté le {date}",
+    "fieldsNote": "Les noms des champs (en gris) sont les noms techniques utilisés dans la base de données.",
+    "account": "Compte",
+    "count": "Entrées : {count}",
+    "empty": "Aucune entrée.",
+    "truncated": "Nous affichons les {shown} premières entrées sur {total}. Le fichier JSON les contient toutes.",
+    "page": "NutriPhase · Mes données · Page {page} sur {total}",
+    "section": {
+      "profiles": "Profil",
+      "consents": "Consentements",
+      "daily_targets": "Objectifs quotidiens",
+      "weight_logs": "Poids enregistrés",
+      "checkins": "Suivis quotidiens",
+      "water_logs": "Eau",
+      "meal_plans": "Programmes de repas",
+      "workout_plans": "Programmes de séances",
+      "meal_logs": "Repas notés",
+      "insights": "Liens repérés et bilans",
+      "user_achievements": "Réussites",
+      "subscriptions": "Abonnement",
+      "referral_codes": "Votre code d'invitation",
+      "referrals": "Amies invitées",
+      "referral_received": "Invitation reçue",
+      "push_subscriptions": "Appareils avec notifications",
+      "ai_conversations": "Conversations avec l'assistante",
+      "ai_messages": "Messages des conversations",
+      "quiz_sessions": "Réponses au questionnaire",
+      "ai_usage": "Utilisation de l'assistante",
+      "email_log": "E-mails envoyés",
+      "notification_log": "Notifications envoyées",
+      "other": "Autres données"
+    }
+  }
+}

@@ -15,60 +15,76 @@
   },
   "Home": {
     "title": "Voltar a se sentir você.",
-    "promise": "Um plano de alimentação, treino e sono feito para a sua fase da menopausa, e não para uma garota de 25 anos.",
+    "promise": "Comer, se mexer e dormir melhor na menopausa, com um plano feito para você e que cabe no celular.",
     "cta": "Descobrir o meu plano",
-    "haveAccount": "Já tem conta?",
     "signIn": "Já sou cliente",
-    "eyebrow": "Para mulheres na peri e pós-menopausa",
-    "quizNote": "Questionário de 2 minutos. Você não precisa de cartão para fazer.",
+    "eyebrow": "Peri e pós-menopausa",
+    "quizNote": "Questionário de 2 minutos, sem cartão.",
     "validatedBy": "Plano revisado por {name}, {credential}",
-    "familiarTitle": "Isso parece familiar?",
-    "familiar": {
-      "belly": {
-        "title": "A barriga mudou",
-        "text": "Você come como sempre, mas o peso foi para a barriga e não sai."
+    "featuresTitle": "Tudo em um só lugar",
+    "features": {
+      "eat": {
+        "title": "Comer sem complicar",
+        "text": "Refeições simples, com a proteína de que você precisa."
       },
-      "sleep": {
-        "title": "Noites interrompidas",
-        "text": "Você acorda às 3 da manhã e não consegue mais dormir."
+      "move": {
+        "title": "Ganhar força",
+        "text": "Treinos curtos em casa, no seu ritmo."
       },
-      "energy": {
-        "title": "Sem energia",
-        "text": "No meio da tarde você precisa de açúcar ou café para aguentar."
-      },
-      "hot": {
-        "title": "Fogachos",
-        "text": "O calor aparece do nada, de dia ou de noite."
-      },
-      "mood": {
-        "title": "Humor em montanha-russa",
-        "text": "Irritação, ansiedade ou névoa mental que antes não existiam."
-      },
-      "joints": {
-        "title": "Articulações e músculos",
-        "text": "Dores nos joelhos e nas costas, e menos força do que antes."
+      "feel": {
+        "title": "Entender o seu corpo",
+        "text": "Registre como você se sente e veja o que ajuda."
       }
     },
-    "howTitle": "Como funciona",
-    "how": [
-      {
-        "title": "Você responde ao questionário",
-        "text": "Fase da menopausa, sintomas, rotina e preferências. Leva cerca de 2 minutos."
+    "mock": {
+      "label": "Tela {screen} do app NutriPhase",
+      "today": {
+        "name": "Hoje",
+        "date": "Terça, 14 de maio",
+        "greeting": "Bom dia, Ana",
+        "protein": "Proteína",
+        "proteinValue": "62 de 95 g",
+        "checkin": "Como você dormiu?",
+        "meal": "Almoço",
+        "mealInfo": "Salmão com grão-de-bico · 30 min"
       },
-      {
-        "title": "Você recebe o seu plano",
-        "text": "Calorias, proteína e refeições calculadas para você, com receitas simples do dia a dia."
+      "eat": {
+        "title": "Comer",
+        "breakfast": {
+          "when": "Café da manhã",
+          "name": "Iogurte com aveia e frutas vermelhas"
+        },
+        "lunch": {
+          "when": "Almoço",
+          "name": "Salmão assado com grão-de-bico"
+        },
+        "dinner": {
+          "when": "Jantar",
+          "name": "Sopa de lentilha e abóbora"
+        },
+        "swap": "Trocar uma refeição"
       },
-      {
-        "title": "Você acompanha pelo celular",
-        "text": "Registro diário em segundos, treinos curtos em casa e ajustes conforme você se sente."
+      "move": {
+        "title": "Mexer",
+        "workout": "Força em casa",
+        "minutes": "20 minutos · sem equipamento",
+        "week": "3 de 4 treinos esta semana",
+        "lowEnergy": "Dia sem energia? Tem um treino de 10 minutos."
+      },
+      "feel": {
+        "title": "Sentir",
+        "sleep": "Sono",
+        "week": "Últimos 7 dias",
+        "pattern": "Descobrimos uma ligação",
+        "patternText": "Você dorme melhor nos dias em que caminha."
       }
-    ],
+    },
     "nutritionistTitle": "Quem está por trás do plano",
     "testimonialsTitle": "O que dizem as nossas usuárias",
     "testimonialAge": "{age} anos",
     "finalTitle": "Comece pelo seu plano",
-    "finalText": "Responda a algumas perguntas e veja o que você pode mudar já nesta semana."
+    "finalText": "Responda a algumas perguntas e veja o que você pode mudar já nesta semana.",
+    "haveAccount": "Já tem conta?"
   },
   "Footer": {
     "disclaimer": "A NutriPhase oferece informação geral de bem-estar e não substitui orientação médica.",
@@ -76,9 +92,7 @@
     "install": "Instalar o app"
   },
   "Locale": {
-    "label": "Idioma",
-    "pt-PT": "Português (Portugal)",
-    "pt-BR": "Português (Brasil)"
+    "label": "Idioma"
   },
   "Theme": {
     "toDark": "Mudar para o modo escuro",
@@ -934,7 +948,11 @@
     "country": "País",
     "countries": {
       "PT": "Portugal",
-      "BR": "Brasil"
+      "BR": "Brasil",
+      "GB": "Reino Unido",
+      "FR": "França",
+      "IT": "Itália",
+      "ES": "Espanha"
     },
     "phase": "Fase",
     "hrt": "Reposição hormonal",

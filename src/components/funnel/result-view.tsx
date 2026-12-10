@@ -9,6 +9,7 @@ import { calculateTargets } from "@/lib/nutrition/targets";
 import { topSymptoms, type QuizAnswers } from "@/lib/quiz/definition";
 import { pickPreviewDay, type PreviewRecipe, type PreviewWorkout } from "@/lib/quiz/preview";
 import { formatNumber } from "@/lib/format";
+import { asLocale, LOCALE_META } from "@/i18n/locales";
 
 export interface ResultViewProps {
   sessionId: string;
@@ -29,7 +30,7 @@ export function ResultView({ sessionId, name, answers: a, recipes, workouts, aiN
     a.age && a.heightCm && a.weightKg && a.activity && a.goal
       ? calculateTargets({ ageYears: a.age, heightCm: a.heightCm, weightKg: a.weightKg, activityLevel: a.activity, goal: a.goal })
       : null;
-  const day = pickPreviewDay(recipes, workouts, a, locale === "pt-BR" ? "BR" : "PT");
+  const day = pickPreviewDay(recipes, workouts, a, LOCALE_META[asLocale(locale)].region);
   const title = (o: Record<string, string>) => o[locale] ?? o["pt-PT"];
 
   return (

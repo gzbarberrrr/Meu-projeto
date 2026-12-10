@@ -1,8 +1,6 @@
 import { awardAchievements } from "@/server/achievements";
 import { NextResponse } from "next/server";
 import { createTranslator } from "next-intl";
-import ptPT from "../../../../messages/pt-PT.json";
-import ptBR from "../../../../messages/pt-BR.json";
 import { createClient } from "@/lib/supabase/server";
 import { addDays } from "@/lib/dates";
 import { ageOn, parseIsoDate } from "@/lib/age";
@@ -11,17 +9,18 @@ import { findCorrelations, type Correlation } from "@/lib/insights/correlations"
 import { buildDoctorReport, doctorRange } from "@/lib/pdf/doctor-report";
 import { loadInsightDays } from "@/server/insights/data";
 import { getAppProfile, profileToday } from "@/server/app/profile";
+import { MESSAGES } from "@/i18n/messages";
+import { asLocale } from "@/i18n/locales";
 
 export const dynamic = "force-dynamic";
 
-const MESSAGES = { "pt-PT": ptPT, "pt-BR": ptBR } as const;
 type Loose = (key: string, values?: Record<string, string | number>) => string;
 
 /** PDF para levar à consulta: os registos dos últimos 3 meses (lidos com a sessão dela). Sem IA. */
 export async function GET() {
   const profile = await getAppProfile();
   if (!profile) return NextResponse.json({ error: "sem sessão" }, { status: 401 });
-  const locale = profile.locale === "pt-BR" ? "pt-BR" : "pt-PT";
+  const locale = asLocale(profile.locale);
   const today = profileToday(profile);
   const { from, to } = doctorRange(today);
   const supabase = await createClient();

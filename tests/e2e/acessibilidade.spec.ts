@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { completeQuiz, skipConsentBanner } from "./helpers";
 import { findEnglishWords, findForbiddenPhrases } from "../../src/lib/content/language-rules";
 
-const PAGES = ["/", "/quiz", "/planos", "/entrar", "/registar", "/privacidade", "/termos", "/instalar", "/offline", "/convite/NAOEXISTE", "/pt-BR", "/pt-BR/quiz", "/pt-BR/planos"];
+const PAGES = ["/", "/quiz", "/planos", "/entrar", "/registar", "/privacidade", "/termos", "/instalar", "/offline", "/convite/NAOEXISTE", "/pt-BR", "/pt-BR/quiz", "/pt-BR/planos", "/en", "/fr/quiz", "/it/planos", "/es/privacidade"];
 
 /** WCAG 2.1 AA com o axe. */
 async function axe(page: Page) {

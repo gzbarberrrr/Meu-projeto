@@ -1,5 +1,6 @@
 "use client";
 
+import { COUNTRIES } from "@/i18n/locales";
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -66,7 +67,7 @@ export function ProfileForm({ profile, weightLossAllowed, maxBirthDate }: { prof
         <Label htmlFor="me-birth">{t("birthDate")}</Label>
         <Input id="me-birth" name="birth_date" type="date" defaultValue={profile.birth_date ?? ""} max={maxBirthDate} required aria-invalid={bad("birth_date")} />
       </div>
-      {select("country", t("country"), ["PT", "BR"], (o) => t(`countries.${o}`))}
+      {select("country", t("country"), COUNTRIES, (o) => t(`countries.${o}`))}
       {select("phase", t("phase"), PHASES, (o) => tp(o))}
       {select("hrt", t("hrt"), HRT, (o) => t(`hrtOptions.${o}`))}
       {select("goal", t("goal"), GOALS, (o) => t(`goals.${o}`), (o) => o === "lose_weight" && !weightLossAllowed)}

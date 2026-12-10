@@ -7,6 +7,7 @@ import type { AssistantEvent } from "@/lib/ai/assistant-events";
 import { aiAccess } from "@/server/ai/access";
 import { runAssistantTurn } from "@/server/ai/assistant/run";
 import { getAppProfile, profileToday } from "@/server/app/profile";
+import { asLocale } from "@/i18n/locales";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -44,7 +45,7 @@ export async function POST(request: Request) {
   }
 
   const today = profileToday(profile);
-  const locale = profile.locale === "pt-BR" ? "pt-BR" : "pt-PT";
+  const locale = asLocale(profile.locale);
   // Sinais de alarme detetados na pergunta: o cartão fixo aparece sempre, com ou sem IA.
   const flags = detectRedFlags({ phase: profile.phase, note: parsed.data.message });
 

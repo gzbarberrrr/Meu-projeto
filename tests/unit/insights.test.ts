@@ -96,6 +96,20 @@ describe("relatório semanal", () => {
     const empty = templateReport({ ...stats, daysLogged: 0 }, "pt-PT", name);
     expect(empty.text).toMatch(/Não faz mal/);
   });
+
+  it("o texto modelo também existe em inglês, francês, italiano e espanhol", () => {
+    const name = (s: string) => s;
+    const expected = { en: "You logged 7 days", fr: "7 jours", it: "Hai registrato 7 giorni", es: "Has registrado 7 días" } as const;
+    for (const [loc, start] of Object.entries(expected) as [keyof typeof expected, string][]) {
+      const r = templateReport(stats, loc, name);
+      expect(r.text, loc).toContain(start);
+      expect(r.text, loc).not.toMatch(/Registaste|Fizeste/);
+      expect(findForbiddenPhrases(`${r.title} ${r.text} ${r.suggestion}`, loc)).toEqual([]);
+    }
+    // Números no formato de cada país (vírgula decimal em francês, ponto em inglês).
+    expect(templateReport({ ...stats, avgSleep: 3.5 }, "en", name).text).toContain("3.5");
+    expect(templateReport({ ...stats, avgSleep: 3.5 }, "fr", name).text).toContain("3,5");
+  });
 });
 
 describe("PDF para o médico", () => {

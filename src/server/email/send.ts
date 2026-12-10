@@ -1,4 +1,5 @@
 import "server-only";
+import { localePrefix } from "@/i18n/locales";
 import { Resend } from "resend";
 import { publicEnv } from "@/lib/env";
 import { createServiceClient } from "@/lib/supabase/server";
@@ -43,7 +44,6 @@ async function deliver(d: Delivery): Promise<string> {
   return data.id;
 }
 
-const localePrefix = (locale: Locale) => (locale === "pt-PT" ? "" : `/${locale}`);
 
 export function unsubscribeUrl(kind: "s" | "u", id: string) {
   if (!hasTokenSecret()) return undefined;
@@ -116,16 +116,16 @@ async function fillFunnelContent(template: FunnelTemplate, input: RenderInput, q
     }
     case "recovery_nutritionist": {
       const n = getNutritionist();
-      if (!n?.story) return false;
+      if (!n?.story?.[locale]) return false;
       input.values = { nutritionist: n.name, credential: n.credential };
-      input.extraParagraphs = [n.story[locale]];
+      input.extraParagraphs = [n.story[locale]!];
       return true;
     }
     case "recovery_testimonial": {
-      const item = testimonials[0];
+      const item = testimonials.find((entry) => entry.text[locale]);
       if (!item) return false;
       input.values = { author: item.author, age: item.age };
-      input.extraParagraphs = [`“${item.text[locale]}”`];
+      input.extraParagraphs = [`“${item.text[locale]!}”`];
       return true;
     }
     case "recovery_offer": {

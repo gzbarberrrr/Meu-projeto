@@ -1,8 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createTranslator } from "next-intl";
-import ptPT from "../../../messages/pt-PT.json";
-import ptBR from "../../../messages/pt-BR.json";
 import type { Locale } from "@/i18n/routing";
 import { minutesIn, todayIn, weekStart, weekday } from "@/lib/dates";
 import {
@@ -20,8 +18,9 @@ import {
 import { sendUserEmail } from "@/server/email/send";
 import { readTargets } from "@/server/app/profile";
 import { isPushConfigured, sendPush, type PushTarget } from "./push";
+import { MESSAGES } from "@/i18n/messages";
+import { asLocale, localePrefix } from "@/i18n/locales";
 
-const MESSAGES = { "pt-PT": ptPT, "pt-BR": ptBR } as const;
 type Localized = Record<string, string> | null;
 const pick = (v: Localized, locale: Locale) => (v ? (v[locale] ?? v["pt-PT"] ?? "") : "");
 
@@ -152,9 +151,9 @@ export async function runNotifications(db: SupabaseClient, now = new Date()): Pr
   for (const d of devices ?? []) devicesOf.set(d.user_id, [...(devicesOf.get(d.user_id) ?? []), d]);
 
   for (const { p, today, kinds, email } of candidates) {
-    const locale: Locale = p.locale === "pt-BR" ? "pt-BR" : "pt-PT";
+    const locale: Locale = asLocale(p.locale);
     const t = createTranslator({ locale, messages: MESSAGES[locale], namespace: "Notifications" });
-    const prefix = locale === "pt-BR" ? "/pt-BR" : "";
+    const prefix = localePrefix(locale);
     const targets = devicesOf.get(p.id) ?? [];
     const pending = kinds.filter((k) => !sentKey.has(`${p.id}|${today}|${k}`) && targets.length);
     const wantsEmail = email && !sentKey.has(`${p.id}|${today}|weekly_email`);

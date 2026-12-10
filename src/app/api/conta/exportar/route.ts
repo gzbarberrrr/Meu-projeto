@@ -1,15 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createTranslator } from "next-intl";
-import ptPT from "../../../../../messages/pt-PT.json";
-import ptBR from "../../../../../messages/pt-BR.json";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 import { collectUserData } from "@/server/account/export";
 import { buildDataExportPdf } from "@/lib/pdf/data-export";
+import { MESSAGES } from "@/i18n/messages";
+import { asLocale, intlLocale } from "@/i18n/locales";
 
 export const dynamic = "force-dynamic";
 
-const MESSAGES = { "pt-PT": ptPT, "pt-BR": ptBR } as const;
 type Loose = (key: string, values?: Record<string, string | number>) => string;
 
 /**
@@ -34,11 +33,11 @@ export async function GET(request: NextRequest) {
   }
 
   const profile = (data.profiles as { locale?: string; timezone?: string }[])[0];
-  const locale = profile?.locale === "pt-BR" ? "pt-BR" : "pt-PT";
+  const locale = asLocale(profile?.locale);
   const m = MESSAGES[locale];
   const t = createTranslator({ locale, messages: m, namespace: "DataExport" }) as unknown as Loose;
   const sections = m.DataExport.section as Record<string, string>;
-  const when = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short", timeZone: profile?.timezone ?? "Europe/Lisbon" }).format(now);
+  const when = new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "long", timeStyle: "short", timeZone: profile?.timezone ?? "Europe/Lisbon" }).format(now);
 
   const pdf = await buildDataExportPdf(data, {
     title: t("title"),

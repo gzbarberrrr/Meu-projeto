@@ -1,4 +1,5 @@
 import "server-only";
+import type { Locale } from "@/i18n/routing";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
@@ -18,7 +19,7 @@ export interface AppProfile {
   name: string | null;
   birth_date: string | null;
   country: "PT" | "BR" | null;
-  locale: "pt-PT" | "pt-BR";
+  locale: Locale;
   timezone: string;
   phase: string | null;
   hrt: string | null;

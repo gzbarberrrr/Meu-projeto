@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/routing";
+
 /**
  * Dados de apresentação. Nada aqui é inventado: enquanto um campo estiver vazio,
  * a secção correspondente não aparece (ex.: sem nutricionista configurada, não há
@@ -7,24 +9,32 @@ export interface Nutritionist {
   name: string;
   credential: string; // ex.: "Nutricionista, cédula profissional n.º 0000N"
   photoUrl?: string;
-  quote?: { "pt-PT": string; "pt-BR": string };
-  story?: { "pt-PT": string; "pt-BR": string };
+  quote?: Partial<Record<Locale, string>>;
+  story?: Partial<Record<Locale, string>>;
+}
+
+/** Sufixo de cada idioma nas variáveis de ambiente (ex.: NUTRITIONIST_STORY_EN). */
+const ENV_SUFFIX: Record<Locale, string> = { "pt-PT": "PT", "pt-BR": "BR", en: "EN", fr: "FR", it: "IT", es: "ES" };
+
+function fromEnv(prefix: string): Partial<Record<Locale, string>> | undefined {
+  const out: Partial<Record<Locale, string>> = {};
+  for (const [locale, suffix] of Object.entries(ENV_SUFFIX) as [Locale, string][]) {
+    const value = process.env[`${prefix}_${suffix}`]?.trim();
+    if (value) out[locale] = value;
+  }
+  return Object.keys(out).length ? out : undefined;
 }
 
 export function getNutritionist(): Nutritionist | null {
   const name = process.env.NUTRITIONIST_NAME?.trim();
   const credential = process.env.NUTRITIONIST_CREDENTIAL?.trim();
   if (!name || !credential) return null;
-  const quotePT = process.env.NUTRITIONIST_QUOTE_PT?.trim();
-  const quoteBR = process.env.NUTRITIONIST_QUOTE_BR?.trim();
-  const storyPT = process.env.NUTRITIONIST_STORY_PT?.trim();
-  const storyBR = process.env.NUTRITIONIST_STORY_BR?.trim();
   return {
     name,
     credential,
     photoUrl: process.env.NUTRITIONIST_PHOTO_URL?.trim() || undefined,
-    quote: quotePT && quoteBR ? { "pt-PT": quotePT, "pt-BR": quoteBR } : undefined,
-    story: storyPT && storyBR ? { "pt-PT": storyPT, "pt-BR": storyBR } : undefined,
+    quote: fromEnv("NUTRITIONIST_QUOTE"),
+    story: fromEnv("NUTRITIONIST_STORY"),
   };
 }
 
@@ -32,7 +42,8 @@ export interface Testimonial {
   /** Primeiro nome e idade, com autorização escrita da própria. */
   author: string;
   age: number;
-  text: { "pt-PT": string; "pt-BR": string };
+  /** Só aparece nos idiomas em que existe texto. */
+  text: Partial<Record<Locale, string>>;
   consentRecordedAt: string;
 }
 

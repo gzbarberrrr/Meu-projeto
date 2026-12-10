@@ -16,7 +16,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
   const loc = locale as Locale;
   const t = await getTranslations("Learn");
   const p = (await getAppProfile())!;
-  const { list } = await learnFor(p, profileToday(p));
+  const { list } = await learnFor(p, profileToday(p), p.locale);
   const article = list.find((a) => a.slug === slug);
   if (!article) notFound();
 
@@ -27,7 +27,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
         <ArrowLeft className="size-5" aria-hidden /> {t("back")}
       </Link>
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold">{article.title[loc]}</h1>
+        <h1 className="text-3xl font-semibold">{article.title[loc] ?? article.title["pt-PT"]}</h1>
         <p className="text-muted">{t("minutes", { n: article.minutes })}</p>
         {!isPublished(article) ? <p className="rounded-lg bg-primary/10 p-3 font-semibold">{t("draft")}</p> : null}
       </header>
@@ -37,7 +37,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
           <audio controls preload="none" src={article.audioUrl} className="w-full" />
         </figure>
       ) : null}
-      <ArticleBody body={article.body[loc]} />
+      <ArticleBody body={article.body[loc] ?? article.body["pt-PT"]} />
       <footer className="flex flex-col gap-3 border-t border-border pt-4">
         {article.reviewed ? <p className="text-muted">{t("reviewedBy", { name: article.reviewed.by, date: formatIsoDate(article.reviewed.date, locale) })}</p> : null}
         <p className="text-muted">{t("disclaimer")}</p>

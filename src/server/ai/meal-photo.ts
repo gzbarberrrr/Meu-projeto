@@ -1,4 +1,6 @@
 import "server-only";
+import { LOCALE_META, promptFor } from "@/i18n/locales";
+import type { Locale } from "@/i18n/routing";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
@@ -46,7 +48,7 @@ export type MealPhotoResult =
 /** Estima os alimentos de uma fotografia (já comprimida no navegador). Nada é gravado aqui. */
 export async function analyzeMealPhoto(input: {
   userId: string;
-  locale: "pt-PT" | "pt-BR";
+  locale: Locale;
   image: { data: string; mediaType: "image/jpeg" | "image/png" | "image/webp" };
 }): Promise<MealPhotoResult> {
   const f = AI_FEATURES.meal_photo;
@@ -59,13 +61,13 @@ export async function analyzeMealPhoto(input: {
       betas: [FALLBACK_BETA],
       fallbacks: "default",
       output_config: { effort: f.effort, format: betaZodOutputFormat(outputSchema) },
-      system: [{ type: "text", text: SYSTEM[input.locale], cache_control: { type: "ephemeral" } }],
+      system: [{ type: "text", text: promptFor(SYSTEM, input.locale), cache_control: { type: "ephemeral" } }],
       messages: [
         {
           role: "user",
           content: [
             { type: "image", source: { type: "base64", media_type: input.image.mediaType, data: input.image.data } },
-            { type: "text", text: input.locale === "pt-BR" ? "Estime os alimentos desta refeição." : "Estima os alimentos desta refeição." },
+            { type: "text", text: input.locale === "pt-BR" ? "Estime os alimentos desta refeição." : input.locale === "pt-PT" ? "Estima os alimentos desta refeição." : `Estima os alimentos desta refeição. Escreve os nomes e as porções em ${LOCALE_META[input.locale].aiLanguage}.` },
           ],
         },
       ],

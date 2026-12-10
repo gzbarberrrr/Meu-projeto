@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { COUNTRIES, DELETE_WORDS } from "@/i18n/locales";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
@@ -30,7 +31,7 @@ const COOKING = ["min_15", "min_30", "enjoys_cooking"] as const;
 const profileSchema = z.object({
   name: z.string().trim().min(1).max(60),
   birth_date: z.string().refine((v) => parseIsoDate(v) !== null, "invalid"),
-  country: z.enum(["PT", "BR"]).nullable(),
+  country: z.enum(COUNTRIES).nullable(),
   phase: z.enum(PHASES),
   hrt: z.enum(HRT),
   goal: z.enum(GOALS),
@@ -158,7 +159,7 @@ export type DeleteState = { error?: "confirm" | "server" } | null;
 
 /** Apagar a conta e todos os dados, com confirmação (RGPD). */
 export async function deleteAccount(_: DeleteState, form: FormData): Promise<DeleteState> {
-  if (String(form.get("confirm") ?? "").trim().toUpperCase() !== "APAGAR") return { error: "confirm" };
+  if (!Object.values(DELETE_WORDS).includes(String(form.get("confirm") ?? "").trim().toUpperCase())) return { error: "confirm" };
   if (!isSupabaseConfigured()) return { error: "server" };
   const { user } = await getCurrentUser();
   if (!user) return { error: "server" };

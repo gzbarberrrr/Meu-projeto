@@ -1,8 +1,7 @@
 import "server-only";
 import { createTranslator } from "next-intl";
-import ptPT from "../../../messages/pt-PT.json";
-import ptBR from "../../../messages/pt-BR.json";
 import type { Locale } from "@/i18n/routing";
+import { MESSAGES } from "@/i18n/messages";
 
 export type FunnelTemplate =
   | "plan_ready"
@@ -47,7 +46,6 @@ interface LooseTranslator {
   raw(key: string): unknown;
 }
 
-const MESSAGES = { "pt-PT": ptPT, "pt-BR": ptBR } as const;
 
 export function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

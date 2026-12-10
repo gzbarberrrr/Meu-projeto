@@ -1,9 +1,9 @@
 import "server-only";
+import { asLocale, promptFor } from "@/i18n/locales";
+import type { Locale } from "@/i18n/routing";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { MessageCreateParamsNonStreaming } from "@anthropic-ai/sdk/resources/messages/messages";
 import { z } from "zod";
-import ptPT from "../../../messages/pt-PT.json";
-import ptBR from "../../../messages/pt-BR.json";
 import { addDays, hourIn, todayIn, weekday, weekStart } from "@/lib/dates";
 import { ageBand } from "@/lib/ai/minimize";
 import { findCorrelations, type Correlation } from "@/lib/insights/correlations";
@@ -13,10 +13,10 @@ import { AI_FEATURES, AI_MODEL } from "./config";
 import { getAnthropic, logAiError } from "./client";
 import { aiAllowedForBackground } from "./access";
 import { recordUsage } from "./usage";
+import { MESSAGES } from "@/i18n/messages";
 
-type Locale = "pt-PT" | "pt-BR";
 
-const SYSTEM: Record<Locale, string> = {
+const SYSTEM: Record<"pt-PT" | "pt-BR", string> = {
   "pt-PT": `Escreves o relatório semanal da NutriPhase, uma app para mulheres na perimenopausa, na menopausa e na pós-menopausa. Recebes só números da semana dela, já calculados pela app; não tens o nome nem outros dados que a identifiquem.
 
 Escreve em português de Portugal, a tratar por "tu", com calor e sem julgamento: um título curto, um texto até 120 palavras e uma sugestão prática para a próxima semana (uma frase).
@@ -56,12 +56,11 @@ export function reportRequest(locale: Locale, input: unknown): MessageCreatePara
     model: AI_MODEL,
     max_tokens: f.maxTokens,
     output_config: { effort: f.effort, format: { type: "json_schema", schema: REPORT_JSON_SCHEMA as never } },
-    system: [{ type: "text", text: SYSTEM[locale], cache_control: { type: "ephemeral" } }],
+    system: [{ type: "text", text: promptFor(SYSTEM, locale), cache_control: { type: "ephemeral" } }],
     messages: [{ role: "user", content: [{ type: "text", text: JSON.stringify(input) }] }],
   };
 }
 
-const MESSAGES = { "pt-PT": ptPT, "pt-BR": ptBR } as const;
 const symptomName = (locale: Locale) => (s: string) =>
   ((MESSAGES[locale].Checkin.symptom as Record<string, string>)[s] ?? (MESSAGES[locale].Feel as unknown as { symptom?: Record<string, string> }).symptom?.[s] ?? s);
 
@@ -81,7 +80,7 @@ interface DueProfile {
 
 /** Calcula e grava o relatório (texto modelo) e as ligações de uma pessoa. Devolve os dados para a IA. */
 export async function prepareWeeklyReport(db: SupabaseClient, p: DueProfile, today: string) {
-  const locale: Locale = p.locale === "pt-BR" ? "pt-BR" : "pt-PT";
+  const locale: Locale = asLocale(p.locale);
   // O relatório de domingo é sobre a semana que está a acabar (segunda a domingo).
   const week = weekStart(today);
   const [days, workoutsRes, mealsRes] = await Promise.all([

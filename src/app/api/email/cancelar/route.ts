@@ -3,6 +3,7 @@ import { CONSENT_VERSIONS } from "@/config/consents";
 import { createServiceClient } from "@/lib/supabase/server";
 import { canUseServerStorage, getQuizSession, isUuid } from "@/server/quiz/sessions";
 import { verify } from "@/server/security/tokens";
+import { asLocale, localePrefix } from "@/i18n/locales";
 
 /** Deixar de receber emails de marketing. GET (ligação) e POST (um clique, cabeçalho List-Unsubscribe). */
 async function handle(request: NextRequest) {
@@ -17,7 +18,7 @@ async function handle(request: NextRequest) {
     const now = new Date().toISOString();
     if (kind === "s") {
       const quiz = await getQuizSession(id);
-      prefix = quiz?.locale === "pt-BR" ? "/pt-BR" : "";
+      prefix = localePrefix(asLocale(quiz?.locale));
       await db.from("quiz_sessions").update({ unsubscribed_at: now }).eq("id", id);
       if (quiz?.user_id) await revokeMarketing(quiz.user_id);
     } else {

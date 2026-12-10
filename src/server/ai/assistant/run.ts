@@ -1,4 +1,6 @@
 import "server-only";
+import { promptFor } from "@/i18n/locales";
+import type { Locale } from "@/i18n/routing";
 import Anthropic from "@anthropic-ai/sdk";
 import type {
   BetaContentBlock,
@@ -19,7 +21,6 @@ import { recordUsage } from "../usage";
 import { assistantSystemPrompt, SUMMARY_INSTRUCTION } from "./prompt";
 import { ASSISTANT_TOOLS, runTool, type ToolContext } from "./tools";
 
-type Locale = "pt-PT" | "pt-BR";
 
 /** Parâmetros fixos do pedido: sistema em cache, ferramentas por ordem fixa, esforço explícito. */
 export function assistantRequest(locale: Locale, messages: BetaMessageParam[]): MessageCreateParamsNonStreaming {
@@ -101,7 +102,7 @@ async function streamOnce(locale: Locale, messages: BetaMessageParam[], emit: Tu
 async function summarize(input: TurnInput, history: BetaMessageParam[], usages: UsageLike[]): Promise<string | null> {
   const msg = await getAnthropic()
     .beta.messages.stream(
-      assistantRequest(input.locale, [...history, { role: "user", content: [{ type: "text", text: SUMMARY_INSTRUCTION[input.locale] }] }]),
+      assistantRequest(input.locale, [...history, { role: "user", content: [{ type: "text", text: promptFor(SUMMARY_INSTRUCTION, input.locale) }] }]),
       { signal: input.signal },
     )
     .finalMessage();
@@ -118,6 +119,10 @@ async function summarize(input: TurnInput, history: BetaMessageParam[], usages: 
 const CUT_SHORT: Record<Locale, string> = {
   "pt-PT": "Não consegui terminar esta resposta. Podes perguntar de novo, de outra forma?",
   "pt-BR": "Não consegui terminar esta resposta. Pode perguntar de novo, de outra forma?",
+  en: "I couldn't finish this answer. Could you ask again, in a different way?",
+  fr: "Je n'ai pas pu terminer cette réponse. Pouvez-vous reposer la question autrement ?",
+  it: "Non sono riuscita a finire questa risposta. Puoi chiedere di nuovo, in un altro modo?",
+  es: "No he podido terminar esta respuesta. ¿Puedes preguntar de nuevo, de otra forma?",
 };
 
 export type TurnResult = "ok" | "refusal" | "error";

@@ -1,4 +1,6 @@
 import "server-only";
+import { intlLocale, ptVariant } from "@/i18n/locales";
+import type { Locale } from "@/i18n/routing";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { BetaTool } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { z } from "zod";
@@ -148,7 +150,7 @@ export const TOOL_NAMES = Object.keys(SCHEMAS) as ToolName[];
 
 export interface ToolContext {
   userId: string;
-  locale: "pt-PT" | "pt-BR";
+  locale: Locale;
   today: string;
   profile: AppProfile;
   /** Sessão dela (RLS). */
@@ -256,8 +258,8 @@ async function recentCheckins(ctx: ToolContext, input: { dias: number }): Promis
 
 async function plan(ctx: ToolContext, from: string, to: string): Promise<ToolOutcome> {
   const range = await getPlanRange(ctx.userId, from, to, ctx.locale);
-  const L = LABELS[ctx.locale];
-  const weekdayFmt = new Intl.DateTimeFormat(ctx.locale, { weekday: "long", timeZone: "UTC" });
+  const L = LABELS[ptVariant(ctx.locale)];
+  const weekdayFmt = new Intl.DateTimeFormat(intlLocale(ctx.locale), { weekday: "long", timeZone: "UTC" });
   return json({
     hoje: ctx.today,
     dias: Object.entries(range).map(([day, p]) => ({
@@ -305,7 +307,7 @@ async function searchRecipes(
   if (!found.length) return json({ receitas: [], nota: "Nenhuma receita da biblioteca corresponde a esta pesquisa." });
   const { data } = await ctx.serviceDb.from("recipes").select("id, title").in("id", found.map((r) => r.id));
   const titles = new Map((data ?? []).map((r) => [r.id, pick(r.title as Localized, ctx.locale)]));
-  const L = LABELS[ctx.locale];
+  const L = LABELS[ptVariant(ctx.locale)];
   return json({
     receitas: found.map((r) => ({
       receita_id: r.id,
@@ -336,7 +338,7 @@ async function searchWorkouts(
   const { data } = await ctx.serviceDb.from("workouts").select("id, title").in("id", candidates.map((w) => w.id));
   const titles = new Map((data ?? []).map((w) => [w.id, pick(w.title as Localized, ctx.locale)]));
   const q = input.texto ? norm(input.texto) : null;
-  const L = LABELS[ctx.locale];
+  const L = LABELS[ptVariant(ctx.locale)];
   const list = candidates.filter((w) => !q || norm(titles.get(w.id) ?? w.slug).includes(q)).slice(0, 8);
   return json({
     treinos: list.map((w) => ({
@@ -391,7 +393,7 @@ async function proposeMealSwap(ctx: ToolContext, input: { refeicao_id: number; r
     proteinG: next.proteinG,
     reason: input.motivo,
   };
-  return { content: JSON.stringify({ estado: "proposta_mostrada", nota: PROPOSAL_NOTE[ctx.locale], proposta: proposal }), proposal };
+  return { content: JSON.stringify({ estado: "proposta_mostrada", nota: PROPOSAL_NOTE[ptVariant(ctx.locale)], proposta: proposal }), proposal };
 }
 
 async function proposeWorkoutSwap(ctx: ToolContext, input: { treino_plano_id: number; treino_id: string; motivo: string }): Promise<ToolOutcome> {
@@ -412,12 +414,12 @@ async function proposeWorkoutSwap(ctx: ToolContext, input: { treino_plano_id: nu
     minutes: next.durationMinutes,
     reason: input.motivo,
   };
-  return { content: JSON.stringify({ estado: "proposta_mostrada", nota: PROPOSAL_NOTE[ctx.locale], proposta: proposal }), proposal };
+  return { content: JSON.stringify({ estado: "proposta_mostrada", nota: PROPOSAL_NOTE[ptVariant(ctx.locale)], proposta: proposal }), proposal };
 }
 
 function proposeSymptom(ctx: ToolContext, input: { sintoma: string; motivo: string }): ToolOutcome {
   const proposal: Proposal = { kind: "symptom", symptom: input.sintoma, day: ctx.today, reason: input.motivo };
-  return { content: JSON.stringify({ estado: "proposta_mostrada", nota: PROPOSAL_NOTE[ctx.locale], proposta: proposal }), proposal };
+  return { content: JSON.stringify({ estado: "proposta_mostrada", nota: PROPOSAL_NOTE[ptVariant(ctx.locale)], proposta: proposal }), proposal };
 }
 
 /** Recupera as propostas guardadas no histórico (para voltar a mostrar os cartões). */

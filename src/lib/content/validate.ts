@@ -17,8 +17,9 @@ const LEVELS = ["absolute_beginner", "beginner", "intermediate"] as const;
 export const UNITS = ["g", "ml", "un", "tbsp", "tsp"] as const;
 
 const text = z.string().trim().min(1);
-const localized = z.object({ "pt-PT": text, "pt-BR": text });
-const localizedSteps = z.object({ "pt-PT": z.array(text).min(1), "pt-BR": z.array(text).min(1) });
+const localized = z.object({ "pt-PT": text, "pt-BR": text, en: text.optional(), fr: text.optional(), it: text.optional(), es: text.optional() });
+const steps = z.array(text).min(1);
+const localizedSteps = z.object({ "pt-PT": steps, "pt-BR": steps, en: steps.optional(), fr: steps.optional(), it: steps.optional(), es: steps.optional() });
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug inválido (minúsculas, números e hífens)");
 const url = z.string().url().startsWith("https://", "o endereço tem de começar por https://");
 

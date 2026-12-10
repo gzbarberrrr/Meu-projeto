@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { aiAccess } from "@/server/ai/access";
 import { analyzeMealPhoto } from "@/server/ai/meal-photo";
 import { getAppProfile } from "@/server/app/profile";
+import { asLocale } from "@/i18n/locales";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
   const data = Buffer.from(await file.arrayBuffer()).toString("base64");
   const result = await analyzeMealPhoto({
     userId: access.userId,
-    locale: profile?.locale === "pt-BR" ? "pt-BR" : "pt-PT",
+    locale: asLocale(profile?.locale),
     image: { data, mediaType: file.type as (typeof TYPES)[number] },
   });
   return NextResponse.json(result, { status: result.ok ? 200 : 422 });

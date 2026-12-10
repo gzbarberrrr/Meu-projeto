@@ -55,7 +55,7 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
     .sort((a, b) => b.earnedAt!.localeCompare(a.earnedAt!))[0];
   const tach = await getTranslations("Achievements");
   const tl = await getTranslations("Learn");
-  const { weekly } = await learnFor(p, today);
+  const { weekly } = await learnFor(p, today, p.locale);
   const card = pickTodayCard(part, today, checkin);
   const firstDay = p.onboarding_completed_at && todayIn(tz, new Date(p.onboarding_completed_at)) === today;
   const name = p.name ?? "";

@@ -14,10 +14,10 @@ export async function ArticleCard({ article, locale, highlight }: { article: Art
       <h3 className="flex items-start gap-2 text-xl font-semibold">
         <BookOpen className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
         <Link href={`/eu/aprender/${article.slug}`} className="underline-offset-4 hover:underline">
-          {article.title[locale]}
+          {article.title[locale] ?? article.title["pt-PT"]}
         </Link>
       </h3>
-      <p>{article.summary[locale]}</p>
+      <p>{article.summary[locale] ?? article.summary["pt-PT"]}</p>
       <p className="text-muted">
         {t("minutes", { n: article.minutes })}
         {!isPublished(article) ? ` · ${t("draft")}` : ""}

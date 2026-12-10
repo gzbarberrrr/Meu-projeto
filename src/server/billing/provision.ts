@@ -9,6 +9,7 @@ import { sendUserEmail } from "@/server/email/send";
 import { getStripe } from "./stripe";
 import { upsertSubscriptionForUser } from "./subscriptions";
 import { recordReferralJoin } from "@/server/referrals";
+import { LOCALE_META } from "@/i18n/locales";
 
 export interface ProvisionResult {
   userId: string;
@@ -130,8 +131,8 @@ export async function applyQuizToAccount(userId: string, quiz: QuizSession) {
     .update({
       ...(profile?.name ? {} : { name: quiz.name }),
       locale: quiz.locale,
-      country: quiz.locale === "pt-BR" ? "BR" : "PT",
-      timezone: quiz.locale === "pt-BR" ? "America/Sao_Paulo" : "Europe/Lisbon",
+      country: LOCALE_META[asLocale(quiz.locale)].country,
+      timezone: LOCALE_META[asLocale(quiz.locale)].timezone,
       phase: a.phase ?? null,
       hrt: a.hrt ?? null,
       goal: targets?.effectiveGoal ?? a.goal ?? null,

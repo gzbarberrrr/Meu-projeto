@@ -1,3 +1,5 @@
+import { intlLocale } from "@/i18n/locales";
+import type { Locale } from "@/i18n/routing";
 import type { Correlation, InsightDay } from "./correlations";
 
 /**
@@ -87,39 +89,112 @@ export function reportInput(stats: WeeklyStats, correlations: Correlation[], pro
 
 const fmt = (n: number, locale: string) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n);
 
+interface TemplateTexts {
+  title: string;
+  empty: string;
+  emptySuggestion: string;
+  logged: (n: number) => string;
+  sleep: (avg: string, prev: string | null) => string;
+  energy: (avg: string) => string;
+  symptoms: (list: string) => string;
+  daysOf: (n: number) => string;
+  workouts: (done: number, planned: number) => string;
+  strength: string;
+  keepGoing: string;
+}
+
+const TEMPLATE: Record<Locale, TemplateTexts> = {
+  "pt-PT": {
+    title: "A tua semana",
+    empty: "Esta semana não houve registos diários. Não faz mal: quando registares o sono, a energia e os sintomas, este relatório mostra como correu a tua semana.",
+    emptySuggestion: "Experimenta registar um minuto por dia, de manhã.",
+    logged: (n) => `Registaste ${n} ${n === 1 ? "dia" : "dias"} esta semana.`,
+    sleep: (avg, prev) => `O teu sono ficou, em média, em ${avg} em 5${prev ? ` (na semana anterior, ${prev})` : ""}.`,
+    energy: (avg) => `A energia ficou em ${avg} em 5.`,
+    symptoms: (list) => `Os sintomas mais frequentes foram: ${list}.`,
+    daysOf: (n) => `${n} ${n === 1 ? "dia" : "dias"}`,
+    workouts: (done, planned) => `Fizeste ${done} de ${planned} treinos do plano.`,
+    strength: "Na próxima semana, experimenta fazer dois treinos de força curtos: ajudam os músculos, os ossos e o sono.",
+    keepGoing: "Continua assim: a regularidade conta mais do que a perfeição.",
+  },
+  "pt-BR": {
+    title: "A sua semana",
+    empty: "Esta semana não houve registros diários. Não tem problema: quando registrar o sono, a energia e os sintomas, este relatório mostra como foi a sua semana.",
+    emptySuggestion: "Tente registrar um minuto por dia, de manhã.",
+    logged: (n) => `Você registrou ${n} ${n === 1 ? "dia" : "dias"} esta semana.`,
+    sleep: (avg, prev) => `O seu sono ficou, em média, em ${avg} de 5${prev ? ` (na semana anterior, ${prev})` : ""}.`,
+    energy: (avg) => `A energia ficou em ${avg} de 5.`,
+    symptoms: (list) => `Os sintomas mais frequentes foram: ${list}.`,
+    daysOf: (n) => `${n} ${n === 1 ? "dia" : "dias"}`,
+    workouts: (done, planned) => `Você fez ${done} de ${planned} treinos do plano.`,
+    strength: "Na próxima semana, tente fazer dois treinos de força curtos: ajudam os músculos, os ossos e o sono.",
+    keepGoing: "Continue assim: a regularidade conta mais do que a perfeição.",
+  },
+  en: {
+    title: "Your week",
+    empty: "There were no daily check-ins this week. That's fine: once you log your sleep, energy and symptoms, this report shows how your week went.",
+    emptySuggestion: "Try logging for one minute a day, in the morning.",
+    logged: (n) => `You logged ${n} ${n === 1 ? "day" : "days"} this week.`,
+    sleep: (avg, prev) => `Your sleep averaged ${avg} out of 5${prev ? ` (the week before, ${prev})` : ""}.`,
+    energy: (avg) => `Your energy was ${avg} out of 5.`,
+    symptoms: (list) => `Your most frequent symptoms were: ${list}.`,
+    daysOf: (n) => `${n} ${n === 1 ? "day" : "days"}`,
+    workouts: (done, planned) => `You did ${done} of ${planned} planned workouts.`,
+    strength: "Next week, try two short strength workouts: they help your muscles, bones and sleep.",
+    keepGoing: "Keep going: consistency matters more than perfection.",
+  },
+  fr: {
+    title: "Votre semaine",
+    empty: "Aucun suivi quotidien cette semaine. Ce n'est pas grave : dès que vous noterez votre sommeil, votre énergie et vos symptômes, ce bilan montrera comment s'est passée votre semaine.",
+    emptySuggestion: "Essayez de noter une minute par jour, le matin.",
+    logged: (n) => `Vous avez fait votre suivi ${n} ${n === 1 ? "jour" : "jours"} cette semaine.`,
+    sleep: (avg, prev) => `Votre sommeil a été en moyenne de ${avg} sur 5${prev ? ` (la semaine précédente, ${prev})` : ""}.`,
+    energy: (avg) => `Votre énergie a été de ${avg} sur 5.`,
+    symptoms: (list) => `Vos symptômes les plus fréquents : ${list}.`,
+    daysOf: (n) => `${n} ${n === 1 ? "jour" : "jours"}`,
+    workouts: (done, planned) => `Vous avez fait ${done} séances sur ${planned} prévues.`,
+    strength: "La semaine prochaine, essayez deux courtes séances de renforcement : elles aident les muscles, les os et le sommeil.",
+    keepGoing: "Continuez ainsi : la régularité compte plus que la perfection.",
+  },
+  it: {
+    title: "La tua settimana",
+    empty: "Questa settimana non ci sono state registrazioni giornaliere. Non fa niente: quando registrerai sonno, energia e sintomi, questo resoconto ti mostrerà com'è andata la settimana.",
+    emptySuggestion: "Prova a registrare un minuto al giorno, al mattino.",
+    logged: (n) => `Hai registrato ${n} ${n === 1 ? "giorno" : "giorni"} questa settimana.`,
+    sleep: (avg, prev) => `Il tuo sonno è stato in media ${avg} su 5${prev ? ` (la settimana prima, ${prev})` : ""}.`,
+    energy: (avg) => `L'energia è stata ${avg} su 5.`,
+    symptoms: (list) => `I sintomi più frequenti sono stati: ${list}.`,
+    daysOf: (n) => `${n} ${n === 1 ? "giorno" : "giorni"}`,
+    workouts: (done, planned) => `Hai fatto ${done} allenamenti su ${planned} del piano.`,
+    strength: "La prossima settimana prova due brevi allenamenti di forza: aiutano muscoli, ossa e sonno.",
+    keepGoing: "Continua così: la costanza conta più della perfezione.",
+  },
+  es: {
+    title: "Tu semana",
+    empty: "Esta semana no hubo registros diarios. No pasa nada: cuando registres el sueño, la energía y los síntomas, este informe te mostrará cómo fue tu semana.",
+    emptySuggestion: "Prueba a registrar un minuto al día, por la mañana.",
+    logged: (n) => `Has registrado ${n} ${n === 1 ? "día" : "días"} esta semana.`,
+    sleep: (avg, prev) => `Tu sueño fue, de media, ${avg} de 5${prev ? ` (la semana anterior, ${prev})` : ""}.`,
+    energy: (avg) => `La energía fue ${avg} de 5.`,
+    symptoms: (list) => `Los síntomas más frecuentes fueron: ${list}.`,
+    daysOf: (n) => `${n} ${n === 1 ? "día" : "días"}`,
+    workouts: (done, planned) => `Has hecho ${done} de ${planned} entrenamientos del plan.`,
+    strength: "La próxima semana, prueba dos entrenamientos de fuerza cortos: ayudan a los músculos, los huesos y el sueño.",
+    keepGoing: "Sigue así: la constancia cuenta más que la perfección.",
+  },
+};
+
 /** Texto modelo do relatório (sem IA). Também é o que fica se a IA falhar. */
-export function templateReport(stats: WeeklyStats, locale: "pt-PT" | "pt-BR", symptomName: (s: string) => string): { title: string; text: string; suggestion: string } {
-  const br = locale === "pt-BR";
-  const parts: string[] = [];
-  if (!stats.daysLogged) {
-    return {
-      title: br ? "A sua semana" : "A tua semana",
-      text: br
-        ? "Esta semana não houve registros diários. Não tem problema: quando registrar o sono, a energia e os sintomas, este relatório mostra como foi a sua semana."
-        : "Esta semana não houve registos diários. Não faz mal: quando registares o sono, a energia e os sintomas, este relatório mostra como correu a tua semana.",
-      suggestion: br ? "Tente registrar um minuto por dia, de manhã." : "Experimenta registar um minuto por dia, de manhã.",
-    };
-  }
-  parts.push(br ? `Você registrou ${stats.daysLogged} ${stats.daysLogged === 1 ? "dia" : "dias"} esta semana.` : `Registaste ${stats.daysLogged} ${stats.daysLogged === 1 ? "dia" : "dias"} esta semana.`);
-  if (stats.avgSleep != null) {
-    const prev = stats.prevAvgSleep != null ? (br ? ` (na semana anterior, ${fmt(stats.prevAvgSleep, locale)})` : ` (na semana anterior, ${fmt(stats.prevAvgSleep, locale)})`) : "";
-    parts.push(br ? `O seu sono ficou, em média, em ${fmt(stats.avgSleep, locale)} de 5${prev}.` : `O teu sono ficou, em média, em ${fmt(stats.avgSleep, locale)} em 5${prev}.`);
-  }
-  if (stats.avgEnergy != null) parts.push(br ? `A energia ficou em ${fmt(stats.avgEnergy, locale)} de 5.` : `A energia ficou em ${fmt(stats.avgEnergy, locale)} em 5.`);
+export function templateReport(stats: WeeklyStats, locale: Locale, symptomName: (s: string) => string): { title: string; text: string; suggestion: string } {
+  const T = TEMPLATE[locale] ?? TEMPLATE["pt-PT"];
+  const num = (n: number) => fmt(n, intlLocale(locale));
+  if (!stats.daysLogged) return { title: T.title, text: T.empty, suggestion: T.emptySuggestion };
+  const parts: string[] = [T.logged(stats.daysLogged)];
+  if (stats.avgSleep != null) parts.push(T.sleep(num(stats.avgSleep), stats.prevAvgSleep != null ? num(stats.prevAvgSleep) : null));
+  if (stats.avgEnergy != null) parts.push(T.energy(num(stats.avgEnergy)));
   if (stats.topSymptoms.length) {
-    const list = stats.topSymptoms.map((s) => `${symptomName(s.symptom).toLowerCase()} (${s.days} ${s.days === 1 ? "dia" : "dias"})`).join(", ");
-    parts.push(br ? `Os sintomas mais frequentes foram: ${list}.` : `Os sintomas mais frequentes foram: ${list}.`);
+    parts.push(T.symptoms(stats.topSymptoms.map((s) => `${symptomName(s.symptom).toLowerCase()} (${T.daysOf(s.days)})`).join(", ")));
   }
-  if (stats.workoutsPlanned) {
-    parts.push(br ? `Você fez ${stats.workoutsDone} de ${stats.workoutsPlanned} treinos do plano.` : `Fizeste ${stats.workoutsDone} de ${stats.workoutsPlanned} treinos do plano.`);
-  }
-  const suggestion =
-    stats.strengthDone < 2
-      ? br
-        ? "Na próxima semana, tente fazer dois treinos de força curtos: ajudam os músculos, os ossos e o sono."
-        : "Na próxima semana, experimenta fazer dois treinos de força curtos: ajudam os músculos, os ossos e o sono."
-      : br
-        ? "Continue assim: a regularidade conta mais do que a perfeição."
-        : "Continua assim: a regularidade conta mais do que a perfeição.";
-  return { title: br ? "A sua semana" : "A tua semana", text: parts.join(" "), suggestion };
+  if (stats.workoutsPlanned) parts.push(T.workouts(stats.workoutsDone, stats.workoutsPlanned));
+  return { title: T.title, text: parts.join(" "), suggestion: stats.strengthDone < 2 ? T.strength : T.keepGoing };
 }

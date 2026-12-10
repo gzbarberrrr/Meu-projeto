@@ -3,6 +3,7 @@ import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { safeNextPath } from "@/lib/auth/schemas";
 import { isSupabaseConfigured } from "@/lib/env";
+import { localeFromPath, localePrefix } from "@/i18n/locales";
 
 /**
  * Regresso dos emails (confirmação, ligação para entrar, recuperar palavra-passe)
@@ -15,8 +16,8 @@ export async function GET(request: NextRequest) {
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
 
-  const brazil = next.startsWith("/pt-BR");
-  const signIn = (error: string) => NextResponse.redirect(new URL(`${brazil ? "/pt-BR" : ""}/entrar?erro=${error}`, origin));
+  const prefix = localePrefix(localeFromPath(next));
+  const signIn = (error: string) => NextResponse.redirect(new URL(`${prefix}/entrar?erro=${error}`, origin));
   if (!isSupabaseConfigured()) return signIn("notConfigured");
 
   const supabase = await createClient();

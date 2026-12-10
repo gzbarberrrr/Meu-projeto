@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { localePrefix } from "@/i18n/locales";
 import { publicEnv } from "@/lib/env";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { ConsentBanner } from "@/components/analytics/consent-banner";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
       apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
     },
-    alternates: { languages: { "pt-PT": "/", "pt-BR": "/pt-BR" } },
+    alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, localePrefix(l) || "/"])) },
   };
 }
 

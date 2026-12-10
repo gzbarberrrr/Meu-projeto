@@ -15,6 +15,7 @@ import { readOfferToken } from "@/server/security/tokens";
 import { REFERRAL_COOKIE, REFERRAL_TRIAL_DAYS, normalizeReferralCode } from "@/lib/referrals/code";
 import { referrerOf } from "@/server/referrals";
 import { getStripe, isStripeConfigured } from "./stripe";
+import { asLocale, localePrefix, LOCALE_META } from "@/i18n/locales";
 
 export interface CheckoutState {
   error?: "notConfigured" | "generic" | "alreadySubscribed";
@@ -24,14 +25,14 @@ export interface CheckoutState {
 export async function startCheckout(_: CheckoutState, formData: FormData): Promise<CheckoutState> {
   const locale = await getLocale();
   const plan: Plan = formData.get("plan") === "monthly" ? "monthly" : "annual";
-  const prices = getPrices(locale as "pt-PT" | "pt-BR");
+  const prices = getPrices(asLocale(locale));
   const price = prices[plan];
   if (!isStripeConfigured() || !price.stripePriceId) return { error: "notConfigured" };
 
   const quizId = formData.get("s");
   const quiz = isUuid(quizId) ? await getQuizSession(quizId) : null;
   const { user } = await getCurrentUser();
-  const prefix = locale === "pt-PT" ? "" : `/${locale}`;
+  const prefix = localePrefix(locale);
   // Quem já é cliente vai para a app; nunca abrir um segundo pagamento.
   if (user && (await hasActiveSubscription())) redirect(`${prefix}/hoje`);
   if (!user && quiz?.email && canUseServerStorage() && (await emailHasAccess(createServiceClient(), quiz.email))) {
@@ -68,7 +69,7 @@ export async function startCheckout(_: CheckoutState, formData: FormData): Promi
       payment_method_collection: "always",
       customer_email: user?.email ?? quiz?.email ?? undefined,
       client_reference_id: user?.id ?? quiz?.id ?? undefined,
-      locale: locale === "pt-BR" ? "pt-BR" : "pt",
+      locale: LOCALE_META[asLocale(locale)].stripe,
       ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),
       metadata: {
         quiz_session_id: quiz?.id ?? "",

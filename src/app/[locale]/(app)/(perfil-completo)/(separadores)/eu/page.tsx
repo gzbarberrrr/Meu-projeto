@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { localePrefix } from "@/i18n/locales";
 import { BookOpen, Download } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -61,7 +62,7 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
     listAchievements(supabase, p.id, locale),
   ]);
   const referral = canUseServerStorage() ? await referralSummary(p.id).catch(() => null) : null;
-  const inviteUrl = referral?.code ? `${publicEnv.siteUrl}${locale === "pt-PT" ? "" : `/${locale}`}/convite/${referral.code}` : null;
+  const inviteUrl = referral?.code ? `${publicEnv.siteUrl}${localePrefix(locale)}/convite/${referral.code}` : null;
   const logs = (weights ?? []).map((w) => ({ date: w.date as string, weight: w.weight_kg == null ? null : Number(w.weight_kg), waist: w.waist_cm == null ? null : Number(w.waist_cm) }));
   const lastWeight = [...logs].reverse().find((l) => l.weight != null);
   const latestConsent = (kind: string) => (consents ?? []).find((c) => c.kind === kind);

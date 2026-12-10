@@ -1,20 +1,23 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { publicEnv } from "@/lib/env";
+import { asLocale, localePrefix, LOCALE_META } from "@/i18n/locales";
+import type { Locale } from "@/i18n/routing";
 import { createClient } from "@/lib/supabase/server";
 import { getStripe, isStripeConfigured } from "@/server/billing/stripe";
 
 /** Abre o portal do cliente do Stripe (alterar plano, cartão, cancelar, faturas). */
 export async function POST(request: NextRequest) {
   const form = await request.formData().catch(() => null);
-  return openPortal(request, form?.get("locale") === "pt-BR" ? "/pt-BR" : "");
+  return openPortal(request, asLocale(form?.get("locale")));
 }
 
 /** Ligação a partir do email "o teu período grátis termina…". */
 export async function GET(request: NextRequest) {
-  return openPortal(request, request.nextUrl.searchParams.get("locale") === "pt-BR" ? "/pt-BR" : "");
+  return openPortal(request, asLocale(request.nextUrl.searchParams.get("locale")));
 }
 
-async function openPortal(request: NextRequest, prefix: string) {
+async function openPortal(request: NextRequest, locale: Locale) {
+  const prefix = localePrefix(locale);
   const back = new URL(`${prefix}/eu`, publicEnv.siteUrl);
   if (!isStripeConfigured()) return NextResponse.redirect(back, 303);
 
@@ -22,7 +25,7 @@ async function openPortal(request: NextRequest, prefix: string) {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) {
     const login = new URL(`${prefix}/entrar`, request.nextUrl.origin);
-    login.searchParams.set("seguinte", `/api/stripe/portal?locale=${prefix ? "pt-BR" : "pt-PT"}`);
+    login.searchParams.set("seguinte", `/api/stripe/portal?locale=${locale}`);
     return NextResponse.redirect(login, 303);
   }
 
@@ -32,7 +35,7 @@ async function openPortal(request: NextRequest, prefix: string) {
   const portal = await getStripe().billingPortal.sessions.create({
     customer: sub.stripe_customer_id,
     return_url: back.toString(),
-    locale: prefix ? "pt-BR" : "pt",
+    locale: LOCALE_META[locale].stripe,
   });
   return NextResponse.redirect(portal.url, 303);
 }

@@ -1,4 +1,6 @@
 import "server-only";
+import { promptFor } from "@/i18n/locales";
+import type { Locale } from "@/i18n/routing";
 import { createServiceClient } from "@/lib/supabase/server";
 import type { QuizAnswers } from "@/lib/quiz/definition";
 import type { ConsentMap } from "@/config/consents";
@@ -7,9 +9,8 @@ import { getAnthropic, isAiConfigured, logAiError } from "./client";
 import { aiAllowedForBackground } from "./access";
 import { recordUsage } from "./usage";
 
-type Locale = "pt-PT" | "pt-BR";
 
-const SYSTEM: Record<Locale, string> = {
+const SYSTEM: Record<"pt-PT" | "pt-BR", string> = {
   "pt-PT": `Escreves uma nota curta e pessoal para o resultado do questionário da NutriPhase, uma app de alimentação e movimento para mulheres na perimenopausa, na menopausa e na pós-menopausa. Recebes só as respostas dela (faixa etária, fase, sintomas, objetivo e hábitos); não tens o nome nem dados que a identifiquem.
 
 Escreve em português de Portugal, a tratar por "tu", com calor e sem julgamento, até 90 palavras e em dois parágrafos curtos: o primeiro reconhece o que ela está a viver (sobretudo o sintoma principal) e diz que é comum nesta fase; o segundo explica, em termos simples, como o plano vai ajudar (proteína suficiente, treino de força adaptado, sono, registo dos sintomas). Não prometas resultados, não dês números, não fales de medicação nem de terapêutica hormonal e não faças diagnósticos. Sem culpa, sem comentários sobre o corpo, sem expressões como "queimar gordura", "secar" ou "corpo de verão" e sem palavras em inglês. Responde só com a nota, sem título.`,
@@ -65,7 +66,7 @@ export async function quizResultText(session: SessionForText): Promise<string | 
       betas: [FALLBACK_BETA],
       fallbacks: "default",
       output_config: { effort: f.effort },
-      system: [{ type: "text", text: SYSTEM[session.locale], cache_control: { type: "ephemeral" } }],
+      system: [{ type: "text", text: promptFor(SYSTEM, session.locale), cache_control: { type: "ephemeral" } }],
       messages: [{ role: "user", content: [{ type: "text", text: JSON.stringify(quizInput(session.answers)) }] }],
     });
     await recordUsage({ userId: null, feature: "quiz_result", usage: msg.usage, stopReason: msg.stop_reason }).catch(() => null);

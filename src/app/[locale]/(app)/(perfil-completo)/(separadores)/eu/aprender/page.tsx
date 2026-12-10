@@ -19,7 +19,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations("Learn");
   const tm = await getTranslations("Me");
   const p = (await getAppProfile())!;
-  const { list, weekly } = await learnFor(p, profileToday(p));
+  const { list, weekly } = await learnFor(p, profileToday(p), p.locale);
   const rest = list.filter((a) => a.slug !== weekly?.slug);
 
   return (

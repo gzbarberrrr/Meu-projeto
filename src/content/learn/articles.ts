@@ -8,7 +8,7 @@
  * Formato do texto: parágrafos separados por uma linha em branco, "## " para subtítulos,
  * "- " para listas e **negrito**. Nunca recomendar medicamentos, doses de suplementos ou THS.
  */
-import type { Locale } from "@/i18n/routing";
+import type { Localized } from "@/i18n/locales";
 
 export type LearnTopic = "hot_flashes" | "night_sweats" | "insomnia" | "anxiety" | "brain_fog" | "weight" | "strength" | "general";
 
@@ -17,9 +17,10 @@ export interface Article {
   /** Sintomas e objetivos a que o artigo está ligado (para a "leitura da semana"). */
   topics: LearnTopic[];
   minutes: number;
-  title: Record<Locale, string>;
-  summary: Record<Locale, string>;
-  body: Record<Locale, string>;
+  /** Português obrigatório; nos outros idiomas o artigo só aparece quando estiver traduzido. */
+  title: Localized;
+  summary: Localized;
+  body: Localized;
   /** Áudio do artigo (https). Ainda sem gravações. */
   audioUrl: string | null;
   /** Revisão profissional: sem isto, o artigo é um rascunho. */

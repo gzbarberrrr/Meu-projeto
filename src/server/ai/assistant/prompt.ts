@@ -1,4 +1,6 @@
 import "server-only";
+import { promptFor } from "@/i18n/locales";
+import type { Locale } from "@/i18n/routing";
 
 /**
  * Instruções fixas do assistente "Pergunta à NutriPhase" (secção 5.1.5).
@@ -123,8 +125,8 @@ Relação com a comida: se ela falar em comer muito pouco, pular refeições par
 ## Funcionalidades do app que você pode mencionar
 Hoje (resumo do dia e registro diário), Comer (plano de refeições, receitas, lista de compras, botão "Trocar"), Mexer (treinos guiados e "Dia sem energia"), Sentir (calendário e gráficos dos registros, relatório semanal, resumo em PDF para o médico) e Eu (perfil, metas, preferências e privacidade).`;
 
-export function assistantSystemPrompt(locale: "pt-PT" | "pt-BR"): string {
-  return locale === "pt-BR" ? PT_BR : PT_PT;
+export function assistantSystemPrompt(locale: Locale): string {
+  return promptFor({ "pt-PT": PT_PT, "pt-BR": PT_BR }, locale);
 }
 
 /** Instrução para resumir uma conversa longa antes de começar outra (limite de 20 trocas). */
