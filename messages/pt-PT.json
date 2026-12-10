@@ -49,12 +49,6 @@
         "text": "Dores nos joelhos e nas costas, e menos força do que antes."
       }
     },
-    "whyTitle": "Porque é que as dietas normais deixaram de funcionar",
-    "why": [
-      "Com a descida do estrogénio, o corpo passa a perder massa muscular mais depressa e a guardar gordura de outra forma, sobretudo na barriga.",
-      "Cortar muitas calorias piora isto: perdes músculo, ficas com fome e cansada, e o peso volta. Não é falta de força de vontade.",
-      "O que ajuda é outra coisa: proteína suficiente em todas as refeições, treino de força adaptado, bom sono e comida de verdade, sem cortes radicais."
-    ],
     "howTitle": "Como funciona",
     "how": [
       {
@@ -73,33 +67,6 @@
     "nutritionistTitle": "Quem está por trás do plano",
     "testimonialsTitle": "O que dizem as nossas utilizadoras",
     "testimonialAge": "{age} anos",
-    "faqTitle": "Perguntas frequentes",
-    "faq": [
-      {
-        "q": "Ainda tenho período. Isto é para mim?",
-        "a": "Sim. A perimenopausa começa muitas vezes nos 40 e tal anos, ainda com período. O plano adapta-se à fase em que estás."
-      },
-      {
-        "q": "Vou ter de passar fome?",
-        "a": "Não. O plano nunca desce abaixo de 1300 kcal por dia e dá prioridade à proteína e às fibras, para te sentires saciada."
-      },
-      {
-        "q": "Substitui o meu médico?",
-        "a": "Não. A NutriPhase ajuda com alimentação, treino e hábitos, mas não faz diagnósticos nem receita medicação. Fala sempre com o teu médico sobre os teus sintomas."
-      },
-      {
-        "q": "Funciona se fizer terapia hormonal?",
-        "a": "Sim. Perguntamos isso no questionário e o plano tem-no em conta. A terapia hormonal é uma decisão tua com o teu médico."
-      },
-      {
-        "q": "Quanto custa e posso cancelar?",
-        "a": "Tens {trialDays} dias para experimentar. Depois, {annual} por ano ou {monthly} por mês. Cancelas quando quiseres, em dois cliques, sem telefonemas."
-      },
-      {
-        "q": "Tenho de instalar alguma coisa da loja de aplicações?",
-        "a": "Não. A NutriPhase abre no navegador de internet e podes pô-la no ecrã inicial do telemóvel, como uma app."
-      }
-    ],
     "finalTitle": "Começa pelo teu plano",
     "finalText": "Responde a umas perguntas e vê o que podes mudar já esta semana."
   },

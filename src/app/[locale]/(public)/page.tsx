@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { TrackOnMount } from "@/components/analytics/track-on-mount";
 import { getNutritionist, testimonials } from "@/config/site";
-import { getPrices, TRIAL_DAYS } from "@/config/pricing";
-import { formatMoney } from "@/lib/format";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { routing, type Locale } from "@/i18n/routing";
@@ -21,9 +19,7 @@ const FAMILIAR = [
 ] as const;
 
 interface HomeMessages {
-  why: string[];
   how: { title: string; text: string }[];
-  faq: { q: string; a: string }[];
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -35,19 +31,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const home = ((await getMessages()) as unknown as { Home: HomeMessages }).Home;
   const loc = locale as Locale;
   const nutritionist = getNutritionist();
-  const prices = getPrices(loc);
-  const faqValues = {
-    trialDays: TRIAL_DAYS,
-    annual: formatMoney(prices.annual.amountCents, prices.annual.currency, loc),
-    monthly: formatMoney(prices.monthly.amountCents, prices.monthly.currency, loc),
-  };
-  const faq = home.faq.map((_, i) => ({ q: t(`faq.${i}.q`), a: t(`faq.${i}.a`, faqValues) }));
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
-
   const cta = (
     <Button asChild size="lg" className="w-full sm:w-auto">
       <Link href="/quiz">{t("cta")}</Link>
@@ -55,9 +38,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   );
 
   return (
-    <div className="flex flex-col gap-16">
+    <div className="flex flex-col gap-12">
       <TrackOnMount event="landing_view" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
 
       <section className="flex flex-col gap-5 pt-2" aria-labelledby="hero-title">
         <p className="font-semibold text-secondary-ink">{t("eyebrow")}</p>
@@ -76,41 +58,28 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="flex flex-col gap-5" aria-labelledby="familiar-title">
-        <h2 id="familiar-title" className="text-3xl font-semibold">
+      {/* Página curta: quem chega de um anúncio reconhece-se e vai direta ao quiz. */}
+      <section className="flex flex-col gap-4" aria-labelledby="familiar-title">
+        <h2 id="familiar-title" className="text-2xl font-semibold">
           {t("familiarTitle")}
         </h2>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="flex flex-wrap gap-2">
           {FAMILIAR.map(({ key, Icon }) => (
-            <li key={key}>
-              <Card className="flex h-full gap-4">
-                <Icon className="mt-1 size-7 shrink-0 text-secondary-ink" aria-hidden />
-                <div>
-                  <h3 className="text-lg font-semibold">{t(`familiar.${key}.title`)}</h3>
-                  <p>{t(`familiar.${key}.text`)}</p>
-                </div>
-              </Card>
+            <li key={key} className="flex min-h-touch items-center gap-2 rounded-full border border-border bg-surface px-4">
+              <Icon className="size-5 shrink-0 text-secondary-ink" aria-hidden />
+              {t(`familiar.${key}.title`)}
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="flex flex-col gap-4" aria-labelledby="why-title">
-        <h2 id="why-title" className="text-3xl font-semibold">
-          {t("whyTitle")}
-        </h2>
-        {home.why.map((_, i) => (
-          <p key={i}>{t(`why.${i}`)}</p>
-        ))}
-      </section>
-
-      <section className="flex flex-col gap-5" aria-labelledby="how-title">
-        <h2 id="how-title" className="text-3xl font-semibold">
+      <section className="flex flex-col gap-4" aria-labelledby="how-title">
+        <h2 id="how-title" className="text-2xl font-semibold">
           {t("howTitle")}
         </h2>
-        <ol className="flex flex-col gap-4">
+        <ol className="grid gap-4 sm:grid-cols-3">
           {home.how.map((_, i) => (
-            <li key={i} className="flex gap-4">
+            <li key={i} className="flex gap-3 sm:flex-col">
               <span
                 aria-hidden
                 className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-semibold text-primary-foreground"
@@ -164,20 +133,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </ul>
         </section>
       ) : null}
-
-      <section className="flex flex-col gap-4" aria-labelledby="faq-title">
-        <h2 id="faq-title" className="text-3xl font-semibold">
-          {t("faqTitle")}
-        </h2>
-        <div className="flex flex-col gap-3">
-          {faq.map((f) => (
-            <details key={f.q} className="rounded-2xl border border-border bg-surface px-5">
-              <summary className="flex min-h-touch cursor-pointer items-center py-3 text-lg font-semibold">{f.q}</summary>
-              <p className="pb-4">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
 
       <section className="flex flex-col gap-4 rounded-2xl bg-primary/5 p-6" aria-labelledby="final-title">
         <h2 id="final-title" className="text-3xl font-semibold">
