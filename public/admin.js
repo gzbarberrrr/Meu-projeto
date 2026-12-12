@@ -52,6 +52,7 @@ function renderKpis(s) {
     k('Este mês', eur(s.monthRevenue), `${s.monthTotal} marcações`),
     k('Cancel. + faltas', `${rate}%`, `${s.monthCancelled} cancel. · ${s.monthNoShow} faltas (mês)`),
     k('Clientes', String(s.clients), 'telemóveis diferentes'),
+    ...(s.promos || []).map((x) => k(`Promo ${x.code}`, `${x.used}/${x.maxUses ?? '∞'}`, `${eur(x.price)} · ${x.from ? x.from.slice(8, 10) + '/' + x.from.slice(5, 7) : ''}–${x.to ? x.to.slice(8, 10) + '/' + x.to.slice(5, 7) : ''}`)),
   );
 }
 
@@ -147,7 +148,7 @@ function renderTable(list) {
     el('td', {}, el('strong', {}, b.name), el('small', {}, `${b.phone} · #${b.code}${b.source === 'balcao' ? ' · balcão' : ''}`), b.notes ? el('small', {}, '“' + b.notes + '”') : ''),
     el('td', {}, b.service),
     el('td', {}, b.barber),
-    el('td', {}, eur(b.price)),
+    el('td', {}, eur(b.price), b.promo ? el('small', {}, b.promo) : ''),
     el('td', {}, el('span', { class: 'badge ' + b.status }, STATUS_LABEL[b.status])),
     el('td', {}, actionsFor(b))))
     : [el('tr', {}, el('td', { colspan: '7', class: 'muted', style: 'text-align:center;padding:30px' }, 'Nenhuma marcação encontrada.'))]));

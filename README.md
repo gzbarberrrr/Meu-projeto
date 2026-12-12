@@ -27,6 +27,7 @@ Tudo o que é da barbearia está em `config.json`:
 - `notifications`: `reminderHoursBefore` (horas antes do lembrete, 24 por omissão) e `barberPhone` (número geral, usado se o barbeiro não tiver telemóvel).
 - `services`: serviços, duração em minutos e preço.
 - `booking`: `startDate` (primeiro dia com marcações), quantos dias à frente se pode marcar e antecedência mínima.
+- `promos`: códigos promocionais. Exemplo: `{ "code": "GZ5", "price": 5, "from": "2026-12-18", "to": "2026-12-21", "maxUses": 5, "services": ["corte"] }`. O código só funciona em marcações **feitas** entre `from` e `to` (inclusive, hora de Lisboa) e só para as primeiras `maxUses` marcações. Se uma dessas for cancelada, a vaga do desconto volta a ficar livre. O campo "Tenho um código promocional" só aparece no site durante esses dias. O código não aparece em lado nenhum do site: divulgue-o você (Instagram, WhatsApp…).
 
 Reinicie o servidor depois de alterar o ficheiro.
 
@@ -34,13 +35,14 @@ Reinicie o servidor depois de alterar o ficheiro.
 
 **Site público**
 - Página inicial simples com a logo, estado aberto/fechado, serviços e preços, horário e contactos.
-- Marcação em 4 passos: serviço, barbeiro (ou "qualquer"), dia e hora livres, dados do cliente.
+- Funil de marcação em 2 passos: dia e hora livres (com vagas por dia), depois nome e telemóvel. Atalho "Próxima vaga".
+- Código promocional opcional no último passo (ver `promos`).
 - Só mostra horários realmente livres; dois clientes não conseguem marcar o mesmo horário.
 - O cliente recebe um código para consultar ou cancelar a marcação.
 - Consentimento RGPD e política de privacidade.
 
 **Dashboard** (`/admin`, protegido por palavra-passe)
-- Indicadores: hoje, próximas, faturação da semana e do mês, cancelamentos e faltas, clientes.
+- Indicadores: hoje, próximas, faturação da semana e do mês, cancelamentos e faltas, clientes, descontos usados de cada código promocional.
 - Gráfico dos últimos 14 dias (marcações ou faturação).
 - Agenda de hoje com ações rápidas: concluída, falta, cancelar, apagar.
 - Tabela de todas as marcações com pesquisa e filtros.

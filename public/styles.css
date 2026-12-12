@@ -408,3 +408,13 @@ body.funnel-open { overflow: hidden; }
 @media (max-width: 980px) { .info3 { grid-template-columns: 1fr 1fr; } .info3 #servicesList { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .info3 { grid-template-columns: 1fr; } }
 .lux #info { padding-top: clamp(56px, 8vw, 90px); }
+
+/* Promo code */
+.funnel details.promo[open] { border-style: solid; border-color: rgba(76, 195, 138, .35); }
+.promo-row { display: flex; gap: 8px; margin-top: 12px; }
+.promo-row input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .12em; font-family: var(--mono, monospace); }
+.promo-msg { margin: 8px 0 0; font-size: .86rem; min-height: 0; }
+.promo-msg:empty { display: none; }
+.promo-msg.ok { color: var(--ok); }
+.promo-msg.err { color: #ff9b9b; }
+.funnel-summary span.promo-chip { color: var(--ok); border-color: rgba(76, 195, 138, .45); background: rgba(76, 195, 138, .08); }

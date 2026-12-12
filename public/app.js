@@ -20,7 +20,7 @@ const el = (tag, attrs = {}, ...kids) => {
 async function api(url, opts = {}) {
   const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'Ocorreu um erro.');
+  if (!res.ok) { const err = new Error(data.error || 'Ocorreu um erro.'); err.data = data; throw err; }
   return data;
 }
 function toast(msg) {
@@ -29,7 +29,8 @@ function toast(msg) {
 }
 
 let CFG;
-const state = { step: 0, service: null, barber: 'any', date: null, time: null };
+const state = { step: 0, service: null, barber: 'any', date: null, time: null, promo: null };
+const priceNow = () => (state.promo ? state.promo.price : state.service ? state.service.price : 0);
 // Steps with a single choice (one service, one barber) are skipped.
 const skipped = new Set();
 const nextStep = (s) => { do s++; while (skipped.has(s)); return s; };
@@ -274,11 +275,12 @@ function update() {
   set('#sumBarber', state.barber === 'any' ? 'Qualquer barbeiro' : (CFG.barbers.find((b) => b.id === state.barber) || {}).name || '—');
   set('#sumWhen', state.date ? `${fmtDate(state.date)}${state.time ? ' às ' + state.time : ''}` : '—');
   set('#sumDuration', s ? `${s.minutes} min` : '—');
-  set('#sumPrice', s ? eur(s.price) : '—');
+  set('#sumPrice', s ? eur(priceNow()) : '—');
   const fs = $('#funnelSummary');
   if (fs) {
-    const parts = [s ? `${s.name} · ${eur(s.price)}` : null, s ? `${s.minutes} min` : null, state.date ? fmtDate(state.date) + (state.time ? ' · ' + state.time : '') : null].filter(Boolean);
+    const parts = [s ? `${s.name} · ${eur(priceNow())}` : null, s ? `${s.minutes} min` : null, state.date ? fmtDate(state.date) + (state.time ? ' · ' + state.time : '') : null].filter(Boolean);
     fs.replaceChildren(...parts.map((t, i) => el('span', { class: i === 2 && state.time ? 'hl' : '' }, t)));
+    if (s && state.promo) fs.append(el('span', { class: 'promo-chip' }, `${state.promo.code} · −${eur(s.price - state.promo.price)}`));
   }
   $('#nextBtn').disabled = !canContinue();
 }
@@ -295,17 +297,39 @@ async function submitBooking() {
   try {
     const { booking } = await api('/api/bookings', {
       method: 'POST',
-      body: JSON.stringify({ serviceId: state.service.id, barberId: state.barber, date: state.date, time: state.time, name, phone, email: $('#fEmail').value, notes: $('#fNotes').value, consent: true }),
+      body: JSON.stringify({ serviceId: state.service.id, barberId: state.barber, date: state.date, time: state.time, name, phone, email: $('#fEmail').value, notes: $('#fNotes').value, consent: true, promoCode: state.promo ? state.promo.code : '' }),
     });
-    $('#successText').textContent = `${booking.service} com ${booking.barber} · ${fmtDate(booking.date)} às ${booking.time}`;
+    $('#successText').textContent = `${booking.service} com ${booking.barber} · ${fmtDate(booking.date)} às ${booking.time} · ${eur(booking.price)}${booking.promo ? ` (código ${booking.promo})` : ''}`;
+    clearPromo(true);
     $('#successCode').textContent = booking.code;
     f.reset();
     goTo(4);
     loadSummary();
   } catch (e) {
+    if (e.data && e.data.promo) { clearPromo(); promoMsg(e.message, 'err'); showError(`${e.message} A marcação ainda não foi feita: carregue em Confirmar para marcar a ${eur(state.service.price)}.`); return; }
     showError(e.message);
     if (/ocupado/.test(e.message)) { state.time = null; setTimeout(() => goTo(2), 1200); }
   } finally { btn.textContent = state.step === 3 ? 'Confirmar marcação' : 'Continuar'; update(); }
+}
+
+// ---------- Promo code ----------
+function promoMsg(text, kind) { const m = $('#promoMsg'); if (!m) return; m.textContent = text; m.className = 'promo-msg' + (kind ? ' ' + kind : ''); }
+function clearPromo(all) {
+  state.promo = null;
+  if (all && $('#fPromo')) { $('#fPromo').value = ''; promoMsg(''); $('#promoBox').open = false; }
+  update();
+}
+async function applyPromo() {
+  const code = $('#fPromo').value.trim();
+  if (!code) return promoMsg('Escreva o código.', 'err');
+  const btn = $('#promoApply'); btn.disabled = true;
+  try {
+    const r = await api('/api/promo', { method: 'POST', body: JSON.stringify({ code, serviceId: state.service.id }) });
+    state.promo = { code: r.code, price: r.price };
+    $('#fPromo').value = r.code;
+    promoMsg(`Código aplicado: ${state.service.name.toLowerCase()} a ${eur(r.price)}${r.remaining != null ? ` · ${r.remaining === 1 ? 'resta 1 desconto' : `restam ${r.remaining} descontos`}` : ''}.`, 'ok');
+  } catch (e) { state.promo = null; promoMsg(e.message, 'err'); }
+  finally { btn.disabled = false; update(); }
 }
 
 // ---------- Lookup / cancel ----------
@@ -318,7 +342,7 @@ async function lookup(e) {
     const { booking: b } = await api('/api/bookings/lookup', { method: 'POST', body: JSON.stringify({ code, phone }) });
     const label = { confirmada: 'Confirmada', concluida: 'Concluída', cancelada: 'Cancelada', falta: 'Falta' }[b.status];
     const card = el('div', { class: 'panel', style: 'margin-top:16px' },
-      el('strong', {}, `${b.service} · ${eur(b.price)}`),
+      el('strong', {}, `${b.service} · ${eur(b.price)}${b.promo ? ` (código ${b.promo})` : ''}`),
       el('p', { class: 'muted', style: 'margin:.3em 0' }, `${fmtDate(b.date)} às ${b.time} com ${b.barber}`),
       el('span', { class: 'chip' }, label));
     if (b.status === 'confirmada') {
@@ -382,6 +406,10 @@ function initUi() {
     chips.append(...[sv.name, eur(sv.price), `${sv.minutes} min`, 'Pagamento no local'].map((t) => el('span', {}, t)));
   }
   $('#lookupForm').addEventListener('submit', lookup);
+  if (CFG.promoActive) $('#promoBox').hidden = false;
+  $('#promoApply').addEventListener('click', applyPromo);
+  $('#fPromo').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyPromo(); } });
+  $('#fPromo').addEventListener('input', () => { if (state.promo) { clearPromo(); promoMsg(''); } });
   const io = new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && (x.target.classList.add('in'), io.unobserve(x.target))), { threshold: .12 });
   $$('.reveal').forEach((n) => { if (n.getBoundingClientRect().top < innerHeight) n.classList.add('in'); io.observe(n); });
   document.body.classList.add('js-reveal');

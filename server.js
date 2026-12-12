@@ -10,7 +10,7 @@ const { DatabaseSync } = require('node:sqlite');
 const { createNotifier } = require('./notifier');
 
 const ROOT = __dirname;
-const CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
+const CONFIG = JSON.parse(fs.readFileSync(process.env.CONFIG_FILE || path.join(ROOT, 'config.json'), 'utf8'));
 const PORT = Number(process.env.PORT) || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
 const SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
@@ -85,6 +85,32 @@ const fmtDate = (d) => { const x = new Date(d + 'T12:00:00Z'); return `${DAY_NAM
 const isValidDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T12:00:00Z'));
 
 const notifier = createNotifier({ db, config: CONFIG, publicUrl: PUBLIC_URL, fmtDate, toHHMM });
+if (!db.prepare('PRAGMA table_info(bookings)').all().some((c) => c.name === 'promo_code')) db.exec('ALTER TABLE bookings ADD COLUMN promo_code TEXT');
+
+// ---------- Promo codes (config.json "promos") ----------
+// A code is valid only while today (shop time) is between "from" and "to", for the first "maxUses" bookings that are not cancelled.
+const dm = (d) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
+const promoUses = (code) => db.prepare("SELECT COUNT(*) n FROM bookings WHERE promo_code = ? AND status <> 'cancelada'").get(code).n;
+const promoActiveNow = () => { const t = nowInShop().date; return (CONFIG.promos || []).some((x) => (!x.from || t >= x.from) && (!x.to || t <= x.to)); };
+function checkPromo(raw, service) {
+  const code = clean(raw, 30).toUpperCase();
+  if (!code) return { promo: null };
+  const promo = (CONFIG.promos || []).find((x) => String(x.code).toUpperCase() === code);
+  if (!promo || (promo.services && !promo.services.includes(service.id))) return { error: 'Código promocional inválido.' };
+  const today = nowInShop().date;
+  if (promo.from && today < promo.from) return { error: `Este código só pode ser usado a partir de ${dm(promo.from)}.` };
+  if (promo.to && today > promo.to) return { error: `Este código terminou a ${dm(promo.to)}.` };
+  const used = promoUses(code);
+  if (promo.maxUses && used >= promo.maxUses) return { error: 'Os descontos deste código já esgotaram.' };
+  return { promo: { code, price: promo.price }, remaining: promo.maxUses ? promo.maxUses - used : null };
+}
+const promoTries = new Map();
+function tooManyPromoTries(ip) {
+  const now = Date.now();
+  const list = (promoTries.get(ip) || []).filter((t) => now - t < 15 * 60 * 1000);
+  list.push(now); promoTries.set(ip, list);
+  return list.length > 20;
+}
 
 // ---------- Availability ----------
 function busyFor(date, barberId) {
@@ -177,7 +203,7 @@ function serveStatic(req, res, pathname) {
 }
 
 function publicBooking(b) {
-  return { code: b.code, name: b.name, service: b.service_name, barber: b.barber_name, date: b.date, time: toHHMM(b.start_min), end: toHHMM(b.end_min), price: b.price, status: b.status };
+  return { code: b.code, name: b.name, service: b.service_name, barber: b.barber_name, date: b.date, time: toHHMM(b.start_min), end: toHHMM(b.end_min), price: b.price, promo: b.promo_code || null, status: b.status };
 }
 function adminBooking(b) {
   return { ...publicBooking(b), id: b.id, reminder_sent_at: b.reminder_sent_at, phone: b.phone, email: b.email, notes: b.notes, service_id: b.service_id, barber_id: b.barber_id, source: b.source, created_at: b.created_at };
@@ -201,13 +227,16 @@ function createBooking(input, source) {
   try {
     const slot = freeSlots(input.date, service, input.barberId).find((s) => s.time === input.time);
     if (!slot) { db.exec('ROLLBACK'); return { status: 409, error: 'Esse horário acabou de ficar ocupado. Escolha outro.' }; }
+    // Checked inside the transaction so two people can't both take the last discount
+    const pc = checkPromo(input.promoCode, service);
+    if (pc.error) { db.exec('ROLLBACK'); return { status: 409, error: pc.error, promo: true }; }
     const barber = CONFIG.barbers.find((b) => b.id === slot.barbers[0]);
     const code = crypto.randomBytes(3).toString('hex').toUpperCase();
     const start = toMin(input.time);
-    db.prepare(`INSERT INTO bookings (code, name, phone, email, notes, service_id, service_name, barber_id, barber_name, date, start_min, end_min, price, source)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
+    db.prepare(`INSERT INTO bookings (code, name, phone, email, notes, service_id, service_name, barber_id, barber_name, date, start_min, end_min, price, source, promo_code)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
       code, name, phone, email || null, notes || null, service.id, service.name, barber.id, barber.name,
-      input.date, start, start + service.minutes, service.price, source
+      input.date, start, start + service.minutes, pc.promo ? pc.promo.price : service.price, source, pc.promo ? pc.promo.code : null
     );
     db.exec('COMMIT');
     const booking = db.prepare('SELECT * FROM bookings WHERE code = ?').get(code);
@@ -255,6 +284,7 @@ function stats() {
     byBarber: db.prepare(`SELECT barber_name name, COUNT(*) n, SUM(price) v FROM bookings WHERE date >= ? AND ${active} GROUP BY barber_name ORDER BY n DESC`).all(monthStart),
     last14,
     next7,
+    promos: (CONFIG.promos || []).map((x) => ({ code: String(x.code).toUpperCase(), price: x.price, from: x.from, to: x.to, maxUses: x.maxUses, used: promoUses(String(x.code).toUpperCase()) })),
   };
 }
 
@@ -270,7 +300,18 @@ async function handle(req, res) {
   if (m === 'GET' && p === '/api/config') {
     const { shop, hours, services, booking, closedDates } = CONFIG;
     const barbers = CONFIG.barbers.map(({ id, name }) => ({ id, name }));
-    return send(res, 200, { shop, hours, barbers, services, booking, closedDates, today: nowInShop().date });
+    return send(res, 200, { shop, hours, barbers, services, booking, closedDates, promoActive: promoActiveNow(), today: nowInShop().date });
+  }
+  if (m === 'POST' && p === '/api/promo') {
+    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress;
+    if (tooManyPromoTries(ip)) return send(res, 429, { error: 'Demasiadas tentativas. Tente mais tarde.' });
+    const body = await readBody(req);
+    const service = CONFIG.services.find((s) => s.id === body.serviceId);
+    if (!service) return send(res, 400, { error: 'Serviço inválido.' });
+    const r = checkPromo(body.code, service);
+    if (r.error) return send(res, 400, { error: r.error });
+    if (!r.promo) return send(res, 400, { error: 'Escreva o código.' });
+    return send(res, 200, { code: r.promo.code, price: r.promo.price, remaining: r.remaining });
   }
   if (m === 'GET' && p === '/api/availability/summary') {
     const service = CONFIG.services.find((s) => s.id === url.searchParams.get('service'));
@@ -293,7 +334,7 @@ async function handle(req, res) {
   }
   if (m === 'POST' && p === '/api/bookings') {
     const r = createBooking(await readBody(req), 'online');
-    return r.error ? send(res, r.status, { error: r.error }) : send(res, 201, { booking: publicBooking(r.booking) });
+    return r.error ? send(res, r.status, { error: r.error, promo: r.promo || undefined }) : send(res, 201, { booking: publicBooking(r.booking) });
   }
   if (m === 'POST' && p === '/api/bookings/lookup') {
     const body = await readBody(req);
@@ -372,9 +413,9 @@ async function handle(req, res) {
   }
   if (m === 'GET' && p === '/api/admin/export.csv') {
     const rows = db.prepare('SELECT * FROM bookings ORDER BY date, start_min').all();
-    const head = ['codigo', 'data', 'hora', 'cliente', 'telemovel', 'email', 'servico', 'barbeiro', 'preco', 'estado', 'origem', 'notas', 'criada_em'];
+    const head = ['codigo', 'data', 'hora', 'cliente', 'telemovel', 'email', 'servico', 'barbeiro', 'preco', 'promo', 'estado', 'origem', 'notas', 'criada_em'];
     const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const csv = [head.join(';'), ...rows.map((b) => [b.code, b.date, toHHMM(b.start_min), b.name, b.phone, b.email, b.service_name, b.barber_name, b.price, b.status, b.source, b.notes, b.created_at].map(esc).join(';'))].join('\n');
+    const csv = [head.join(';'), ...rows.map((b) => [b.code, b.date, toHHMM(b.start_min), b.name, b.phone, b.email, b.service_name, b.barber_name, b.price, b.promo_code, b.status, b.source, b.notes, b.created_at].map(esc).join(';'))].join('\n');
     res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="marcacoes.csv"' });
     return res.end('﻿' + csv);
   }

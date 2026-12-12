@@ -133,6 +133,14 @@
                   <div class="full"><label for="fNotes">Observações <span class="muted">(opcional)</span></label><textarea id="fNotes" name="notes" maxlength="300" placeholder="Ex.: quero manter o comprimento em cima"></textarea></div>
                 </div>
               </details>
+              <details class="full more promo" id="promoBox" hidden>
+                <summary>Tenho um código promocional</summary>
+                <div class="promo-row">
+                  <input id="fPromo" aria-label="Código promocional" placeholder="Código" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                  <button type="button" class="btn btn-ghost btn-sm" id="promoApply">Aplicar</button>
+                </div>
+                <p class="promo-msg" id="promoMsg" role="status"></p>
+              </details>
               <div class="full"><label class="check"><input type="checkbox" id="fConsent" required> <span>Aceito que os meus dados sejam usados para gerir esta marcação, incluindo a confirmação e o lembrete por mensagem, conforme a <button type="button" class="inline-link" data-open="privacyDialog">política de privacidade</button>.</span></label></div>
             </div>
           </form>

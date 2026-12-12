@@ -104,10 +104,11 @@ function createNotifier({ db, config, publicUrl, fmtDate, toHHMM }) {
   const toClient = (b, kind, subject, text) => deliver(b, kind, 'cliente', { phone: b.phone, email: b.email, subject, text });
 
   async function bookingCreated(b) {
+    const promo = b.promo_code ? ` (promo ${b.promo_code}: ${String(b.price).replace('.', ',')} €)` : '';
     await Promise.allSettled([
       toClient(b, 'confirmacao', `${shop}: marcação confirmada`,
-        `Olá ${b.name}! A sua marcação na ${shop} está confirmada: ${b.service_name} com ${b.barber_name}, ${when(b)}. Código: ${b.code}.${link}`),
-      toBarber(b, 'nova', `💈 Nova marcação: ${b.name} (${b.phone}) · ${b.service_name} · ${when(b)}${b.notes ? ` · Nota: ${b.notes}` : ''}`),
+        `Olá ${b.name}! A sua marcação na ${shop} está confirmada: ${b.service_name}${promo} com ${b.barber_name}, ${when(b)}. Código: ${b.code}.${link}`),
+      toBarber(b, 'nova', `💈 Nova marcação: ${b.name} (${b.phone}) · ${b.service_name}${promo} · ${when(b)}${b.notes ? ` · Nota: ${b.notes}` : ''}`),
     ]);
   }
   async function bookingCancelledByClient(b) {
