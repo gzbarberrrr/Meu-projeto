@@ -100,7 +100,7 @@
     }
   ],
   "promos": [
-    { "code": "GZ5", "price": 5, "from": "2026-12-18", "to": "2026-12-21", "maxUses": 5, "services": ["corte"] }
+    { "code": "GZBRB7", "price": 5, "from": "2026-12-18", "to": "2026-12-21", "maxUses": 5, "services": ["corte"] }
   ],
   "services": [
     {

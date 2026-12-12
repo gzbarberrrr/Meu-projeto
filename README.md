@@ -27,7 +27,7 @@ Tudo o que é da barbearia está em `config.json`:
 - `notifications`: `reminderHoursBefore` (horas antes do lembrete, 24 por omissão) e `barberPhone` (número geral, usado se o barbeiro não tiver telemóvel).
 - `services`: serviços, duração em minutos e preço.
 - `booking`: `startDate` (primeiro dia com marcações), quantos dias à frente se pode marcar e antecedência mínima.
-- `promos`: códigos promocionais. Exemplo: `{ "code": "GZ5", "price": 5, "from": "2026-12-18", "to": "2026-12-21", "maxUses": 5, "services": ["corte"] }`. O código só funciona em marcações **feitas** entre `from` e `to` (inclusive, hora de Lisboa) e só para as primeiras `maxUses` marcações. Se uma dessas for cancelada, a vaga do desconto volta a ficar livre. O campo "Tenho um código promocional" só aparece no site durante esses dias. O código não aparece em lado nenhum do site: divulgue-o você (Instagram, WhatsApp…).
+- `promos`: códigos promocionais. Exemplo: `{ "code": "GZBRB7", "price": 5, "from": "2026-12-18", "to": "2026-12-21", "maxUses": 5, "services": ["corte"] }`. O código só funciona em marcações **feitas** entre `from` e `to` (inclusive, hora de Lisboa) e só para as primeiras `maxUses` marcações. Se uma dessas for cancelada, a vaga do desconto volta a ficar livre. O campo "Tenho um código promocional" só aparece no site durante esses dias. O código não aparece em lado nenhum do site: divulgue-o você (Instagram, WhatsApp…).
 
 Reinicie o servidor depois de alterar o ficheiro.
 
