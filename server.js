@@ -272,6 +272,20 @@ async function handle(req, res) {
     const barbers = CONFIG.barbers.map(({ id, name }) => ({ id, name }));
     return send(res, 200, { shop, hours, barbers, services, booking, closedDates, today: nowInShop().date });
   }
+  if (m === 'GET' && p === '/api/availability/summary') {
+    const service = CONFIG.services.find((s) => s.id === url.searchParams.get('service'));
+    if (!service) return send(res, 400, { error: 'Serviço inválido.' });
+    const barber = url.searchParams.get('barber') || 'any';
+    const today = nowInShop().date;
+    const start = CONFIG.booking.startDate && CONFIG.booking.startDate > today ? CONFIG.booking.startDate : today;
+    const days = [];
+    for (let d = start; d <= addDays(today, CONFIG.booking.daysAhead); d = addDays(d, 1)) {
+      if (!(CONFIG.hours[String(weekday(d))] || []).length || (CONFIG.closedDates || []).includes(d)) continue;
+      const slots = freeSlots(d, service, barber);
+      days.push({ date: d, free: slots.length, first: slots.length ? slots[0].time : null });
+    }
+    return send(res, 200, { days });
+  }
   if (m === 'GET' && p === '/api/availability') {
     const service = CONFIG.services.find((s) => s.id === url.searchParams.get('service'));
     if (!service) return send(res, 400, { error: 'Serviço inválido.' });

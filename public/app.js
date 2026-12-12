@@ -85,7 +85,7 @@ function renderFeature(sv) {
     el('p', { class: 'muted', style: 'margin:0' }, sv.description),
     el('div', { class: 'big-price', 'aria-label': eur(sv.price) }, el('b', {}, whole + (cents && cents !== '00' ? ',' + cents : '')), el('span', {}, '€')),
     el('div', { class: 'meta' }, el('span', {}, `${sv.minutes} min`), el('span', {}, 'Pagamento no local')),
-    el('a', { href: '#marcar', class: 'btn btn-primary btn-lg', onclick: () => selectService(sv.id, true) }, 'Marcar o meu corte'));
+    el('a', { href: '#marcar', class: 'btn btn-primary btn-lg', 'data-funnel-open': '' }, 'Marcar o meu corte'));
   card.addEventListener('pointermove', (e) => {
     const b = card.getBoundingClientRect();
     card.style.setProperty('--mx', `${e.clientX - b.left}px`);
@@ -99,27 +99,39 @@ function renderFeature(sv) {
   if ($('#marqueeTrack')) $('#marqueeTrack').append(...set(), ...set(), ...set(), ...set());
 }
 
-// First free slot in the next two weeks, shown in the hero
-async function loadNextSlot() {
+// Free places per day (one request): labels the day buttons and fills "Próxima vaga" in the hero
+async function loadSummary() {
+  if (!state.service) return;
+  let days;
+  try { ({ days } = await api(`/api/availability/summary?service=${state.service.id}&barber=${state.barber}`)); } catch { return; }
+  const byDate = Object.fromEntries(days.map((d) => [d.date, d]));
+  $$('#days .day').forEach((btn) => {
+    const info = byDate[btn.dataset.date];
+    const free = info ? info.free : 0;
+    btn.disabled = !free;
+    btn.classList.toggle('full', !free);
+    let tag = $('.vagas', btn);
+    if (!tag) { tag = el('span', { class: 'vagas' }); btn.append(tag); }
+    tag.textContent = free ? `${free} vaga${free > 1 ? 's' : ''}` : 'cheio';
+  });
+  const first = days.find((d) => d.free);
   const box = $('#nextSlot');
-  if (!box || !state.service) return;
-  const start = CFG.booking.startDate && CFG.booking.startDate > CFG.today ? CFG.booking.startDate : CFG.today;
-  for (let i = 0; i < 14; i++) {
-    const d = addDays(start, i);
-    if (!(CFG.hours[wd(d)] || []).length || CFG.closedDates.includes(d)) continue;
-    try {
-      const { slots } = await api(`/api/availability?service=${state.service.id}&barber=${state.barber}&date=${d}`);
-      if (slots.length) {
-        const x = new Date(d + 'T12:00:00Z');
-        $('#nextSlotText').textContent = `${d === CFG.today ? 'Hoje' : DAYS_SHORT[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MONTHS[x.getUTCMonth()]} · ${slots[0].time}`;
-        box.hidden = false;
-        // Open the booking on the first day that still has free times, unless the visitor already chose a day
-        if (!state.userPicked && !state.time && state.date !== d) pickDate(d);
-        box.onclick = () => { state.userPicked = true; pickDate(d).then(() => { const t = $(`#times .time[data-time="${slots[0].time}"]`); if (t) t.click(); }); };
-        return;
-      }
-    } catch { return; }
+  if (!first) { if (box) box.hidden = true; return; }
+  const x = new Date(first.date + 'T12:00:00Z');
+  if (box) {
+    $('#nextSlotText').textContent = `${first.date === CFG.today ? 'Hoje' : DAYS_SHORT[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MONTHS[x.getUTCMonth()]} · ${first.first}`;
+    box.hidden = false;
+    // One tap: day and time already chosen, the funnel opens on the contact step
+    box.onclick = async () => {
+      state.userPicked = true;
+      await pickDate(first.date);
+      state.time = first.first;
+      openFunnel(3);
+    };
   }
+  // Open on the first day that still has free places, unless the visitor already chose one
+  const current = state.date && byDate[state.date];
+  if (!state.userPicked && !state.time && (!current || !current.free)) pickDate(first.date);
 }
 
 // Floating golden dust in the hero (paused off-screen and with reduced motion)
@@ -193,6 +205,7 @@ function renderOptions() {
   for (let i = 0; addDays(start, i) <= last; i++) {
     const d = addDays(start, i);
     const closed = !(CFG.hours[wd(d)] || []).length || CFG.closedDates.includes(d);
+    if (closed) continue;
     const x = new Date(d + 'T12:00:00Z');
     const btn = el('button', { type: 'button', class: 'day', role: 'radio', 'data-date': d, 'aria-label': fmtDate(d) + (closed ? ' (fechado)' : ''), onclick: () => { state.userPicked = true; pickDate(d); } },
       el('small', {}, d === CFG.today ? 'Hoje' : DAYS_SHORT[x.getUTCDay()]), el('b', {}, String(x.getUTCDate())), el('small', {}, MONTHS[x.getUTCMonth()]));
@@ -221,6 +234,7 @@ async function loadTimes() {
         state.time = s.time;
         $$('#times .time').forEach((t) => { const on = t.dataset.time === s.time; t.classList.toggle('selected', on); t.setAttribute('aria-checked', on); });
         update();
+        setTimeout(() => { if (state.step === 2 && state.time === s.time) goTo(3); }, 260);
       },
     }, s.time)));
   } catch (e) { box.replaceChildren(el('p', { class: 'empty' }, e.message)); }
@@ -231,12 +245,17 @@ function goTo(step) {
   $$('.step-pane').forEach((p) => p.classList.toggle('active', Number(p.dataset.step) === step));
   $$('.progress span').forEach((s, i) => s.classList.toggle('on', i <= step));
   $('#wizardNav').style.display = step === 4 ? 'none' : 'flex';
-  $('#backBtn').style.visibility = step === firstStep() ? 'hidden' : 'visible';
+  $('#backBtn').style.visibility = step === firstStep() || step === 4 ? 'hidden' : 'visible';
   $('#nextBtn').textContent = step === 3 ? 'Confirmar marcação' : 'Continuar';
+  const visible = [0, 1, 2, 3].filter((i) => !skipped.has(i));
+  const pos = visible.indexOf(step);
+  $('#funnelStep').textContent = pos >= 0 ? `Passo ${pos + 1} de ${visible.length}` : 'Feito';
+  $('#funnelTitle').textContent = ['Serviço', 'Barbeiro', 'Dia e hora', 'Os seus dados', 'Marcação confirmada'][step];
   hideError();
   if (step === 2) {
     if (!state.date) { const first = $('#days .day:not([disabled])'); if (first) pickDate(first.dataset.date); }
     else loadTimes();
+    const sel = $('#days .day.selected'); if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
   if (step === 3) setTimeout(() => $('#fName').focus(), 50);
   update();
@@ -250,11 +269,17 @@ function canContinue() {
 }
 function update() {
   const s = state.service;
-  $('#sumService').textContent = s ? s.name : '—';
-  $('#sumBarber').textContent = state.barber === 'any' ? 'Qualquer barbeiro' : (CFG.barbers.find((b) => b.id === state.barber) || {}).name || '—';
-  $('#sumWhen').textContent = state.date ? `${fmtDate(state.date)}${state.time ? ' às ' + state.time : ''}` : '—';
-  $('#sumDuration').textContent = s ? `${s.minutes} min` : '—';
-  $('#sumPrice').textContent = s ? eur(s.price) : '—';
+  const set = (id, v) => { const n = $(id); if (n) n.textContent = v; };
+  set('#sumService', s ? s.name : '—');
+  set('#sumBarber', state.barber === 'any' ? 'Qualquer barbeiro' : (CFG.barbers.find((b) => b.id === state.barber) || {}).name || '—');
+  set('#sumWhen', state.date ? `${fmtDate(state.date)}${state.time ? ' às ' + state.time : ''}` : '—');
+  set('#sumDuration', s ? `${s.minutes} min` : '—');
+  set('#sumPrice', s ? eur(s.price) : '—');
+  const fs = $('#funnelSummary');
+  if (fs) {
+    const parts = [s ? `${s.name} · ${eur(s.price)}` : null, s ? `${s.minutes} min` : null, state.date ? fmtDate(state.date) + (state.time ? ' · ' + state.time : '') : null].filter(Boolean);
+    fs.replaceChildren(...parts.map((t, i) => el('span', { class: i === 2 && state.time ? 'hl' : '' }, t)));
+  }
   $('#nextBtn').disabled = !canContinue();
 }
 function showError(msg) { const a = $('#bookingError'); a.textContent = msg; a.classList.add('show'); }
@@ -274,9 +299,9 @@ async function submitBooking() {
     });
     $('#successText').textContent = `${booking.service} com ${booking.barber} · ${fmtDate(booking.date)} às ${booking.time}`;
     $('#successCode').textContent = booking.code;
-    $('#sumBarber').textContent = booking.barber;
     f.reset();
     goTo(4);
+    loadSummary();
   } catch (e) {
     showError(e.message);
     if (/ocupado/.test(e.message)) { state.time = null; setTimeout(() => goTo(2), 1200); }
@@ -307,11 +332,40 @@ async function lookup(e) {
   } catch (err) { $('#lookupError').textContent = err.message; $('#lookupError').classList.add('show'); }
 }
 
+// ---------- Funnel overlay ----------
+let lastFocus = null;
+function openFunnel(step) {
+  const f = $('#funnel');
+  if (!f.hidden && step == null) return;
+  lastFocus = document.activeElement;
+  f.hidden = false;
+  document.body.classList.add('funnel-open');
+  $('#nav').classList.remove('open');
+  if (step != null) goTo(step);
+  else if (state.step === 4 || state.step < firstStep()) { state.time = null; goTo(firstStep()); }
+  else goTo(state.step);
+  requestAnimationFrame(() => f.classList.add('show'));
+  setTimeout(() => { const t = state.step === 3 ? $('#fName') : $('.funnel-top [data-funnel-close]'); if (t) t.focus({ preventScroll: true }); }, 60);
+  if (location.hash !== '#marcar') history.replaceState(null, '', '#marcar');
+}
+function closeFunnel() {
+  const f = $('#funnel');
+  if (f.hidden) return;
+  f.classList.remove('show');
+  document.body.classList.remove('funnel-open');
+  setTimeout(() => { f.hidden = true; }, 220);
+  if (location.hash === '#marcar') history.replaceState(null, '', location.pathname + location.search);
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+
 // ---------- Init ----------
 function initUi() {
   $('#menuBtn').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
   $$('#nav a').forEach((a) => a.addEventListener('click', () => $('#nav').classList.remove('open')));
   document.addEventListener('click', (e) => {
+    const fo = e.target.closest('[data-funnel-open], a[href="#marcar"]');
+    if (fo) { e.preventDefault(); openFunnel(); return; }
+    if (e.target.closest('[data-funnel-close]')) { e.preventDefault(); closeFunnel(); return; }
     const open = e.target.closest('[data-open]');
     if (open) { e.preventDefault(); $('#' + open.dataset.open).showModal(); }
     if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
@@ -319,7 +373,14 @@ function initUi() {
   });
   $('#backBtn').addEventListener('click', () => goTo(prevStep(state.step)));
   $('#nextBtn').addEventListener('click', () => (state.step === 3 ? submitBooking() : goTo(nextStep(state.step))));
-  $('#newBooking').addEventListener('click', () => { Object.assign(state, { time: null }); goTo(firstStep()); });
+  $('#newBooking').addEventListener('click', () => { Object.assign(state, { time: null, userPicked: false }); goTo(firstStep()); loadSummary(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#funnel').hidden && !document.querySelector('dialog[open]')) closeFunnel(); });
+  addEventListener('hashchange', () => { if (location.hash === '#marcar') openFunnel(); });
+  const chips = $('#heroChips');
+  if (chips && CFG.services.length === 1) {
+    const sv = CFG.services[0];
+    chips.append(...[sv.name, eur(sv.price), `${sv.minutes} min`, 'Pagamento no local'].map((t) => el('span', {}, t)));
+  }
   $('#lookupForm').addEventListener('submit', lookup);
   const io = new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && (x.target.classList.add('in'), io.unobserve(x.target))), { threshold: .12 });
   $$('.reveal').forEach((n) => { if (n.getBoundingClientRect().top < innerHeight) n.classList.add('in'); io.observe(n); });
@@ -337,7 +398,8 @@ function initUi() {
     renderOptions();
     initUi();
     goTo(firstStep());
-    loadNextSlot();
+    await loadSummary();
+    if (location.hash === '#marcar') openFunnel();
   } catch (e) {
     document.body.prepend(el('div', { class: 'alert error show', style: 'margin:16px' }, 'Não foi possível carregar o site. Tente recarregar a página.'));
   }
