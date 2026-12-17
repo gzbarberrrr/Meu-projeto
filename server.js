@@ -134,6 +134,9 @@ function freeSlots(date, service, barberId) {
   const starts = [];
   if (CONFIG.slots) (CONFIG.slots[String(weekday(date))] || []).forEach((t) => starts.push(toMin(t)));
   else for (const [open, close] of ranges) for (let s = toMin(open); s + service.minutes <= toMin(close); s += step) starts.push(s);
+  // One-off extra start times for a given date (config "extraSlots": { "AAAA-MM-DD": ["10:00"] })
+  ((CONFIG.extraSlots || {})[date] || []).forEach((t) => { if (!starts.includes(toMin(t))) starts.push(toMin(t)); });
+  starts.sort((a, b) => a - b);
   {
     for (const s of starts) {
       if (s < earliest) continue;

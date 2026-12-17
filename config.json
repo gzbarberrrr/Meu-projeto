@@ -99,6 +99,9 @@
       "phone": "915670736"
     }
   ],
+  "extraSlots": {
+    "2026-12-18": ["10:00", "10:45"]
+  },
   "promos": [
     { "code": "GZBRB7", "price": 5, "from": "2026-12-15", "to": "2026-12-24", "maxUses": 5, "services": ["corte"] }
   ],
