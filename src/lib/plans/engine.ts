@@ -1,5 +1,5 @@
 import { planRules as R } from "@/config/plan-rules";
-import { addDays } from "@/lib/dates";
+import { addDays, daysBetween } from "@/lib/dates";
 
 export type MealType = "breakfast" | "morning_snack" | "lunch" | "afternoon_snack" | "dinner";
 
@@ -99,10 +99,34 @@ export function scoreRecipe(r: EngineRecipe, p: EngineProfile, meal: MealType): 
   return s;
 }
 
-function candidates(pool: EngineRecipe[], meal: MealType, p: EngineProfile, used: Map<string, number>, k: number, seed: string) {
-  return pool
-    .filter((r) => r.mealTypes.includes(meal) && (used.get(r.id) ?? 0) < R.maxRepeatsPerWeek)
-    .map((r) => ({ r, score: scoreRecipe(r, p, meal) - (used.get(r.id) ?? 0) * 0.75, tie: stableHash(`${seed}:${meal}:${r.id}`) }))
+/** Histórico: id da receita → último dia em que entrou no plano (AAAA-MM-DD). */
+export type RecipeHistory = Map<string, string>;
+
+function candidates(
+  pool: EngineRecipe[],
+  meal: MealType,
+  p: EngineProfile,
+  used: Map<string, number>,
+  k: number,
+  seed: string,
+  date: string,
+  history: RecipeHistory,
+) {
+  const window = R.noRepeatDays[meal] ?? 7;
+  const since = (r: EngineRecipe) => {
+    const last = history.get(r.id);
+    return last && last <= date ? daysBetween(last, date) : Infinity;
+  };
+  const forMeal = pool.filter((r) => r.mealTypes.includes(meal) && (used.get(r.id) ?? 0) < R.maxRepeatsPerWeek);
+  const fresh = forMeal.filter((r) => since(r) >= window);
+  // Nunca repetir dentro da janela; só se faltarem opções é que volta às mais antigas, com penalização.
+  const list = fresh.length >= R.minFreshCandidates ? fresh : forMeal;
+  return list
+    .map((r) => {
+      const d = since(r);
+      const recency = d >= window ? 0 : ((window - d) / window) * 4;
+      return { r, score: scoreRecipe(r, p, meal) - (used.get(r.id) ?? 0) * 0.75 - recency, tie: stableHash(`${seed}:${meal}:${r.id}`) };
+    })
     .sort((a, b) => b.score - a.score || a.tie - b.tie)
     .slice(0, k);
 }
@@ -114,11 +138,13 @@ export function planDay(
   target: { kcal: number; proteinG: number },
   used: Map<string, number>,
   seed: string,
+  date = "",
+  history: RecipeHistory = new Map(),
 ): Omit<DayMeals, "date"> {
   type C = { r: EngineRecipe; score: number };
-  const mains = R.mainMeals.map((m) => ({ meal: m as MealType, list: candidates(pool, m, p, used, R.candidatesPerMeal, seed) as C[] })).filter((x) => x.list.length);
+  const mains = R.mainMeals.map((m) => ({ meal: m as MealType, list: candidates(pool, m, p, used, R.candidatesPerMeal, seed, date, history) as C[] })).filter((x) => x.list.length);
   const snackOptions: { meal: MealType; c: C }[] = R.snacks.flatMap((m) =>
-    (candidates(pool, m, p, used, R.candidatesPerSnack, seed) as C[]).map((c) => ({ meal: m as MealType, c })),
+    (candidates(pool, m, p, used, R.candidatesPerSnack, seed, date, history) as C[]).map((c) => ({ meal: m as MealType, c })),
   );
   // Combinações de lanches: nenhum, 1, ou 2 (um de manhã e um à tarde, ou dois diferentes à tarde se não houver da manhã).
   const snackCombos: { meal: MealType; c: C }[][] = [[]];
@@ -167,20 +193,28 @@ export function planDay(
   };
 }
 
-/** 4. Semana completa: varia (a mesma receita no máximo 2 vezes) e é determinística. */
+/**
+ * 4. Semana completa: varia (sem repetir almoços e jantares durante 14 dias, pequenos-almoços durante 6)
+ * e é determinística. `history` traz o que entrou nos planos das semanas anteriores, para a variedade
+ * continuar de semana para semana.
+ */
 export function planWeekMeals(
   recipes: EngineRecipe[],
   p: EngineProfile,
   target: { kcal: number; proteinG: number },
   dates: string[],
   seed: string,
-  alreadyUsed: Map<string, number> = new Map(),
+  history: RecipeHistory = new Map(),
 ): DayMeals[] {
   const pool = eligibleRecipes(recipes, p);
-  const used = new Map(alreadyUsed);
+  const used = new Map<string, number>();
+  const last: RecipeHistory = new Map(history);
   return dates.map((date) => {
-    const day = planDay(pool, p, target, used, `${seed}:${date}`);
-    for (const m of day.meals) used.set(m.recipeId, (used.get(m.recipeId) ?? 0) + 1);
+    const day = planDay(pool, p, target, used, `${seed}:${date}`, date, last);
+    for (const m of day.meals) {
+      used.set(m.recipeId, (used.get(m.recipeId) ?? 0) + 1);
+      last.set(m.recipeId, date);
+    }
     return { date, ...day };
   });
 }
@@ -194,6 +228,7 @@ export function swapAlternatives(
   usedThisWeek: Map<string, number>,
   excludeIds: string[] = [],
   limit = 3,
+  recentIds: Set<string> = new Set(),
 ): EngineRecipe[] {
   const pool = eligibleRecipes(recipes, p);
   return pool
@@ -206,12 +241,17 @@ export function swapAlternatives(
         Math.abs(r.kcal - current.kcal) <= current.kcal * 0.15 &&
         r.proteinG >= current.proteinG * 0.8,
     )
-    .sort((a, b) => Math.abs(a.kcal - current.kcal) - Math.abs(b.kcal - current.kcal) || scoreRecipe(b, p, meal) - scoreRecipe(a, p, meal) || a.slug.localeCompare(b.slug))
+    .sort((a, b) => Number(recentIds.has(a.id)) - Number(recentIds.has(b.id)) || Math.abs(a.kcal - current.kcal) - Math.abs(b.kcal - current.kcal) || scoreRecipe(b, p, meal) - scoreRecipe(a, p, meal) || a.slug.localeCompare(b.slug))
     .slice(0, limit);
 }
 
 /** 5. Treinos da semana: força 2–3×, caminhada todos os dias, mobilidade 2×, adaptado às limitações. */
-export function planWeekWorkouts(workouts: EngineWorkout[], p: EngineProfile, weekStart: string, seed: string) {
+export function planWeekWorkouts(workouts: EngineWorkout[], p: EngineProfile, weekStart: string, seed: string, history: Map<string, string> = new Map()) {
+  // Treinos feitos ou planeados há pouco tempo vão para o fim da fila: a semana não repete a anterior.
+  const recent = (w: EngineWorkout) => {
+    const last = history.get(w.id);
+    return last && daysBetween(last, weekStart) < R.workoutNoRepeatDays ? 1 : 0;
+  };
   const W = R.workouts;
   const levels = W.levels[p.strengthExperience ?? "never"] ?? W.levels.never;
   const fits = (w: EngineWorkout) => w.unsuitableFor.every((l) => !p.limitations.includes(l));
@@ -221,7 +261,7 @@ export function planWeekWorkouts(workouts: EngineWorkout[], p: EngineProfile, we
       .sort((a, b) => {
         const pa = preferMinutes.indexOf(a.durationMinutes);
         const pb = preferMinutes.indexOf(b.durationMinutes);
-        return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || levels.indexOf(b.level) - levels.indexOf(a.level) || stableHash(`${seed}:${a.id}`) - stableHash(`${seed}:${b.id}`);
+        return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || recent(a) - recent(b) || levels.indexOf(b.level) - levels.indexOf(a.level) || stableHash(`${seed}:${a.id}`) - stableHash(`${seed}:${b.id}`);
       });
 
   const strength = byCat("strength", [20, 30, 10]);

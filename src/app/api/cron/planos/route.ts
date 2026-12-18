@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { createServiceClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
-import { hourIn, todayIn, weekday } from "@/lib/dates";
+import { addDays, hourIn, todayIn, weekday } from "@/lib/dates";
 import { generateWeekPlan } from "@/server/plans/generate";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,12 @@ function authorized(request: NextRequest) {
   return Boolean(secret) && given.length === expected.length && timingSafeEqual(Buffer.from(given), Buffer.from(expected));
 }
 
-/** De hora a hora: gera o plano de quem acabou de entrar na segunda-feira (00:00 no fuso dela). */
+/**
+ * De hora a hora, para quem acabou de entrar num novo dia (00:00 no fuso dela):
+ * - garante que o plano da semana existe (todos os dias, para nunca abrir a app sem plano);
+ * - ao domingo, prepara já a semana seguinte, com receitas e treinos diferentes das últimas semanas,
+ *   para a lista de compras estar pronta antes de segunda-feira.
+ */
 export async function GET(request: NextRequest) {
   if (!authorized(request)) return NextResponse.json({ error: "não autorizado" }, { status: 401 });
   if (!isSupabaseConfigured()) return NextResponse.json({ skipped: "sem base de dados" });
@@ -30,14 +35,17 @@ export async function GET(request: NextRequest) {
   for (const p of profiles ?? []) {
     const tz = p.timezone || "Europe/Lisbon";
     const today = todayIn(tz, now);
-    if (weekday(today) !== 1 || hourIn(tz, now) !== 0) continue;
+    if (hourIn(tz, now) !== 0) continue;
     result.checked++;
     if (!active.has(p.id)) continue;
-    try {
-      const r = await generateWeekPlan(p.id, { date: today, db });
-      if (r.status === "created") result.generated++;
-    } catch {
-      result.errors++;
+    const days = weekday(today) === 0 ? [today, addDays(today, 1)] : [today];
+    for (const date of days) {
+      try {
+        const r = await generateWeekPlan(p.id, { date, db });
+        if (r.status === "created") result.generated++;
+      } catch {
+        result.errors++;
+      }
     }
   }
   return NextResponse.json(result);

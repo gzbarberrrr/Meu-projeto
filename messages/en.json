@@ -1102,7 +1102,13 @@
     "mainSymptomNone": "None in particular",
     "mainSymptomHint": "Your plan gives priority to recipes and sessions that help with this symptom.",
     "weeklyEmail": "Get the Sunday report by email",
-    "exportPdf": "Download my data (PDF)"
+    "exportPdf": "Download my data (PDF)",
+    "people": {
+      "title": "The people behind NutriPhase",
+      "nutritionist": "Reviews the recipes, plans and advice before they reach you.",
+      "contactText": "Something not right, or have a question? Write to us. A person from the team replies, not the AI.",
+      "contactCta": "Write to the team"
+    }
   },
   "Deleted": {
     "title": "Your account has been deleted",
@@ -1590,7 +1596,30 @@
     "aiUnknown": "No spending data.",
     "empty": "No data in this period.",
     "count": "Number",
-    "share": "Percentage"
+    "share": "Percentage",
+    "content": {
+      "link": "Recipes and workouts to review",
+      "title": "Recipes and workouts",
+      "back": "Back to the panel",
+      "intro": "The library comes in as a draft. Members only see it after the nutritionist has reviewed it and you publish it here.",
+      "empty": "No database connected.",
+      "recipes": "Recipes: {drafts} to review · {published} published",
+      "workouts": "Workouts: {drafts} to review · {published} published",
+      "publishTitle": "Publish after review",
+      "publishText": "Confirm that the nutritionist has reviewed the values, labels and steps. Her name and the date are recorded.",
+      "reviewer": "Nutritionist's name and registration number",
+      "confirm": "I confirm the nutritionist has reviewed these recipes and workouts.",
+      "publish": "Publish",
+      "done": "Published: {recipes} recipes and {workouts} workouts.",
+      "draftsTitle": "Recipes to review",
+      "macros": "{kcal} kcal · {protein} g protein",
+      "error": {
+        "name": "Enter the name of the reviewer.",
+        "confirm": "Please confirm the review.",
+        "forbidden": "Only administrators can publish.",
+        "failed": "Could not publish. Please try again."
+      }
+    }
   },
   "DataExport": {
     "title": "My data at NutriPhase",
@@ -1627,5 +1656,20 @@
       "notification_log": "Notifications sent",
       "other": "Other data"
     }
+  },
+  "Household": {
+    "question": "How many people do you cook lunch and dinner for?",
+    "less": "One person fewer",
+    "more": "One more person",
+    "people": "{count, plural, one {# person} other {# people}}",
+    "hint": "The shopping list for lunch and dinner already has quantities for the whole household. Breakfast and snacks stay just yours.",
+    "error": "Couldn't save. Please try again.",
+    "scalerLabel": "Quantities for how many people",
+    "cookFor": "Cook for",
+    "scaledNote": "Quantities are rounded to easy measures. Your portion is still an equal share.",
+    "dinnerTitle": "Tonight's dinner",
+    "dinnerMeta": "{minutes} minutes · for {count, plural, one {# person} other {# people}}",
+    "dinnerCta": "See the recipe",
+    "listCta": "Shopping list"
   }
 }

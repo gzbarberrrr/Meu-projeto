@@ -3,7 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, Clock, Users } from "lucide-react";
 import { Link, redirect } from "@/i18n/navigation";
 import { Card } from "@/components/ui/card";
-import { formatDecimal, formatNumber } from "@/lib/format";
+import { formatNumber } from "@/lib/format";
+import { PortionScaler } from "@/components/eat/portion-scaler";
 import { getAppProfile } from "@/server/app/profile";
 import { getRecipe } from "@/server/plans/pages";
 import type { Locale } from "@/i18n/routing";
@@ -66,14 +67,13 @@ export default async function RecipePage({ params }: { params: Promise<{ locale:
           <h2 id="ing" className="text-2xl font-semibold">
             {t("ingredients")}
           </h2>
-          <ul className="flex flex-col divide-y divide-border rounded-2xl border border-border bg-surface">
-            {recipe.ingredients.map((i, idx) => (
-              <li key={idx} className="flex justify-between gap-4 px-4 py-3">
-                <span>{i.name}</span>
-                <span className="text-muted">{i.quantity == null ? ts("toTaste") : `${formatDecimal(i.quantity, loc)}${i.unit ? ` ${unit(i.unit)}` : ""}`}</span>
-              </li>
-            ))}
-          </ul>
+          <PortionScaler
+            ingredients={recipe.ingredients}
+            baseServings={recipe.servings}
+            initialPeople={profile!.household_size ?? 1}
+            scalable={recipe.familyMeal}
+            unitLabels={Object.fromEntries(["un", "tbsp", "tsp"].map((u) => [u, unit(u)]))}
+          />
         </section>
 
         <section aria-labelledby="steps" className="flex flex-col gap-3">

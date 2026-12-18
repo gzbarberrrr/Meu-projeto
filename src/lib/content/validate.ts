@@ -22,6 +22,8 @@ const steps = z.array(text).min(1);
 const localizedSteps = z.object({ "pt-PT": steps, "pt-BR": steps, en: steps.optional(), fr: steps.optional(), it: steps.optional(), es: steps.optional() });
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug inválido (minúsculas, números e hífens)");
 const url = z.string().url().startsWith("https://", "o endereço tem de começar por https://");
+/** Imagem: endereço https ou ficheiro da própria app (pasta public/conteudo). */
+const image = z.union([url, z.string().regex(/^\/conteudo\/[a-z]+\/[a-z0-9-]+\.(svg|webp|jpg|png)$/, "imagem inválida")]);
 
 const ingredient = z.object({
   position: z.number().int().min(1),
@@ -51,7 +53,7 @@ export const recipeSchema = z.object({
   benefits: z.array(z.enum(BENEFITS)).default([]),
   helps_symptoms: z.array(z.enum(SYMPTOMS)).default([]),
   regions: z.array(z.enum(["PT", "BR"])).min(1).default(["PT", "BR"]),
-  image_url: url.nullable().default(null),
+  image_url: image.nullable().default(null),
   reviewed_by: z.string().trim().min(1).nullable().default(null),
   ingredients: z.array(ingredient).min(1),
 });
@@ -63,7 +65,7 @@ export const exerciseSchema = z.object({
   easier_version: localized.nullable().default(null),
   harder_version: localized.nullable().default(null),
   video_url: url.nullable().default(null),
-  image_url: url.nullable().default(null),
+  image_url: image.nullable().default(null),
   unsuitable_for: z.array(z.enum(LIMITS)).default([]),
 });
 
@@ -76,7 +78,7 @@ export const workoutSchema = z.object({
   duration_minutes: z.union([z.literal(5), z.literal(10), z.literal(20), z.literal(30)]),
   low_energy_friendly: z.boolean().default(false),
   unsuitable_for: z.array(z.enum(LIMITS)).default([]),
-  image_url: url.nullable().default(null),
+  image_url: image.nullable().default(null),
   exercises: z
     .array(
       z

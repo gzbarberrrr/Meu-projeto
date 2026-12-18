@@ -1102,7 +1102,13 @@
     "mainSymptomNone": "Aucun en particulier",
     "mainSymptomHint": "Votre programme donne la priorité aux recettes et aux séances qui aident pour ce symptôme.",
     "weeklyEmail": "Recevoir le bilan du dimanche par e-mail",
-    "exportPdf": "Télécharger mes données (PDF)"
+    "exportPdf": "Télécharger mes données (PDF)",
+    "people": {
+      "title": "Les personnes derrière NutriPhase",
+      "nutritionist": "Relit les recettes, les programmes et les conseils avant qu'ils ne vous parviennent.",
+      "contactText": "Quelque chose ne va pas, ou vous avez une question ? Écrivez-nous. C'est une personne de l'équipe qui répond, pas l'IA.",
+      "contactCta": "Écrire à l'équipe"
+    }
   },
   "Deleted": {
     "title": "Votre compte a été supprimé",
@@ -1590,7 +1596,30 @@
     "aiUnknown": "Pas de données de dépenses.",
     "empty": "Pas de données sur cette période.",
     "count": "Nombre",
-    "share": "Pourcentage"
+    "share": "Pourcentage",
+    "content": {
+      "link": "Recettes et séances à relire",
+      "title": "Recettes et séances",
+      "back": "Retour au tableau",
+      "intro": "La bibliothèque arrive en brouillon. Elle n'est visible qu'après relecture par la nutritionniste et publication ici.",
+      "empty": "Aucune base de données connectée.",
+      "recipes": "Recettes : {drafts} à relire · {published} publiées",
+      "workouts": "Séances : {drafts} à relire · {published} publiées",
+      "publishTitle": "Publier après relecture",
+      "publishText": "Confirmez que la nutritionniste a relu les valeurs, les étiquettes et les étapes. Son nom et la date sont enregistrés.",
+      "reviewer": "Nom et numéro d'inscription de la nutritionniste",
+      "confirm": "Je confirme que la nutritionniste a relu ces recettes et ces séances.",
+      "publish": "Publier",
+      "done": "Publié : {recipes} recettes et {workouts} séances.",
+      "draftsTitle": "Recettes à relire",
+      "macros": "{kcal} kcal · {protein} g de protéines",
+      "error": {
+        "name": "Indiquez le nom de la personne qui a relu.",
+        "confirm": "Il manque la confirmation de relecture.",
+        "forbidden": "Seule l'administration peut publier.",
+        "failed": "Publication impossible. Réessayez."
+      }
+    }
   },
   "DataExport": {
     "title": "Mes données chez NutriPhase",
@@ -1627,5 +1656,20 @@
       "notification_log": "Notifications envoyées",
       "other": "Autres données"
     }
+  },
+  "Household": {
+    "question": "Pour combien de personnes cuisinez-vous le midi et le soir ?",
+    "less": "Une personne de moins",
+    "more": "Une personne de plus",
+    "people": "{count, plural, one {# personne} other {# personnes}}",
+    "hint": "La liste de courses du déjeuner et du dîner est déjà calculée pour tout le foyer. Le petit-déjeuner et les collations restent pour vous seule.",
+    "error": "Impossible d'enregistrer. Réessayez.",
+    "scalerLabel": "Quantités pour combien de personnes",
+    "cookFor": "Cuisiner pour",
+    "scaledNote": "Les quantités sont arrondies à des mesures simples. Votre portion reste une part égale aux autres.",
+    "dinnerTitle": "Le dîner de ce soir",
+    "dinnerMeta": "{minutes} minutes · pour {count, plural, one {# personne} other {# personnes}}",
+    "dinnerCta": "Voir la recette",
+    "listCta": "Liste de courses"
   }
 }

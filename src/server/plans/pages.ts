@@ -15,19 +15,24 @@ const steps = (v: unknown, locale: Locale): string[] => {
 };
 
 /** Lista de compras das refeições ainda por fazer, de `from` a `to` (a semana dela). */
-export const getShoppingList = cache(async (userId: string, from: string, to: string, locale: Locale, region: "PT" | "BR") => {
+/** Refeições que se fazem para a casa toda; as outras (pequeno-almoço, lanches) são só dela. */
+export const FAMILY_MEALS = new Set(["lunch", "dinner"]);
+
+export const getShoppingList = cache(async (userId: string, from: string, to: string, locale: Locale, region: "PT" | "BR", household = 1) => {
   const supabase = await createClient();
+  const people = Math.min(8, Math.max(1, Math.round(household)));
   const { data: plans } = await supabase
     .from("meal_plans")
-    .select("recipe_id, recipe:recipes (servings)")
+    .select("recipe_id, meal_type, recipe:recipes (servings)")
     .eq("user_id", userId)
     .eq("done", false)
     .gte("day", from)
     .lte("day", to);
   const times = new Map<string, number>();
   const servings = new Map<string, number>();
-  for (const p of (plans ?? []) as unknown as { recipe_id: string; recipe: { servings: number } | null }[]) {
-    times.set(p.recipe_id, (times.get(p.recipe_id) ?? 0) + 1);
+  for (const p of (plans ?? []) as unknown as { recipe_id: string; meal_type: string; recipe: { servings: number } | null }[]) {
+    // Cada vez que a receita aparece = uma dose por pessoa à mesa.
+    times.set(p.recipe_id, (times.get(p.recipe_id) ?? 0) + (FAMILY_MEALS.has(p.meal_type) ? people : 1));
     servings.set(p.recipe_id, p.recipe?.servings ?? 1);
   }
   if (!times.size) return { sections: [], meals: 0 };
@@ -44,7 +49,7 @@ export const getShoppingList = cache(async (userId: string, from: string, to: st
     region: r.region as "PT" | "BR" | null,
     section: r.supermarket_section,
   }));
-  const meals = [...times.values()].reduce((a, b) => a + b, 0);
+  const meals = (plans ?? []).length;
   return { sections: buildShoppingList(ingredients, times, servings, region, locale), meals };
 });
 
@@ -62,6 +67,8 @@ export interface RecipeDetail {
   fiberG: number;
   prepMinutes: number;
   servings: number;
+  /** Almoço ou jantar: dá para fazer para a família. */
+  familyMeal: boolean;
   benefits: string[];
   imageUrl: string | null;
   ingredients: { name: string; quantity: number | null; unit: string | null }[];
@@ -72,7 +79,7 @@ export const getRecipe = cache(async (slug: string, locale: Locale, region: "PT"
   const supabase = await createClient();
   const { data: r } = await supabase
     .from("recipes")
-    .select("id, slug, title, summary, portions, instructions, kcal, protein_g, carbs_g, fat_g, fiber_g, prep_minutes, servings, benefits, image_url, regions")
+    .select("id, slug, title, summary, portions, instructions, kcal, protein_g, carbs_g, fat_g, fiber_g, prep_minutes, servings, meal_types, benefits, image_url, regions")
     .eq("slug", slug)
     .eq("published", true)
     .eq("is_sample", false)
@@ -108,6 +115,7 @@ export const getRecipe = cache(async (slug: string, locale: Locale, region: "PT"
     fiberG: Number(r.fiber_g),
     prepMinutes: r.prep_minutes,
     servings: r.servings,
+    familyMeal: ((r.meal_types ?? []) as string[]).some((m) => FAMILY_MEALS.has(m)),
     benefits: r.benefits ?? [],
     imageUrl: r.image_url,
     ingredients,

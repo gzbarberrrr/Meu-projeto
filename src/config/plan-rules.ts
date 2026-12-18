@@ -7,8 +7,17 @@ export const planRules = {
   kcalTolerance: 0.05,
   /** A proteína do dia tem de chegar a esta fração da meta. */
   proteinMinFraction: 0.95,
-  /** A mesma receita no máximo N vezes por semana. */
+  /** A mesma receita no máximo N vezes por semana (limite absoluto, só usado quando faltam opções). */
   maxRepeatsPerWeek: 2,
+  /**
+   * Dias sem repetir a mesma receita, por refeição. O motor guarda o histórico das últimas semanas,
+   * por isso a variedade continua de uma semana para a outra. Só repete se não houver alternativas.
+   */
+  noRepeatDays: { breakfast: 6, morning_snack: 3, lunch: 14, afternoon_snack: 3, dinner: 14 } as Record<string, number>,
+  /** Abaixo deste número de opções novas, aceita receitas já usadas (as mais antigas primeiro). */
+  minFreshCandidates: 3,
+  /** Treinos: não repetir o mesmo treino de força ou mobilidade durante estes dias, se houver outro. */
+  workoutNoRepeatDays: 10,
   /** Refeições principais (sempre) e lanches (0 a 2, para acertar a meta): 3 a 5 refeições por dia. */
   mainMeals: ["breakfast", "lunch", "dinner"] as const,
   snacks: ["morning_snack", "afternoon_snack"] as const,

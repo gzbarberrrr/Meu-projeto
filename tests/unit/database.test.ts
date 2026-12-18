@@ -312,6 +312,9 @@ describe("RLS: cada utilizadora só vê os seus dados", () => {
       const me = (await tx.query<{ hide_weight: boolean; onboarding_completed_at: string | null }>("select hide_weight, onboarding_completed_at from public.profiles where id = $1", [ANA])).rows[0];
       expect(me.hide_weight).toBe(true);
       expect(me.onboarding_completed_at).toBeTruthy();
+      // Pessoas da casa: 1 a 8, editável por ela.
+      await tx.query("update public.profiles set household_size = 4 where id = $1", [ANA]);
+      await expectDenied(tx, "update public.profiles set household_size = 9 where id = $1", [ANA], /check/);
       // A função só mexe no perfil de quem a chama.
       expect((await tx.query("select 1 from public.profiles where id = $1", [BIA])).rows).toHaveLength(0);
     });
@@ -505,4 +508,25 @@ describe("Fase 6: retenção e crescimento", () => {
     });
     await as(ANA, async (tx) => expectDenied(tx, "select * from public.admin_retention(8)", [], /permission denied/), "admin");
   });
+
+  it("biblioteca: entra como rascunho, pode correr duas vezes e publica-se depois da revisão", async () => {
+    const sql = readFileSync(path.join(root, "supabase/conteudo/biblioteca.sql"), "utf8");
+    await db.exec(sql);
+    await db.exec(sql);
+    const count = async (q: string) => Number((await db.query<{ n: number }>(q)).rows[0].n);
+    expect(await count("select count(*)::int n from public.recipes where not is_sample")).toBeGreaterThanOrEqual(120);
+    expect(await count("select count(*)::int n from public.recipes where not is_sample and published")).toBe(0);
+    expect(await count("select count(*)::int n from public.workouts where not is_sample")).toBeGreaterThanOrEqual(40);
+    expect(await count("select count(*)::int n from public.recipes r where not is_sample and not exists (select 1 from public.recipe_ingredients i where i.recipe_id = r.id)")).toBe(0);
+    expect(await count("select count(*)::int n from public.workouts w where not is_sample and not exists (select 1 from public.workout_exercises e where e.workout_id = w.id)")).toBe(0);
+    // Rascunhos não aparecem a quem usa a app.
+    expect(await as(ANA, async (tx) => (await tx.query("select id from public.recipes where not is_sample")).rows.length)).toBe(0);
+    await asServer(async (tx) => {
+      await tx.query("update public.recipes set published = true, reviewed_by = 'Nutricionista', reviewed_at = now() where not is_sample");
+      await tx.query("update public.workouts set reviewed_at = now() where not is_sample");
+      await tx.query("update public.workouts set published = true where not is_sample");
+      expect(Number((await tx.query<{ n: number }>("select count(*)::int n from public.workouts where published and not is_sample")).rows[0].n)).toBeGreaterThanOrEqual(40);
+    });
+  });
 });
+

@@ -60,6 +60,7 @@ const PROFILE: AppProfile = {
   strength_experience: "never",
   hide_calories: false,
   hide_weight: false,
+  household_size: 1,
   ai_enabled: true,
   reminders: {},
   weekly_email: true,

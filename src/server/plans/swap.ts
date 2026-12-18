@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "@/lib/supabase/server";
+import { addDays } from "@/lib/dates";
 import { swapAlternatives, type EngineRecipe, type EngineWorkout, type MealType } from "@/lib/plans/engine";
 import { loadEngineContent } from "./content";
 import { PROFILE_FOR_ENGINE, toEngineProfile } from "./generate";
@@ -21,14 +22,16 @@ export async function mealSwapContext(userId: string, mealPlanId: number, db: Su
   const [{ data: profile }, content, { data: week }] = await Promise.all([
     db.from("profiles").select(PROFILE_FOR_ENGINE).eq("id", userId).maybeSingle(),
     loadEngineContent(db),
-    db.from("meal_plans").select("recipe_id, day").eq("user_id", userId).eq("week_start", row.week_start),
+    db.from("meal_plans").select("recipe_id, day, week_start").eq("user_id", userId).gte("day", addDays(row.day, -14)).lte("day", addDays(row.day, 7)),
   ]);
   if (!profile) return null;
   const used = new Map<string, number>();
-  for (const m of week ?? []) used.set(m.recipe_id, (used.get(m.recipe_id) ?? 0) + 1);
+  for (const m of (week ?? []).filter((x) => x.week_start === row.week_start)) used.set(m.recipe_id, (used.get(m.recipe_id) ?? 0) + 1);
+  // Receitas das últimas 2 semanas (e das próximas do plano) aparecem por último nas trocas.
+  const recent = new Set((week ?? []).map((m) => m.recipe_id));
   const sameDay = (week ?? []).filter((m) => m.day === row.day).map((m) => m.recipe_id);
   const current = content.recipes.find((r) => r.id === row.recipe_id);
-  return { row, db, content, profile: toEngineProfile(profile as never), used, sameDay, current };
+  return { row, db, content, profile: toEngineProfile(profile as never), used, sameDay, current, recent };
 }
 
 export type MealSwapContext = NonNullable<Awaited<ReturnType<typeof mealSwapContext>>>;
@@ -36,7 +39,7 @@ export type MealSwapContext = NonNullable<Awaited<ReturnType<typeof mealSwapCont
 /** Alternativas válidas para a refeição (as primeiras `limit`, das mais parecidas para as menos). */
 export function mealSwapOptions(ctx: MealSwapContext, limit = 3): EngineRecipe[] {
   if (!ctx.current || ctx.row.done) return [];
-  return swapAlternatives(ctx.content.recipes, ctx.profile, ctx.current, ctx.row.meal_type as MealType, ctx.used, ctx.sameDay, limit);
+  return swapAlternatives(ctx.content.recipes, ctx.profile, ctx.current, ctx.row.meal_type as MealType, ctx.used, ctx.sameDay, limit, ctx.recent);
 }
 
 export function isValidMealSwap(ctx: MealSwapContext, recipeId: string) {

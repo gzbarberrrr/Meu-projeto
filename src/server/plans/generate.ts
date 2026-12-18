@@ -34,6 +34,16 @@ export function toEngineProfile(p: ProfileRow): EngineProfile {
   };
 }
 
+/** Dias de histórico considerados para não repetir receitas nem treinos. */
+const HISTORY_DAYS = 28;
+
+/** id → último dia em que apareceu. */
+function lastUse(rows: [string, string][]) {
+  const out = new Map<string, string>();
+  for (const [id, day] of rows) if (!out.has(id) || out.get(id)! < day) out.set(id, day);
+  return out;
+}
+
 export const PROFILE_FOR_ENGINE =
   "id, country, timezone, restrictions, foods_to_avoid, goal, main_symptom, symptoms, cooking_time, limitations, strength_experience";
 
@@ -52,10 +62,13 @@ export async function generateWeekPlan(userId: string, opts: { date?: string; fr
   const end = addDays(start, 6);
   const from = opts.fromDate && opts.fromDate > start ? opts.fromDate : start;
 
-  const [{ data: existingMeals }, { data: existingWorkouts }, targets] = await Promise.all([
+  const [{ data: existingMeals }, { data: existingWorkouts }, targets, { data: pastMeals }, { data: pastWorkouts }] = await Promise.all([
     db.from("meal_plans").select("id, day, recipe_id, done").eq("user_id", userId).gte("day", start).lte("day", end),
     db.from("workout_plans").select("id, day, done").eq("user_id", userId).gte("day", start).lte("day", end),
     readTargets(db, userId, end),
+    // Histórico das 4 semanas anteriores: a variedade continua de semana para semana.
+    db.from("meal_plans").select("day, recipe_id").eq("user_id", userId).gte("day", addDays(start, -HISTORY_DAYS)).lt("day", start),
+    db.from("workout_plans").select("day, workout_id").eq("user_id", userId).gte("day", addDays(start, -HISTORY_DAYS)).lt("day", start),
   ]);
   if (!targets) return { status: "no_targets", meals: 0, workouts: 0 };
   if (!opts.fromDate && (existingMeals?.length || existingWorkouts?.length)) return { status: "exists", meals: existingMeals?.length ?? 0, workouts: existingWorkouts?.length ?? 0 };
@@ -64,13 +77,13 @@ export async function generateWeekPlan(userId: string, opts: { date?: string; fr
   const keepMeals = (existingMeals ?? []).filter((m) => m.day < from || m.done);
   const keepDays = new Set((existingMeals ?? []).filter((m) => m.day >= from && m.done).map((m) => m.day));
   const dates = Array.from({ length: 7 }, (_, i) => addDays(start, i)).filter((d) => d >= from && !keepDays.has(d));
-  const used = new Map<string, number>();
-  for (const m of keepMeals) used.set(m.recipe_id, (used.get(m.recipe_id) ?? 0) + 1);
+  const history = lastUse([...(pastMeals ?? []), ...keepMeals].map((m) => [m.recipe_id, m.day]));
+  const workoutHistory = lastUse((pastWorkouts ?? []).map((w) => [w.workout_id, w.day]));
 
   const content = await loadEngineContent(db);
   const engineProfile = toEngineProfile(profile);
-  const meals = planWeekMeals(content.recipes, engineProfile, { kcal: targets.kcal, proteinG: targets.protein_g }, dates, userId, used);
-  const workouts = planWeekWorkouts(content.workouts, engineProfile, start, `${userId}:${start}`).filter((w) => w.date >= from);
+  const meals = planWeekMeals(content.recipes, engineProfile, { kcal: targets.kcal, proteinG: targets.protein_g }, dates, userId, history);
+  const workouts = planWeekWorkouts(content.workouts, engineProfile, start, `${userId}:${start}`, workoutHistory).filter((w) => w.date >= from);
 
   if (opts.fromDate) {
     await db.from("meal_plans").delete().eq("user_id", userId).in("day", dates).eq("done", false);

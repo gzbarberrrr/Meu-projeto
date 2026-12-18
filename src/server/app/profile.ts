@@ -35,6 +35,8 @@ export interface AppProfile {
   strength_experience: string | null;
   hide_calories: boolean;
   hide_weight: boolean;
+  /** Pessoas para quem cozinha ao almoço e ao jantar (1–8). */
+  household_size: number;
   ai_enabled: boolean;
   reminders: Reminders;
   weekly_email: boolean;
@@ -43,7 +45,7 @@ export interface AppProfile {
 }
 
 const COLUMNS =
-  "id, name, birth_date, country, locale, timezone, phase, hrt, goal, height_cm, limitations, restrictions, foods_to_avoid, main_symptom, symptoms, cooking_time, activity_level, strength_experience, hide_calories, hide_weight, ai_enabled, reminders, weekly_email, onboarding_completed_at, created_at";
+  "id, name, birth_date, country, locale, timezone, phase, hrt, goal, height_cm, limitations, restrictions, foods_to_avoid, main_symptom, symptoms, cooking_time, activity_level, strength_experience, hide_calories, hide_weight, household_size, ai_enabled, reminders, weekly_email, onboarding_completed_at, created_at";
 
 /** Perfil completo da utilizadora com sessão (uma consulta por pedido). */
 export const getAppProfile = cache(async (): Promise<AppProfile | null> => {

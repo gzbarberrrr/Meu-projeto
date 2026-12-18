@@ -78,6 +78,9 @@ export async function DashboardView({ d, locale }: { d: Dashboard; locale: strin
       <header className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold">{t("title")}</h1>
         <p className="text-muted">{t("intro")}</p>
+        <Link href="/admin/conteudo" className="w-fit font-semibold text-primary underline underline-offset-4">
+          {t("content.link")}
+        </Link>
         <nav aria-label={t("period")} className="flex flex-wrap gap-2">
           {PERIODS.map((pd) => (
             <Link

@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localePrefix } from "@/i18n/locales";
-import { BookOpen, Download } from "lucide-react";
+import { BookOpen, Download, HeartHandshake, Mail } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -28,6 +28,8 @@ import { referralSummary } from "@/server/referrals";
 import { canUseServerStorage } from "@/server/quiz/sessions";
 import { publicEnv } from "@/lib/env";
 import { getCurrentUser, isAdminUser } from "@/lib/auth/session";
+import { getNutritionist } from "@/config/site";
+import type { Locale } from "@/i18n/routing";
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
@@ -97,6 +99,11 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
             : "none";
   const subDate = sub ? (subState === "trialing" ? (sub.trial_end ?? sub.current_period_end) : sub.current_period_end) : null;
 
+  // Pessoas reais por trás da app: só aparece o que estiver configurado (nada inventado).
+  const supportEmail = process.env.SUPPORT_EMAIL?.trim() || process.env.PRIVACY_EMAIL?.trim() || null;
+  const nutritionist = getNutritionist();
+  const nutritionistQuote = nutritionist?.quote?.[locale as Locale] ?? nutritionist?.quote?.["pt-PT"];
+
   const weightPoints = logs.filter((l) => l.weight != null).slice(-30).map((l) => ({ date: l.date, value: l.weight }));
   const wVals = weightPoints.map((w) => w.value as number);
 
@@ -118,6 +125,38 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
           <Link href="/eu/aprender">{tl("entryCta")}</Link>
         </Button>
       </Card>
+
+      {nutritionist || supportEmail ? (
+        <Card className="flex flex-col gap-3" data-testid="me-people">
+          <h2 className="flex items-center gap-2 text-2xl font-semibold">
+            <HeartHandshake className="size-6 text-primary" aria-hidden /> {t("people.title")}
+          </h2>
+          {nutritionist ? (
+            <div className="flex items-start gap-3">
+              {nutritionist.photoUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={nutritionist.photoUrl} alt="" className="size-16 shrink-0 rounded-full object-cover" />
+              ) : null}
+              <div className="flex flex-col gap-1">
+                <p className="font-semibold">{nutritionist.name}</p>
+                <p className="text-muted">{nutritionist.credential}</p>
+                <p>{t("people.nutritionist")}</p>
+                {nutritionistQuote ? <blockquote className="border-l-4 border-primary/40 pl-3 italic">{nutritionistQuote}</blockquote> : null}
+              </div>
+            </div>
+          ) : null}
+          {supportEmail ? (
+            <>
+              <p>{t("people.contactText")}</p>
+              <Button asChild variant="outline" size="full">
+                <a href={`mailto:${supportEmail}`}>
+                  <Mail className="size-5" aria-hidden /> {t("people.contactCta")}
+                </a>
+              </Button>
+            </>
+          ) : null}
+        </Card>
+      ) : null}
 
       <Section id="me-profile" title={t("sections.profile")}>
         <ProfileForm profile={p} weightLossAllowed={weightLossAllowed} maxBirthDate={maxBirth.toISOString().slice(0, 10)} />

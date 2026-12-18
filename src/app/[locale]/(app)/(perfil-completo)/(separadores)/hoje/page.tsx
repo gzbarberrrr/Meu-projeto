@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Award, CalendarHeart, MessageCircleQuestion, Moon, PartyPopper, Sparkles } from "lucide-react";
+import { Award, CalendarHeart, ChefHat, MessageCircleQuestion, Moon, PartyPopper, Sparkles } from "lucide-react";
 import { Link, redirect } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -59,6 +59,9 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
   const card = pickTodayCard(part, today, checkin);
   const firstDay = p.onboarding_completed_at && todayIn(tz, new Date(p.onboarding_completed_at)) === today;
   const name = p.name ?? "";
+  // O jantar é a refeição que ela costuma fazer para a casa toda: tem um cartão só dele.
+  const dinner = plan.meals.find((m) => m.mealType === "dinner" && !m.done) ?? null;
+  const th = await getTranslations("Household");
   const n = (v: number) => formatNumber(v, loc);
 
   return (
@@ -125,6 +128,26 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
               {t("card.noCheckinLater")} {t("card.morningCta")}
             </Link>
           ) : null}
+        </Card>
+      ) : null}
+
+      {dinner ? (
+        <Card className="flex flex-col gap-3" data-testid="today-dinner">
+          <h2 className="flex items-center gap-2 text-2xl font-semibold">
+            <ChefHat className="size-6 text-primary" aria-hidden /> {th("dinnerTitle")}
+          </h2>
+          <p className="text-xl font-semibold">{dinner.recipe.title}</p>
+          <p className="text-muted">
+            {th("dinnerMeta", { minutes: dinner.recipe.prepMinutes, count: p.household_size ?? 1 })}
+          </p>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <Button asChild size="full">
+              <Link href={`/comer/receita/${dinner.recipe.slug}`}>{th("dinnerCta")}</Link>
+            </Button>
+            <Button asChild variant="outline" size="full">
+              <Link href="/comer/lista">{th("listCta")}</Link>
+            </Button>
+          </div>
         </Card>
       ) : null}
 

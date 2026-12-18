@@ -3,6 +3,7 @@ import { ArrowLeft, ShoppingBasket } from "lucide-react";
 import { Link, redirect } from "@/i18n/navigation";
 import { Card } from "@/components/ui/card";
 import { ShoppingList } from "@/components/eat/shopping-list";
+import { HouseholdPicker } from "@/components/eat/household-picker";
 import { addDays, weekStart } from "@/lib/dates";
 import { formatIsoDay } from "@/lib/format";
 import { getAppProfile, profileToday } from "@/server/app/profile";
@@ -20,7 +21,7 @@ export default async function ShoppingPage({ params }: { params: Promise<{ local
   const today = profileToday(profile);
   const start = weekStart(today);
   const end = addDays(start, 6);
-  const { sections, meals } = await getShoppingList(profile!.id, today, end, loc, profile!.country === "BR" ? "BR" : "PT");
+  const { sections, meals } = await getShoppingList(profile!.id, today, end, loc, profile!.country === "BR" ? "BR" : "PT", profile!.household_size ?? 1);
   const title = t("shareTitle", { from: formatIsoDay(today, loc), to: formatIsoDay(end, loc) });
 
   return (
@@ -32,6 +33,7 @@ export default async function ShoppingPage({ params }: { params: Promise<{ local
         <h1 className="text-3xl font-semibold">{t("title")}</h1>
         <p className="text-muted">{t("intro", { count: meals, from: formatIsoDay(today, loc), to: formatIsoDay(end, loc) })}</p>
       </header>
+      <HouseholdPicker initial={profile!.household_size ?? 1} />
       {sections.length ? (
         <ShoppingList sections={sections} week={start} title={title} />
       ) : (
